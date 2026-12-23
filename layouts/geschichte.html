@@ -1,0 +1,204 @@
+{{ define "main" }}
+{{- $h := hugo.Data.history -}}
+{{- $p := hugo.Data.practice -}}
+<section class="page-hero">
+  <div class="container">
+    <a class="back-link" href="{{ "/" | relURL }}">
+      <span aria-hidden="true">←</span> Zur Startseite
+    </a>
+    <p class="kicker kicker-green">{{ $h.kicker }}</p>
+    <h1 class="page-hero-title">{{ $h.heading }}</h1>
+    <p class="page-hero-lead">{{ $h.lead }}</p>
+
+    {{- with $h.facts }}
+    <dl class="history-facts-strip" aria-label="Eckdaten der Praxisübergabe">
+      {{- range . }}
+      <div class="history-fact-card history-fact-{{ .accent }}">
+        <dt class="history-fact-value">{{ .value }}</dt>
+        <dd class="history-fact-label">{{ .label }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section history-legacy-section">
+  <div class="container">
+    <div class="history-story-grid">
+      <div class="history-story-body">
+        <p class="kicker">{{ $h.legacy.kicker }}</p>
+        <h2 class="section-heading">{{ $h.legacy.heading }}</h2>
+        <div class="welcome-body">
+          {{- range $h.legacy.paragraphs }}
+          <p>{{ . }}</p>
+          {{- end }}
+        </div>
+      </div>
+
+      <aside class="history-legacy-card" aria-label="{{ $h.legacy.cardTitle }}">
+        <div class="history-legacy-head">
+          <h3>{{ $h.legacy.cardTitle }}</h3>
+          <p>{{ $h.legacy.cardSubtitle }}</p>
+        </div>
+        <dl class="history-legacy-facts">
+          {{- range $h.legacy.highlights }}
+          <div class="history-legacy-row">
+            <dt>{{ .term }}</dt>
+            <dd>{{ .detail }}</dd>
+          </div>
+          {{- end }}
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sage history-timeline-section" id="chronik">
+  <div class="container">
+    <div class="section-header">
+      <p class="kicker">{{ $h.timeline.kicker }}</p>
+      <h2 class="section-heading">{{ $h.timeline.heading }}</h2>
+      <p class="section-subtitle">{{ $h.timeline.subtitle }}</p>
+    </div>
+
+    <ol class="history-timeline">
+      {{- range $h.timeline.milestones }}
+      <li class="history-timeline-item history-timeline-{{ .accent }}">
+        <div class="history-timeline-meta">
+          <span class="history-timeline-period">{{ .period }}</span>
+          <span class="history-timeline-phase">{{ .phase }}</span>
+        </div>
+        <div class="history-timeline-content">
+          <h3 class="history-timeline-title">{{ .title }}</h3>
+          <p class="history-timeline-text">{{ .text }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+
+<section class="section history-continuity-section" id="kontinuitaet">
+  <div class="container">
+    <div class="section-header">
+      <p class="kicker">{{ $h.continuity.kicker }}</p>
+      <h2 class="section-heading">{{ $h.continuity.heading }}</h2>
+      <p class="section-subtitle">{{ $h.continuity.subtitle }}</p>
+    </div>
+
+    <div class="continuity-grid">
+      <article class="continuity-card continuity-card-keep">
+        <div class="continuity-card-head">
+          <p class="continuity-label continuity-label-keep">{{ $h.continuity.keepLabel }}</p>
+          <h3>{{ $h.continuity.keepTitle }}</h3>
+        </div>
+        <ul class="checklist-list continuity-list">
+          {{- range $h.continuity.keepItems }}
+          <li>
+            <span class="checklist-mark" aria-hidden="true">{{ partial "icon.html" "check" }}</span>
+            <span>{{ . }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </article>
+
+      <article class="continuity-card continuity-card-new">
+        <div class="continuity-card-head">
+          <p class="continuity-label continuity-label-new">{{ $h.continuity.newLabel }}</p>
+          <h3>{{ $h.continuity.newTitle }}</h3>
+        </div>
+        <ul class="checklist-list continuity-list">
+          {{- range $h.continuity.newItems }}
+          <li>
+            <span class="checklist-mark checklist-mark-blue" aria-hidden="true">{{ partial "icon.html" "check" }}</span>
+            <span>{{ . }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </article>
+    </div>
+
+    {{- with $h.quote }}
+    <figure class="history-quote-block">
+      <blockquote class="history-quote-text">
+        <p>„{{ .text }}“</p>
+      </blockquote>
+      <figcaption class="history-quote-caption">
+        <strong>{{ .attribution }}</strong>
+        <span>{{ .role }}</span>
+      </figcaption>
+    </figure>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section section-sage history-neighborhood-section" id="standortwechsel">
+  <div class="container">
+    <div class="section-header">
+      <p class="kicker">{{ $h.neighborhood.kicker }}</p>
+      <h2 class="section-heading">{{ $h.neighborhood.heading }}</h2>
+    </div>
+
+    <div class="history-neighborhood-copy">
+      {{- range $h.neighborhood.paragraphs }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </div>
+
+    <div class="location-transition" aria-label="Standortwechsel von Hochvogelplatz 1 zur Rotbuchenstraße 1">
+      <article class="location-card location-card-from">
+        <span class="location-badge location-badge-from">{{ $h.neighborhood.from.badge }}</span>
+        <h3>{{ $h.neighborhood.from.title }}</h3>
+        <p class="location-address">{{ $h.neighborhood.from.address }}</p>
+        <p class="location-detail">{{ $h.neighborhood.from.detail }}</p>
+      </article>
+
+      <div class="location-connector" aria-hidden="true">
+        <span class="location-connector-pill">
+          {{ partial "icon.html" "arrow-right" }}
+          <span>{{ $h.neighborhood.distanceLabel }}</span>
+        </span>
+      </div>
+
+      <article class="location-card location-card-to">
+        <span class="location-badge location-badge-to">{{ $h.neighborhood.to.badge }}</span>
+        <h3>{{ $h.neighborhood.to.title }}</h3>
+        <p class="location-address">{{ $h.neighborhood.to.address }}</p>
+        <p class="location-detail">{{ $h.neighborhood.to.detail }}</p>
+      </article>
+    </div>
+
+    <a class="inline-cta" href="{{ $h.neighborhood.mapLinkHref | relURL }}">
+      <span>{{ $h.neighborhood.mapLinkLabel }}</span>
+      {{ partial "icon.html" "arrow-right" }}
+    </a>
+  </div>
+</section>
+
+<section class="section team-cta-section">
+  <div class="container">
+    <div class="team-cta-card">
+      <div class="team-cta-copy">
+        <p class="kicker">{{ $h.cta.kicker }}</p>
+        <h2>{{ $h.cta.heading }}</h2>
+        <p>{{ $h.cta.text }}</p>
+      </div>
+      <div class="team-cta-actions">
+        <a class="btn btn-primary" href="{{ "/termin/" | relURL }}">
+          {{ partial "icon.html" "calendar" }}
+          <span>Termin vereinbaren</span>
+        </a>
+        <a class="btn btn-secondary" href="{{ "/team/" | relURL }}">
+          <span>Unser Team</span>
+          {{ partial "icon.html" "arrow-right" }}
+        </a>
+        <a class="btn btn-secondary" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">
+          {{ partial "icon.html" "phone" }}
+          <span>{{ $p.contact.phoneDisplay }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

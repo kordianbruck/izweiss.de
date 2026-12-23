@@ -1,0 +1,117 @@
+kicker: "Praxisgeschichte & Übergabe"
+heading: "Über vier Jahrzehnte in Harlaching – und ein gemeinsamer Übergang"
+lead: "Zum 1. Januar 2027 übernimmt Dr. Markus Weiß die traditionsreiche Hausarztpraxis von Dr. Eberhard Koll am Hochvogelplatz 1. Gemeinsam mit Dr. Koll und dem vertrauten Praxisteam führen wir die Versorgung nahtlos fort – und ziehen ab 1. Februar 2027 rund 300 Meter weiter in die Rotbuchenstraße 1."
+
+facts:
+  - value: "Über 40 Jahre"
+    label: "Hausärztliche Tradition in Harlaching · MFA Judith Wolf seit 42 Jahren im Team"
+    accent: "green"
+  - value: "01.01.2027"
+    label: "Geordnete Praxisübergabe am Hochvogelplatz 1 gemeinsam mit Dr. Eberhard Koll"
+    accent: "sage"
+  - value: "01.02.2027"
+    label: "Neuer Standort in der Rotbuchenstraße 1, direkt an der U1 St.-Quirin-Platz"
+    accent: "blue"
+  - value: "ca. 300 Meter"
+    label: "Kurzer Umzug innerhalb desselben Viertels in 81547 München-Harlaching"
+    accent: "primary"
+
+legacy:
+  kicker: "Die Ära Dr. Eberhard Koll"
+  heading: "Eine gewachsene Hausarztpraxis am Hochvogelplatz 1"
+  paragraphs:
+    - "Über mehr als vier Jahrzehnte hat Dr. med. Eberhard Koll seine Hausarztpraxis am Hochvogelplatz 1 in Untergiesing-Harlaching mit großem persönlichen Engagement aufgebaut und geprägt. Für viele Menschen aus dem Viertel und weit darüber hinaus war und ist die Praxis ein verlässlicher Anker in allen gesundheitlichen Fragen."
+    - "Besonders geschätzt wurde dabei stets eine bodenständige, zugewandte Medizin: Zeit für das persönliche Gespräch, eine offene und wohnortnahe hausärztliche Begleitung – bis hin zu Hausbesuchen – sowie eine mehrsprachige Versorgung auf Deutsch, Englisch, Spanisch, Italienisch und Französisch."
+    - "Über die klassische Allgemeinmedizin hinaus etablierte Dr. Koll früh spezialisierte Schwerpunkte in der HIV- und PrEP-Versorgung (mit offizieller PrEP-Zulassung und Verankerung in den Münchner Versorgungsnetzwerken) sowie in der psychosomatischen Grundversorgung."
+    - "Ausdruck dieser außergewöhnlichen Kontinuität ist auch das Praxisteam: Medizinische Fachangestellte Judith Wolf begleitet die Patientinnen und Patienten der Praxis Dr. Koll bereits seit 42 Jahren."
+  cardTitle: "Praxis Dr. med. Eberhard Koll"
+  cardSubtitle: "Bisherige Praxisräume · Hochvogelplatz 1, 81547 München"
+  highlights:
+    - term: "Fachrichtung"
+      detail: "Allgemeinmedizin & hausärztliche Grundversorgung"
+    - term: "Besondere Schwerpunkte"
+      detail: "HIV- & PrEP-Versorgung, psychosomatische Grundversorgung, Hausbesuche"
+    - term: "Sprachen"
+      detail: "Deutsch · Englisch · Spanisch · Italienisch · Französisch"
+    - term: "Beständigkeit"
+      detail: "Über vier Jahrzehnte im Viertel · Judith Wolf seit 42 Jahren an der Seite der Patientinnen und Patienten"
+    - term: "Weiterhin für Sie da"
+      detail: "Dr. Eberhard Koll bleibt auch nach der Übergabe Teil des ärztlichen Teams im Internistischen Zentrum Dr. Weiß"
+
+timeline:
+  kicker: "Chronik der Praxisübergabe"
+  heading: "Vom Hochvogelplatz 1 in die Rotbuchenstraße 1"
+  subtitle: "Wie bewährte hausärztliche Kontinuität und spezialisierte innere Medizin Schritt für Schritt zusammenwachsen."
+  milestones:
+    - period: "Über vier Jahrzehnte"
+      phase: "Wurzeln"
+      title: "Hausarztpraxis Dr. med. Eberhard Koll am Hochvogelplatz 1"
+      text: "Im Herzen der Siedlung Neuharlaching entsteht eine über Generationen vertraute Hausarztpraxis. Persönliche Betreuung, Hausbesuche, psychosomatische Grundversorgung sowie eine verlässliche HIV- und PrEP-Versorgung prägen den Ruf der Praxis weit über den Stadtteil hinaus."
+      accent: "green"
+    - period: "Gemeinsame Basis"
+      phase: "Zusammenarbeit"
+      title: "Privatordination für Hämato-Onkologie Dr. Markus Weiß am selben Standort"
+      text: "Bereits vor der Übergabe ist Dr. med. Markus Weiß mit seiner Privatordination für Hämato-Onkologie am Hochvogelplatz 1 verwurzelt. Die räumliche Nähe legt den Grundstein für eine enge fachliche Zusammenarbeit zwischen hausärztlicher Allgemeinmedizin und spezialisierter innerer Medizin."
+      accent: "sage"
+    - period: "Ab 1. Januar 2027"
+      phase: "Praxisübergabe"
+      title: "Fortführung als Internistisches Zentrum Dr. Weiß am Hochvogelplatz 1"
+      text: "Zum 1. Januar 2027 übernimmt Dr. Markus Weiß die Praxis von Dr. Eberhard Koll. Im gesamten Januar 2027 läuft der Praxisbetrieb zunächst unverändert in den vertrauten Räumen am Hochvogelplatz 1 weiter – gemeinsam mit Dr. Koll und dem bestehenden Praxisteam."
+      accent: "green"
+    - period: "Ab 1. Februar 2027"
+      phase: "Neuer Standort"
+      title: "Eröffnung der neuen Praxisräume in der Rotbuchenstraße 1"
+      text: "Ende Januar 2027 folgt der kurze Umzug innerhalb des Viertels – rund 300 Meter weiter in die Rotbuchenstraße 1, direkt an der U-Bahn-Station St.-Quirin-Platz (U1). Dort vereinen wir hausärztliche Grundversorgung für alle Kassen mit erweiterter Diagnostik, Hämato-Onkologie, Transfusions- und Palliativmedizin unter einem Dach."
+      accent: "blue"
+
+continuity:
+  kicker: "Für Patientinnen und Patienten"
+  heading: "Was gleich bleibt – und was neu hinzukommt"
+  subtitle: "Eine geordnete Übergabe bedeutet Sicherheit im Vertrauten und neue medizinische Möglichkeiten am selben Ort."
+  keepTitle: "Was unverändert bleibt"
+  keepLabel: "Kontinuität · Alle Kassen"
+  keepItems:
+    - "Persönliche hausärztliche Grundversorgung für alle gesetzlichen und privaten Krankenkassen (GKV & PKV)."
+    - "Dr. Eberhard Koll bleibt Teil des ärztlichen Teams und begleitet die Übergabe aktiv weiter."
+    - "Das vertraute Praxisteam rund um Judith Wolf (seit 42 Jahren in der Praxis) bleibt Ihr direkter Ansprechpartner."
+    - "Nahtlose Fortführung der HIV- und PrEP-Versorgung sowie der psychosomatischen Grundversorgung."
+    - "Mehrsprachige Betreuung im Team – auf Deutsch, Englisch, Französisch, Italienisch, Spanisch und Russisch."
+    - "Kurze Wege in Ihrer gewohnten Nachbarschaft in München-Harlaching (81547 München)."
+  newTitle: "Was neu hinzukommt"
+  newLabel: "Weiterentwicklung"
+  newItems:
+    - "Neue, gut erreichbare Praxisräume in der Rotbuchenstraße 1 (ab 1. Februar 2027) direkt an der U1 St.-Quirin-Platz und den Buslinien 147 und 220."
+    - "Internistische und hämato-onkologische Schwerpunkte unter Leitung von Dr. Markus Weiß – inklusive Palliativmedizin (alle Kassen) sowie Hämato-Onkologie, Transfusionsmedizin, kardiologischer Diagnostik und Reisemedizin (Privat & Selbstzahler)."
+    - "Erweiterte Diagnostik und ambulante Therapien direkt vor Ort: Ultraschall, Herzultraschall, Gefäßdoppler, EKG, Lungenfunktion, Infusionen und Transfusionen."
+    - "Ausgeweitete Sprechzeiten – montags und donnerstags bereits ab 07:00 Uhr bis 19:00 Uhr – sowie die schrittweise Einführung einer DSGVO-konformen Online-Terminbuchung."
+    - "Verstärkung im Pflegeteam durch examinierte Gesundheits- und Krankenpflegekräfte mit onkologischer Erfahrung – und Therapiehund Paolo."
+
+neighborhood:
+  kicker: "Verwurzelt in Untergiesing-Harlaching"
+  heading: "Ein Umzug um die Ecke in der Siedlung Neuharlaching"
+  paragraphs:
+    - "Sowohl der bisherige Standort am Hochvogelplatz 1 als auch die neuen Praxisräume in der Rotbuchenstraße 1 liegen in der historischen Siedlung Neuharlaching (81547 München). Das ab 1928 als gartenstadtähnliche Wohnanlage geplante und heute denkmalgeschützte Viertel ist seit Jahrzehnten das vertraute Umfeld unserer Patientinnen und Patienten."
+    - "Zwischen dem Hochvogelplatz mit seiner historischen Brunnenstele und der Rotbuchenstraße 1 am St.-Quirin-Platz liegen lediglich rund 300 Meter – nur wenige Minuten zu Fuß. Gleichzeitig rückt die Praxis direkt an den U-Bahnhof St.-Quirin-Platz (U1) und die Buslinien 147 und 220 heran."
+  from:
+    badge: "Bis Ende Januar 2027"
+    title: "Bisherige Praxisräume"
+    address: "Hochvogelplatz 1, 81547 München"
+    detail: "Im gesamten Januar 2027 findet die Übergangs-Sprechstunde noch wie gewohnt am Hochvogelplatz 1 statt (nahe U1 Mangfallplatz / St.-Quirin-Platz)."
+  distanceLabel: "ca. 300 m · im selben Viertel"
+  to:
+    badge: "Ab 1. Februar 2027"
+    title: "Neue Praxisräume"
+    address: "Rotbuchenstraße 1, 81547 München"
+    detail: "Geplanter Start am neuen Standort zum 1. Februar 2027 – direkt am U-Bahnhof St.-Quirin-Platz (U1) sowie den Buslinien 147 und 220."
+  mapLinkLabel: "Karte, Sprechzeiten & Anfahrt ansehen"
+  mapLinkHref: "/#kontakt"
+
+quote:
+  text: "Es ist mir ein besonderes Anliegen, die über viele Jahre von Dr. Koll mit großem persönlichen Engagement geleistete Arbeit in seinem Sinne fortzuführen und das gewachsene Vertrauensverhältnis zu seinen Patientinnen und Patienten zu bewahren."
+  attribution: "Dr. Markus Weiß"
+  role: "Praxisleitung · Internistisches Zentrum Dr. Weiß"
+
+cta:
+  kicker: "Persönlich für Sie da"
+  heading: "Lernen Sie unser Team kennen oder vereinbaren Sie einen Termin"
+  text: "Sie haben Fragen zur Praxisübergabe oder möchten einen Termin vereinbaren? Unser vertrautes Team hilft Ihnen gerne persönlich weiter."

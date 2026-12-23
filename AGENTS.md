@@ -9,7 +9,7 @@ nix develop                                          # dev shell (Hugo, Node 22,
 hugo server                                          # local dev server (http://localhost:1313)
 HUGO_ENVIRONMENT=production hugo --gc --minify --panicOnWarning  # production build (what CI runs)
 pnpm --dir tests install --frozen-lockfile           # install Playwright test dependencies
-pnpm --dir tests test                                # 35 E2E checks across 5 viewports against ./public
+pnpm --dir tests test                                # 50 E2E checks across 5 viewports against ./public
 scripts/build-deploy-branch.sh                       # build production output onto orphan `deploy` branch
 ```
 
@@ -22,8 +22,9 @@ Note: `hugo` is not on the default `$PATH` outside `nix develop` (use `nix-shell
 | `hugo.toml` | Site config (`locale = "de-DE"`, `title`, `description`, `themeColor`, optional `bookingURL`, `preloadFonts`) |
 | `data/practice.yaml` | Single source of truth for homepage copy, address, Google Maps + OpenStreetMap links, opening hours, emergency numbers, services (`coverage: gkv\|privat\|both`), diagnostic groups, therapies, and FAQ |
 | `data/team.yaml` | `/team/` page content (`leadDoctor`, `associateDoctors`, `staff.members`, `therapyDog`) |
+| `data/history.yaml` | `/geschichte/` practice history & Dr. Eberhard Koll handover chronicle (`facts`, `legacy`, `timeline`, `continuity`, `neighborhood`, `quote`) |
 | `data/booking.yaml` | `/termin/` **medatixx `x.webtermin`** integration (`mode: placeholder\|embed\|link`, main `url`, per-category `calendars[]`, visit checklist) |
-| `content/team.md`, `content/termin.md` | Page stubs wired to `layouts/team.html` and `layouts/termin.html` |
+| `content/team.md`, `content/geschichte.md`, `content/termin.md` | Page stubs wired to `layouts/team.html`, `layouts/geschichte.html`, and `layouts/termin.html` |
 | `content/impressum.md`, `content/datenschutz.md` | German legal pages (DDG § 5 / DSGVO) |
 | `layouts/baseof.html` | `<head>`, SEO/OG/Twitter metadata, Hugo-generated PNG favicons, WOFF2 font preloads, fingerprinted CSS/JS, skip link, and JSON-LD `MedicalClinic` on `/` |
 | `layouts/home.html` | Composes `layouts/_partials/sections/*.html` (`hero`, `welcome`, `services`, `clinical-directory`, `faq`, `contact`) |
@@ -41,7 +42,7 @@ Note: `hugo` is not on the default `$PATH` outside `nix develop` (use `nix-shell
 
 ## Conventions
 
-- **Content lives in `data/*.yaml`**, not hardcoded in templates. Update `practice.yaml`, `team.yaml`, or `booking.yaml` for copy, hours, phone, address, staff, or booking URL changes.
+- **Content lives in `data/*.yaml`**, not hardcoded in templates. Update `practice.yaml`, `team.yaml`, `history.yaml`, or `booking.yaml` for copy, hours, phone, address, staff, history, or booking URL changes.
 - **Hugo `v0.170+` / `v0.173+` strictness (`--panicOnWarning`)**:
   - Use `locale` in `hugo.toml` (not deprecated `languageCode`).
   - Use `hugo.Data` in templates (not deprecated `site.Data`).
@@ -61,7 +62,7 @@ Note: `hugo` is not on the default `$PATH` outside `nix develop` (use `nix-shell
 ## Testing
 
 `pnpm --dir tests test` runs `tests/e2e/responsive-clipping.spec.mjs` against `./public` (build with Hugo first):
-- Verifies HTTP `200`, zero console/page errors, zero broken images, and **zero external third-party requests** on `/`, `/team/`, `/termin/`, `/impressum/`, and `/datenschutz/`.
+- Verifies HTTP `200`, zero console/page errors, zero broken images, and **zero external third-party requests** on `/`, `/team/`, `/geschichte/`, `/termin/`, `/impressum/`, and `/datenschutz/`.
 - Enforces zero horizontal overflow, zero viewport clipping, zero internal `scrollWidth`/`scrollHeight` clipping, zero header item collisions, and zero SVG map `<text>` clipping across all 5 viewports.
 - Exercises desktop single-line nav, mobile/tablet drawer (`Escape` close, no drawer clipping), `#Leistungen` filter counts (`6` → `4` → `3` → `6`), `#faq` `<details>` accordion, and both map buttons.
 

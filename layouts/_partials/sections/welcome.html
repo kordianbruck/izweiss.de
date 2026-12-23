@@ -21,10 +21,16 @@
         <p class="welcome-team-note">{{ . }}</p>
         {{- end }}
 
-        <a class="inline-cta" href="{{ "/team/" | relURL }}">
-          <span>Unser gesamtes Team kennenlernen</span>
-          {{ partial "icon.html" "arrow-right" }}
-        </a>
+        <div class="welcome-links">
+          <a class="inline-cta" href="{{ "/team/" | relURL }}">
+            <span>Unser gesamtes Team kennenlernen</span>
+            {{ partial "icon.html" "arrow-right" }}
+          </a>
+          <a class="inline-cta" href="{{ "/geschichte/" | relURL }}">
+            <span>Geschichte &amp; Praxisübergabe lesen</span>
+            {{ partial "icon.html" "arrow-right" }}
+          </a>
+        </div>
       </div>
 
       <aside class="milestones-panel" aria-label="{{ $p.welcome.milestonesHeading }}">

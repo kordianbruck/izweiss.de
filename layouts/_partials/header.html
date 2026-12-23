@@ -3,6 +3,7 @@
 {{- $ctaHref := cond (ne $bookingURL "") $bookingURL ("/termin/" | relURL) -}}
 {{- $ctaExternal := ne $bookingURL "" -}}
 {{- $isTeam := eq .RelPermalink "/team/" -}}
+{{- $isGeschichte := eq .RelPermalink "/geschichte/" -}}
 {{- $isTermin := eq .RelPermalink "/termin/" -}}
 <header class="site-header" id="site-header">
   <div class="container header-inner">
@@ -19,6 +20,7 @@
       <a class="nav-link" href="{{ "/#Leistungen" | relURL }}">Leistungen</a>
       <a class="nav-link" href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Diagnostik &amp; Therapien</a>
       <a class="nav-link{{ if $isTeam }} is-active{{ end }}" href="{{ "/team/" | relURL }}"{{ if $isTeam }} aria-current="page"{{ end }}>Team</a>
+      <a class="nav-link{{ if $isGeschichte }} is-active{{ end }}" href="{{ "/geschichte/" | relURL }}"{{ if $isGeschichte }} aria-current="page"{{ end }}>Geschichte</a>
       <a class="nav-link" href="{{ "/#faq" | relURL }}">FAQ</a>
       <a class="nav-link" href="{{ "/#kontakt" | relURL }}">Kontakt</a>
     </nav>
@@ -59,6 +61,7 @@
     <a class="drawer-link" href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Untersuchungsmodalitäten</a>
     <a class="drawer-link" href="{{ "/#Therapien" | relURL }}">Therapien</a>
     <a class="drawer-link{{ if $isTeam }} is-active{{ end }}" href="{{ "/team/" | relURL }}"{{ if $isTeam }} aria-current="page"{{ end }}>Team</a>
+    <a class="drawer-link{{ if $isGeschichte }} is-active{{ end }}" href="{{ "/geschichte/" | relURL }}"{{ if $isGeschichte }} aria-current="page"{{ end }}>Geschichte &amp; Übergabe</a>
     <a class="drawer-link" href="{{ "/#faq" | relURL }}">Häufige Fragen</a>
     <a class="drawer-link" href="{{ "/#kontakt" | relURL }}">Kontakt &amp; Sprechzeiten</a>
   </nav>

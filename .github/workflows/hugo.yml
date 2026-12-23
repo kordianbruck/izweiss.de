@@ -44,7 +44,7 @@ jobs:
 
       - name: Verify built output
         run: |
-          for f in index.html team/index.html termin/index.html impressum/index.html datenschutz/index.html 404.html .htaccess; do
+          for f in index.html team/index.html geschichte/index.html termin/index.html impressum/index.html datenschutz/index.html 404.html .htaccess; do
             test -f "public/$f" || { echo "::error::MISSING: public/$f"; exit 1; }
           done
           if grep -rlE '<pre><code>&lt;|HAHAHUGO|ZgotmplZ|wixstatic\.com|fonts\.googleapis\.com|\{\{[<%]' public --include='*.html'; then

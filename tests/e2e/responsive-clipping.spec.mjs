@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/team/', '/termin/', '/impressum/', '/datenschutz/'];
+const PAGES = ['/', '/team/', '/geschichte/', '/termin/', '/impressum/', '/datenschutz/'];
 const MEDIA_CROP_SELECTORS = '.portrait-frame, .doctor-portrait-frame, .staff-thumb, .svg-map, .booking-iframe-wrap, .faq-item';
 
 async function scrollFullPage(page) {
@@ -156,12 +156,17 @@ test('header navigation and drawer work without clipping', async ({ page }) => {
   const vw = page.viewportSize().width;
 
   if (vw >= 1100) {
-    await expect(page.locator('.desktop-nav')).toBeVisible();
-    await expect(page.locator('.menu-toggle')).toBeHidden();
-    const tops = await page.locator('.desktop-nav .nav-link').evaluateAll((els) =>
-      els.map((el) => Math.round(el.getBoundingClientRect().top))
-    );
-    expect(Math.max(...tops) - Math.min(...tops), 'desktop nav must stay single-line').toBeLessThanOrEqual(4);
+    for (const width of [1100, 1240, 1320, vw]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(page.locator('.desktop-nav')).toBeVisible();
+      await expect(page.locator('.menu-toggle')).toBeHidden();
+      const tops = await page.locator('.desktop-nav .nav-link').evaluateAll((els) =>
+        els.map((el) => Math.round(el.getBoundingClientRect().top))
+      );
+      expect(Math.max(...tops) - Math.min(...tops), `desktop nav must stay single-line at ${width}px`).toBeLessThanOrEqual(4);
+      const issues = await auditLayoutAndClipping(page, `/ (header @ ${width}px)`);
+      expect(issues, `header layout/clipping issues at ${width}px`).toEqual([]);
+    }
   } else {
     const toggle = page.locator('#menu-toggle');
     const drawer = page.locator('#mobile-nav');
@@ -244,5 +249,27 @@ test('/team/ renders full medical team and therapy dog cleanly', async ({ page }
     'Paolo',
   ]) {
     await expect(page.getByText(name, { exact: false }).first()).toBeVisible();
+  }
+});
+
+test('/geschichte/ documents the Dr. Koll handover and relocation cleanly', async ({ page }) => {
+  await page.goto('/geschichte/');
+  const vw = page.viewportSize().width;
+
+  if (vw >= 1100) {
+    await expect(page.locator('.desktop-nav .nav-link[aria-current="page"]')).toHaveText('Geschichte');
+  }
+
+  await expect(page.locator('.history-timeline-item')).toHaveCount(4);
+  for (const snippet of [
+    'Dr. med. Eberhard Koll',
+    'Dr. Markus Weiß',
+    'Judith Wolf',
+    'Hochvogelplatz 1',
+    'Rotbuchenstraße 1',
+    '01.01.2027',
+    '01.02.2027',
+  ]) {
+    await expect(page.getByText(snippet, { exact: false }).first()).toBeVisible();
   }
 });
