@@ -1,73 +1,81 @@
-<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematische Karte von München-Harlaching: Rotbuchenstraße 1, nahe Isar und U1 St.-Quirin-Platz" preserveAspectRatio="xMidYMid slice">
+<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematische Karte von München: Standort Rotbuchenstraße 1 im Münchner Süden, nahe Isar und südlichem Mittlerem Ring" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <clipPath id="map-bounds">
-      <rect width="600" height="320"/>
+    <clipPath id="munich-map-bounds">
+      <rect width="600" height="360"/>
     </clipPath>
   </defs>
 
-  <g clip-path="url(#map-bounds)">
+  <g clip-path="url(#munich-map-bounds)">
     <!-- Soft cartographic ground -->
-    <rect width="600" height="320" fill="#EDF1EC"/>
+    <rect width="600" height="360" fill="#EDF1EC"/>
 
-    <!-- Green spaces: Isarauen / Flaucher (west) & Perlacher Forst (south) -->
-    <path d="M-10 330 L-10 170 Q36 125 66 56 Q102 10 132 -10 L198 -10 Q168 62 146 126 Q128 190 100 245 Q66 300 44 330 Z" fill="#D5E4D9"/>
-    <path d="M188 330 Q222 276 286 250 Q332 232 390 250 Q462 272 528 330 Z" fill="#D5E4D9"/>
-    <!-- Subtle Friedhof am Perlacher Forst block (east) -->
-    <path d="M402 198 L496 178 L526 246 L426 264 Z" fill="#DDE8DF" opacity="0.85"/>
+    <!-- Green Munich parks & forests -->
+    <!-- Englischer Garten (NE along Isar) -->
+    <path d="M312 145 Q332 98 342 70 Q368 28 395 -4 L424 -4 Q396 46 365 95 Q340 132 324 152 Z" fill="#D5E4D9"/>
+    <!-- Isarauen / Flaucher (SW along Isar) -->
+    <path d="M196 365 L234 365 Q260 296 286 244 Q300 218 310 195 L292 190 Q268 232 238 286 Q216 326 196 365 Z" fill="#D5E4D9"/>
+    <!-- Perlacher Forst (S) -->
+    <path d="M226 365 Q252 318 275 298 Q314 288 350 294 Q388 314 420 365 Z" fill="#D5E4D9"/>
+    <!-- Forstenrieder Park edge (SW) -->
+    <path d="M-4 285 Q72 298 140 315 Q162 336 175 365 L-4 365 Z" fill="#D5E4D9" opacity="0.82"/>
 
-    <!-- Reference Point 1: Isar river & subtle canal hairlines -->
-    <path d="M22 330 Q50 282 68 240 Q88 188 108 130 Q138 66 174 -10" fill="none" stroke="#B4D3DC" stroke-width="17" stroke-linecap="round"/>
-    <path d="M2 330 Q28 280 46 238 Q68 186 90 130" fill="none" stroke="#B4D3DC" stroke-width="3.5" stroke-linecap="round" opacity="0.72"/>
-    <path d="M96 252 Q118 200 134 148 Q152 94 176 46" fill="none" stroke="#B4D3DC" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+    <!-- Reference Point 1: Isar river -->
+    <path d="M210 366 Q222 344 233 323 Q252 288 270 253 Q290 212 310 172 Q336 132 363 93 Q392 44 420 -6" fill="none" stroke="#9ABDE3" stroke-width="11" stroke-linecap="round" opacity="0.72"/>
 
-    <!-- Secondary roads (white minimalist casing, no clutter) -->
-    <!-- Grünwalder Straße -->
-    <path d="M252 86 L214 162 L130 330" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Stadelheimer Straße -->
-    <path d="M214 245 L320 212 L610 150" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Rotbuchenstraße (local approach) -->
-    <path d="M300 171 Q274 202 245 228" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <!-- Radial motorways & main corridors (subtle, uncluttered) -->
+    <!-- A 9 (North) -->
+    <path d="M330 62 Q342 28 356 -6" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M330 62 Q342 28 356 -6" fill="none" stroke="#E4E6E0" stroke-width="3" stroke-linecap="round"/>
+    <!-- A 94 (East) -->
+    <path d="M376 174 Q488 168 606 162" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M376 174 Q488 168 606 162" fill="none" stroke="#E4E6E0" stroke-width="3" stroke-linecap="round"/>
+    <!-- A 8 (Southeast) -->
+    <path d="M368 224 Q396 292 422 366" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M368 224 Q396 292 422 366" fill="none" stroke="#E4E6E0" stroke-width="3" stroke-linecap="round"/>
+    <!-- A 995 / Tegernseer Landstraße (South) -->
+    <path d="M312 248 Q330 306 348 366" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M312 248 Q330 306 348 366" fill="none" stroke="#E4E6E0" stroke-width="3" stroke-linecap="round"/>
+    <!-- A 95 (Southwest) -->
+    <path d="M210 228 Q172 296 135 366" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M210 228 Q172 296 135 366" fill="none" stroke="#E4E6E0" stroke-width="3" stroke-linecap="round"/>
+    <!-- A 96 (West) -->
+    <path d="M204 198 Q100 212 -6 228" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M204 198 Q100 212 -6 228" fill="none" stroke="#E4E6E0" stroke-width="3" stroke-linecap="round"/>
 
-    <!-- Primary arterial: Mittlerer Ring (B 2R) -->
-    <path d="M-10 95 L118 75 L214 86 L282 121 L306 171 L471 139 L610 112" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M-10 95 L118 75 L214 86 L282 121 L306 171 L471 139 L610 112" fill="none" stroke="#E2DEC9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Recognizable Mittlerer Ring (B 2R) loop -->
+    <path d="M240 64 Q285 58 330 62 Q368 72 374 114 Q382 162 372 214 Q354 242 312 248 Q274 234 212 228 Q198 198 204 162 Q210 102 240 64 Z" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M240 64 Q285 58 330 62 Q368 72 374 114 Q382 162 372 214 Q354 242 312 248 Q274 234 212 228 Q198 198 204 162 Q210 102 240 64 Z" fill="none" stroke="#DFDCD0" stroke-width="4.5" stroke-linejoin="round"/>
 
-    <!-- Primary arterial: Tegernseer Landstraße / A 995 -->
-    <path d="M306 171 L338 245 L370 330" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M306 171 L338 245 L370 330" fill="none" stroke="#E2DEC9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Subtle inner Altstadtring halo -->
+    <ellipse cx="297" cy="152" rx="22" ry="15" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.88"/>
 
-    <!-- Isar label along river corridor -->
-    <text transform="translate(88, 198) rotate(-69)" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#2D5A66" text-anchor="middle">ISAR</text>
-
-    <!-- Minimalist top-left district caption -->
-    <text x="20" y="29" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.3" fill="#41585C" paint-order="stroke" stroke="#EDF1EC" stroke-width="4" stroke-linejoin="round">MÜNCHEN · HARLACHING</text>
+    <!-- Minimalist top-left city caption -->
+    <text x="20" y="29" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.5" fill="#41585C" paint-order="stroke" stroke="#EDF1EC" stroke-width="4" stroke-linejoin="round">MÜNCHEN</text>
 
     <!-- Subtle top-right compass N -->
     <g transform="translate(566, 30)" aria-hidden="true">
-      <circle r="13" fill="#FFFFFF" fill-opacity="0.72" stroke="#162A30" stroke-opacity="0.12"/>
+      <circle r="13" fill="#FFFFFF" fill-opacity="0.78" stroke="#162A30" stroke-opacity="0.12"/>
       <path d="M0 -8 L3.2 1.5 L0 -0.4 L-3.2 1.5 Z" fill="#0D5D56"/>
       <text y="9.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7" font-weight="700" fill="#4D6468">N</text>
     </g>
 
-    <!-- Reference Point 2: U1 St.-Quirin-Platz -->
-    <g transform="translate(261, 176)">
-      <rect width="20" height="20" rx="4" fill="#0065AE" stroke="#FFFFFF" stroke-width="1.5"/>
-      <text x="10" y="14.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">U</text>
-    </g>
-    <text x="254" y="191" text-anchor="end" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600" fill="#162A30" paint-order="stroke" stroke="#EDF1EC" stroke-width="4" stroke-linejoin="round">
-      <tspan fill="#0065AE">U1</tspan>&#160;St.-Quirin-Platz
-    </text>
+    <!-- Reference Point 1 Label: ISAR -->
+    <text transform="translate(362, 114) rotate(-56)" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#2C5E8F" text-anchor="middle" paint-order="stroke" stroke="#EDF1EC" stroke-width="3" stroke-linejoin="round">ISAR</text>
 
-    <!-- Practice pin at Rotbuchenstraße 1 (300, 171) -->
-    <circle cx="300" cy="171" r="28" fill="#0D5D56" fill-opacity="0.11"/>
-    <circle cx="300" cy="171" r="16" fill="#0D5D56" fill-opacity="0.19"/>
-    <g transform="translate(300, 171)">
+    <!-- Reference Point 2: Zentrum -->
+    <circle cx="297" cy="152" r="4.8" fill="#162A30" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="297" y="132" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600" fill="#162A30" paint-order="stroke" stroke="#EDF1EC" stroke-width="4" stroke-linejoin="round">Zentrum</text>
+
+    <!-- Practice pin: Rotbuchenstraße 1 (southern Munich, east of Isar near Mittlerer Ring) -->
+    <circle cx="322" cy="248" r="28" fill="#0D5D56" fill-opacity="0.12"/>
+    <circle cx="322" cy="248" r="16" fill="#0D5D56" fill-opacity="0.2"/>
+    <g transform="translate(322, 248)">
       <path d="M0 -34 C-12 -34 -21 -25 -21 -13 C-21 2 0 18 0 18 C0 18 21 2 21 -13 C21 -25 12 -34 0 -34 Z" transform="translate(0, -18)" fill="#0D5D56" stroke="#FFFFFF" stroke-width="2"/>
       <circle cx="0" cy="-31" r="7.2" fill="#FFFFFF"/>
     </g>
 
-    <!-- Floating address pill (cleanly clear of pin and U1 badge) -->
-    <g transform="translate(158, 256)">
+    <!-- Floating address pill (cleanly positioned below pin) -->
+    <g transform="translate(158, 304)">
       <rect width="284" height="40" rx="20" fill="#FFFFFF" stroke="#0D5D56" stroke-opacity="0.22"/>
       <text x="142" y="25" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="13.5" font-weight="600" fill="#162A30">Rotbuchenstraße 1 · 81547 München</text>
     </g>
