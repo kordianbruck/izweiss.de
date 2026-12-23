@@ -1,0 +1,30 @@
+{{- $p := site.Data.practice -}}
+{{- $schema := dict
+  "@context" "https://schema.org"
+  "@type" "MedicalClinic"
+  "name" $p.brand.fullName
+  "url" site.BaseURL
+  "telephone" $p.contact.phoneHref
+  "email" $p.contact.email
+  "description" site.Params.description
+  "medicalSpecialty" (slice "PrimaryCare" "Hematology" "Oncology" "PalliativeCare")
+  "address" (dict
+    "@type" "PostalAddress"
+    "streetAddress" $p.contact.street
+    "postalCode" $p.contact.postalCode
+    "addressLocality" $p.contact.city
+    "addressCountry" "DE"
+  )
+  "openingHoursSpecification" (slice
+    (dict "@type" "OpeningHoursSpecification" "dayOfWeek" (slice "Monday" "Thursday") "opens" "07:00" "closes" "12:00")
+    (dict "@type" "OpeningHoursSpecification" "dayOfWeek" (slice "Monday" "Thursday") "opens" "14:30" "closes" "19:00")
+    (dict "@type" "OpeningHoursSpecification" "dayOfWeek" "Tuesday" "opens" "08:00" "closes" "12:00")
+    (dict "@type" "OpeningHoursSpecification" "dayOfWeek" "Tuesday" "opens" "14:30" "closes" "17:00")
+    (dict "@type" "OpeningHoursSpecification" "dayOfWeek" (slice "Wednesday" "Friday") "opens" "08:00" "closes" "12:00")
+  )
+-}}
+{{- with resources.Get "images/hero.jpg" -}}
+  {{- $img := .Fill "1200x630 jpg q82 center" -}}
+  {{- $schema = merge $schema (dict "image" $img.Permalink) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $schema | jsonify (dict "noHTMLEscape" true) | safeJS }}</script>

@@ -1,0 +1,37 @@
+{{- $p := site.Data.practice -}}
+<section class="section welcome-section" id="willkommen">
+  <div class="container welcome-grid">
+    <div class="welcome-media reveal">
+      <div class="portrait-sticky">
+        <div class="portrait-frame">
+          {{ partial "picture.html" (dict
+            "src" "images/dr-weiss.png"
+            "alt" $p.welcome.imageAlt
+            "widths" (slice 480 760 916)
+            "sizes" "(max-width: 1023px) 100vw, 38vw"
+            "class" "portrait-image"
+            "loading" "lazy"
+          ) }}
+        </div>
+        <div class="portrait-caption">
+          <strong>{{ $p.welcome.captionTitle }}</strong>
+          <span>{{ $p.welcome.captionSub }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="welcome-content reveal">
+      <p class="eyebrow">{{ $p.welcome.eyebrow }}</p>
+      <h2 class="section-heading">{{ $p.welcome.heading }}</h2>
+      <p class="welcome-salutation">{{ $p.welcome.salutation }}</p>
+      <div class="welcome-body">
+        {{- range $p.welcome.paragraphs }}
+        <p>{{ . }}</p>
+        {{- end }}
+      </div>
+      <blockquote class="welcome-signature">
+        {{ $p.welcome.signature }}
+      </blockquote>
+    </div>
+  </div>
+</section>

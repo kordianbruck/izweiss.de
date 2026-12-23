@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $p := site.Data.practice -}}
+  {{- $title := cond .IsHome (printf "%s – %s" site.Title "München") (printf "%s | %s" .Title site.Title) -}}
+  {{- $desc := .Params.description | default site.Params.description -}}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="theme-color" content="{{ site.Params.themeColor }}">
+  <meta name="format-detection" content="telephone=no">
+
+  {{- with resources.Get "images/logo.png" }}
+    {{- $fav32 := .Fit "32x32 png" -}}
+    {{- $apple := .Fit "180x180 png" -}}
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ $fav32.RelPermalink }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ $apple.RelPermalink }}">
+  {{- end }}
+
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  {{- with resources.Get "images/hero.jpg" }}
+    {{- $og := .Fill "1200x630 jpg q82 center" -}}
+    <meta property="og:image" content="{{ $og.Permalink }}">
+    <meta property="og:image:width" content="{{ $og.Width }}">
+    <meta property="og:image:height" content="{{ $og.Height }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ $og.Permalink }}">
+  {{- end }}
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+
+  {{- range site.Params.preloadFonts }}
+    <link rel="preload" href="{{ . | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{- end }}
+
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+  {{- $js := resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+
+  {{- if .IsHome }}
+    {{ partial "schema-org.html" . }}
+  {{- end }}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+  {{ partial "header.html" . }}
+  <main id="main-content" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

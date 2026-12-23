@@ -1,0 +1,28 @@
+{{- $p := site.Data.practice -}}
+<section class="section faq-section" id="faq">
+  <div class="container faq-grid">
+    <div class="faq-intro reveal">
+      <p class="eyebrow">{{ $p.faq.eyebrow }}</p>
+      <h2 class="section-heading">{{ $p.faq.heading }}</h2>
+      <p class="section-subtitle">{{ $p.faq.subtitle }}</p>
+      <a class="inline-cta" href="{{ "/#kontakt" | relURL }}">
+        <span>Noch Fragen? Kontakt aufnehmen</span>
+        {{ partial "icon.html" "arrow-right" }}
+      </a>
+    </div>
+
+    <div class="faq-list reveal">
+      {{- range $i, $item := $p.faq.items }}
+      <details class="faq-item"{{ if eq $i 0 }} open{{ end }}>
+        <summary class="faq-question">
+          <span>{{ $item.question }}</span>
+          <span class="faq-chevron" aria-hidden="true">{{ partial "icon.html" "chevron-down" }}</span>
+        </summary>
+        <div class="faq-answer">
+          <p>{{ $item.answer }}</p>
+        </div>
+      </details>
+      {{- end }}
+    </div>
+  </div>
+</section>

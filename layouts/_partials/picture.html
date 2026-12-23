@@ -1,0 +1,47 @@
+{{- /* Responsive WebP + fallback <picture> partial using Hugo image processing. */ -}}
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $widths := .widths | default (slice 480 800 1200) -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- $class := .class | default "" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $fetchpriority := .fetchpriority | default "" -}}
+{{- $decoding := cond (eq $loading "eager") "sync" "async" -}}
+{{- $res := resources.Get $src -}}
+{{- if $res -}}
+  {{- $isPNG := eq $res.MediaType.SubType "png" -}}
+  {{- $fallbackExt := cond $isPNG "jpg" "jpg" -}}
+  {{- $webpSrcset := slice -}}
+  {{- $fbSrcset := slice -}}
+  {{- $defaultImg := $res -}}
+  {{- range $w := $widths -}}
+    {{- if le $w $res.Width -}}
+      {{- $webp := $res.Resize (printf "%dx webp q84" $w) -}}
+      {{- $fb := $res.Resize (printf "%dx %s q84" $w $fallbackExt) -}}
+      {{- $webpSrcset = $webpSrcset | append (printf "%s %dw" $webp.RelPermalink $webp.Width) -}}
+      {{- $fbSrcset = $fbSrcset | append (printf "%s %dw" $fb.RelPermalink $fb.Width) -}}
+      {{- $defaultImg = $fb -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $webpSrcset -}}
+    {{- $webp := $res.Resize (printf "%dx webp q84" $res.Width) -}}
+    {{- $fb := $res.Resize (printf "%dx %s q84" $res.Width $fallbackExt) -}}
+    {{- $webpSrcset = $webpSrcset | append (printf "%s %dw" $webp.RelPermalink $webp.Width) -}}
+    {{- $fbSrcset = $fbSrcset | append (printf "%s %dw" $fb.RelPermalink $fb.Width) -}}
+    {{- $defaultImg = $fb -}}
+  {{- end -}}
+  <picture>
+    <source type="image/webp" srcset="{{ delimit $webpSrcset ", " }}" sizes="{{ $sizes }}">
+    <img
+      {{- with $class }} class="{{ . }}"{{ end }}
+      src="{{ $defaultImg.RelPermalink }}"
+      srcset="{{ delimit $fbSrcset ", " }}"
+      sizes="{{ $sizes }}"
+      width="{{ $defaultImg.Width }}"
+      height="{{ $defaultImg.Height }}"
+      alt="{{ $alt }}"
+      loading="{{ $loading }}"
+      decoding="{{ $decoding }}"
+      {{- with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+  </picture>
+{{- end -}}

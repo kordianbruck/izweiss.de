@@ -1,0 +1,41 @@
+{{- $p := site.Data.practice -}}
+<section class="section section-deep transition-section" id="about">
+  <div class="container">
+    <div class="transition-header reveal">
+      <p class="eyebrow eyebrow-light">
+        <span class="eyebrow-dot eyebrow-dot-warm" aria-hidden="true"></span>
+        {{ $p.transition.eyebrow }}
+      </p>
+      <h2 class="transition-heading">{{ replace $p.transition.heading "\n" "<br>" | safeHTML }}</h2>
+      <p class="transition-lead">{{ $p.transition.lead }}</p>
+    </div>
+
+    <div class="transition-grid">
+      {{- range $p.transition.steps }}
+      <article class="transition-card reveal">
+        <div class="transition-card-top">
+          <span class="transition-step">{{ .step }}</span>
+          <span class="transition-timing">{{ .timing }}</span>
+        </div>
+        <p class="transition-label">{{ .label }}</p>
+        <h3 class="transition-title">
+          {{- if .url }}
+          <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .title }}</a>
+          {{- else }}
+          {{ .title }}
+          {{- end }}
+        </h3>
+        <p class="transition-text">{{ .text }}</p>
+        {{- $url := .url -}}
+        {{- $linkLabel := .linkLabel | default "Mehr erfahren" -}}
+        {{- with $url }}
+        <a class="transition-link" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>
+          <span>{{ $linkLabel }}</span>
+          {{ partial "icon.html" (cond (hasPrefix . "http") "external-link" "arrow-right") }}
+        </a>
+        {{- end }}
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>

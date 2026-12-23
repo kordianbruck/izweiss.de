@@ -1,0 +1,61 @@
+{{- $p := site.Data.practice -}}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="footer-brand" href="{{ "/" | relURL }}" aria-label="{{ $p.brand.fullName }}">
+          {{- with resources.Get "images/logo.png" }}
+          <span class="footer-logo-badge">
+            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
+          </span>
+          {{- end }}
+          <span class="footer-brand-text">
+            <strong>{{ $p.brand.name }}</strong>
+            <span>{{ $p.brand.doctor }}</span>
+          </span>
+        </a>
+        <p class="footer-tagline">Hausärztliche Versorgung und internistische Schwerpunkte mit Zeit für das persönliche Gespräch in München.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="{{ "/#about" | relURL }}">Die Praxis &amp; Umzug</a></li>
+          <li><a href="{{ "/#Leistungen" | relURL }}">Unsere Leistungen</a></li>
+          <li><a href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Untersuchungsmodalitäten</a></li>
+          <li><a href="{{ "/#Therapien" | relURL }}">Therapien</a></li>
+          <li><a href="{{ "/#faq" | relURL }}">Häufige Fragen</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Kontakt</h3>
+        <address class="footer-address">
+          {{ $p.brand.fullName }}<br>
+          <a href="{{ $p.contact.mapsURL }}" target="_blank" rel="noopener noreferrer">{{ $p.contact.street }}<br>{{ $p.contact.postalCode }} {{ $p.contact.city }}</a>
+        </address>
+        <ul class="footer-contact-list">
+          <li><a href="tel:{{ $p.contact.phoneHref }}">{{ $p.contact.phoneDisplay }}</a></li>
+          <li><a href="mailto:{{ $p.contact.email }}">{{ $p.contact.email }}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Sprechzeiten</h3>
+        <ul class="footer-hours">
+          {{- range $p.hours }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; {{ now.Year }} {{ $p.brand.fullName }}</p>
+      <nav class="footer-legal" aria-label="Rechtliches">
+        <a href="{{ "/impressum/" | relURL }}">Impressum</a>
+        <a href="{{ "/datenschutz/" | relURL }}">Datenschutz</a>
+      </nav>
+    </div>
+  </div>
+</footer>

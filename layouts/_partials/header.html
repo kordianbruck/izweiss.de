@@ -1,0 +1,83 @@
+{{- $p := site.Data.practice -}}
+{{- $bookingURL := site.Params.bookingURL -}}
+{{- $ctaHref := cond (ne $bookingURL "") $bookingURL ("/#kontakt" | relURL) -}}
+{{- $ctaExternal := ne $bookingURL "" -}}
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ $p.brand.fullName }} – Startseite">
+      {{- with resources.Get "images/logo.png" }}
+      <img class="brand-logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" decoding="async">
+      {{- end }}
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">{{ $p.brand.name }}</span>
+        <span class="brand-doctor">{{ $p.brand.doctor }}</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Hauptnavigation">
+      <a class="nav-link" href="{{ "/#about" | relURL }}">Die Praxis</a>
+      <a class="nav-link" href="{{ "/#Leistungen" | relURL }}">Leistungen</a>
+      <a class="nav-link" href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Untersuchungen</a>
+      <a class="nav-link" href="{{ "/#Therapien" | relURL }}">Therapien</a>
+      <a class="nav-link" href="{{ "/#faq" | relURL }}">FAQ</a>
+      <a class="nav-link" href="{{ "/#kontakt" | relURL }}">Kontakt</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:{{ $p.contact.phoneHref }}" aria-label="Anrufen: {{ $p.contact.phoneDisplay }}">
+        {{ partial "icon.html" "phone" }}
+        <span class="header-phone-text">{{ $p.contact.phoneDisplay }}</span>
+      </a>
+      <a class="btn btn-primary btn-sm header-cta" href="{{ $ctaHref }}"{{ if $ctaExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        Termin buchen
+      </a>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen">
+        {{ partial "icon.html" "menu" }}
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="mobile-drawer" id="mobile-nav" aria-label="Mobiles Menü" aria-hidden="true" hidden>
+  <div class="drawer-header">
+    <a class="brand brand-compact" href="{{ "/" | relURL }}">
+      {{- with resources.Get "images/logo.png" }}
+      <img class="brand-logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+      {{- end }}
+      <span class="brand-text">
+        <span class="brand-name">{{ $p.brand.doctor }}</span>
+      </span>
+    </a>
+    <button class="menu-close" type="button" id="menu-close" aria-label="Menü schließen">
+      {{ partial "icon.html" "x" }}
+    </button>
+  </div>
+
+  <nav class="drawer-nav" aria-label="Mobile Navigation">
+    <a class="drawer-link" href="{{ "/" | relURL }}">Startseite</a>
+    <a class="drawer-link" href="{{ "/#about" | relURL }}">Die Praxis &amp; Umzug</a>
+    <a class="drawer-link" href="{{ "/#willkommen" | relURL }}">Persönliche Vorstellung</a>
+    <a class="drawer-link" href="{{ "/#Leistungen" | relURL }}">Leistungen</a>
+    <a class="drawer-link" href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Untersuchungsmodalitäten</a>
+    <a class="drawer-link" href="{{ "/#Therapien" | relURL }}">Therapien</a>
+    <a class="drawer-link" href="{{ "/#faq" | relURL }}">Häufige Fragen</a>
+    <a class="drawer-link" href="{{ "/#kontakt" | relURL }}">Kontakt &amp; Sprechzeiten</a>
+  </nav>
+
+  <div class="drawer-footer">
+    <a class="btn btn-primary btn-block" href="{{ $ctaHref }}"{{ if $ctaExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+      Termin buchen
+    </a>
+    <a class="drawer-contact-link" href="tel:{{ $p.contact.phoneHref }}">
+      {{ partial "icon.html" "phone" }}
+      <span>{{ $p.contact.phoneDisplay }}</span>
+    </a>
+    <p class="drawer-hours">
+      Mo &amp; Do: 07:00–12:00, 14:30–19:00<br>
+      Di: 08:00–12:00, 14:30–17:00<br>
+      Mi &amp; Fr: 08:00–12:00 Uhr
+    </p>
+  </div>
+</aside>

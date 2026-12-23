@@ -1,0 +1,145 @@
+{{- $p := site.Data.practice -}}
+{{- $bookingURL := site.Params.bookingURL -}}
+<section class="section section-linen contact-section" id="kontakt">
+  <div class="container">
+    <div class="section-header section-header-center reveal">
+      <p class="eyebrow">Kontakt &amp; Anfahrt</p>
+      <h2 class="section-heading">Wir sind für Sie da</h2>
+      <p class="section-subtitle">Vereinbaren Sie Ihren Termin telefonisch oder per E-Mail – wir nehmen uns Zeit für Ihr Anliegen.</p>
+    </div>
+
+    <div class="contact-grid">
+      <article class="contact-card reveal">
+        <div class="contact-card-head">
+          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "clock" }}</span>
+          <div>
+            <h3>Sprechzeiten &amp; Kontakt</h3>
+            <p class="contact-card-note">{{ $p.hoursNote }}</p>
+          </div>
+        </div>
+
+        <dl class="schedule-table">
+          {{- range $p.schedule }}
+          <div class="schedule-row">
+            <dt>{{ .day }}</dt>
+            <dd>
+              {{- range $idx, $slot := .slots }}
+                {{- if $idx }}<br>{{ end }}{{ $slot }}
+              {{- end }}
+            </dd>
+          </div>
+          {{- end }}
+        </dl>
+
+        <div class="contact-actions">
+          <a class="contact-action-row" href="tel:{{ $p.contact.phoneHref }}">
+            <span class="action-icon" aria-hidden="true">{{ partial "icon.html" "phone" }}</span>
+            <span class="action-body">
+              <span class="action-label">Telefon</span>
+              <strong class="action-value">{{ $p.contact.phoneDisplay }}</strong>
+            </span>
+          </a>
+          <a class="contact-action-row" href="mailto:{{ $p.contact.email }}">
+            <span class="action-icon" aria-hidden="true">{{ partial "icon.html" "mail" }}</span>
+            <span class="action-body">
+              <span class="action-label">E-Mail</span>
+              <strong class="action-value">{{ $p.contact.email }}</strong>
+            </span>
+          </a>
+          {{- with $bookingURL }}
+          <a class="btn btn-primary btn-block" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            {{ partial "icon.html" "calendar" }}
+            <span>Online-Termin buchen</span>
+          </a>
+          {{- end }}
+        </div>
+      </article>
+
+      <article class="contact-card map-card reveal">
+        <div class="contact-card-head">
+          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "map-pin" }}</span>
+          <div>
+            <h3>Standort &amp; Anfahrt</h3>
+            <p class="contact-card-note">{{ $p.contact.district }}</p>
+          </div>
+        </div>
+
+        <div class="svg-map" role="img" aria-label="Stilisierte Umgebungskarte: Rotbuchenstraße 1, 81547 München">
+          <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="560" height="280" fill="#E8EFEA"/>
+            <!-- Subtle park & green blocks (Perlacher Forst / Harlaching character) -->
+            <path d="M0 190 Q120 170 210 225 L260 280 L0 280 Z" fill="#D5E4DA"/>
+            <path d="M390 0 L560 0 L560 120 Q470 110 410 60 Z" fill="#D5E4DA"/>
+            <rect x="65" y="42" width="84" height="58" rx="8" fill="#DCE6E1"/>
+            <rect x="176" y="42" width="96" height="54" rx="8" fill="#DCE6E1"/>
+            <rect x="310" y="46" width="82" height="50" rx="8" fill="#DCE6E1"/>
+            <rect x="74" y="124" width="76" height="48" rx="8" fill="#DCE6E1"/>
+            <rect x="180" y="124" width="92" height="52" rx="8" fill="#DCE6E1"/>
+            <rect x="312" y="124" width="110" height="56" rx="8" fill="#DCE6E1"/>
+            <rect x="444" y="142" width="86" height="68" rx="8" fill="#DCE6E1"/>
+            <rect x="304" y="206" width="116" height="52" rx="8" fill="#DCE6E1"/>
+            <!-- Subtle street grid -->
+            <path d="M0 112 H560" stroke="#FFFFFF" stroke-width="10"/>
+            <path d="M0 192 H560" stroke="#FFFFFF" stroke-width="7"/>
+            <path d="M0 30 H560" stroke="#FFFFFF" stroke-width="5"/>
+            <path d="M162 0 V280" stroke="#FFFFFF" stroke-width="9"/>
+            <path d="M292 0 V280" stroke="#FFFFFF" stroke-width="11"/>
+            <path d="M432 0 V280" stroke="#FFFFFF" stroke-width="7"/>
+            <path d="M44 0 L52 280" stroke="#FFFFFF" stroke-width="5"/>
+            <!-- Subtle accent road (Rotbuchenstraße feel) -->
+            <path d="M0 112 H560" stroke="#C6D6D1" stroke-width="1.2" stroke-dasharray="6 6"/>
+            <path d="M292 0 V280" stroke="#C6D6D1" stroke-width="1.2" stroke-dasharray="6 6"/>
+            <!-- District label -->
+            <text x="20" y="24" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" fill="#5D7478" letter-spacing="1.2">UNTERGIESING-HARLACHING</text>
+            <!-- Soft pulse ring -->
+            <circle cx="292" cy="112" r="34" fill="#0D5D56" fill-opacity="0.12"/>
+            <circle cx="292" cy="112" r="20" fill="#0D5D56" fill-opacity="0.2"/>
+            <!-- Pin -->
+            <g transform="translate(292, 112)">
+              <path d="M0 -30 C-11 -30 -19 -22 -19 -11 C-19 3 0 20 0 20 C0 20 19 3 19 -11 C19 -22 11 -30 0 -30 Z" fill="#0D5D56"/>
+              <circle cx="0" cy="-11" r="7" fill="#FFFFFF"/>
+            </g>
+            <!-- Address pill -->
+            <g transform="translate(186, 146)">
+              <rect width="212" height="36" rx="18" fill="#FFFFFF" stroke="#0D5D56" stroke-opacity="0.18"/>
+              <text x="106" y="22" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600" fill="#162A30">Rotbuchenstraße 1 · 81547 München</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-address">
+          <strong>{{ $p.brand.fullName }}</strong><br>
+          {{ $p.contact.street }}, {{ $p.contact.postalCode }} {{ $p.contact.city }}
+          <p class="map-note">{{ $p.contact.relocationNote }}</p>
+        </div>
+
+        <div class="map-links">
+          <a class="btn btn-primary btn-sm" href="{{ $p.contact.mapsURL }}" target="_blank" rel="noopener noreferrer">
+            <span>In Google Maps öffnen</span>
+            {{ partial "icon.html" "external-link" }}
+          </a>
+          <a class="btn btn-secondary btn-sm" href="{{ $p.contact.osmURL }}" target="_blank" rel="noopener noreferrer">
+            <span>In OpenStreetMap öffnen</span>
+            {{ partial "icon.html" "external-link" }}
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="emergency-bar reveal" role="region" aria-label="{{ $p.emergency.title }}">
+      <div class="emergency-head">
+        <span class="emergency-icon" aria-hidden="true">{{ partial "icon.html" "alert" }}</span>
+        <strong>{{ $p.emergency.title }}</strong>
+      </div>
+      <div class="emergency-items">
+        {{- range $p.emergency.items }}
+        <div class="emergency-item">
+          <span class="emergency-label">{{ .label }}</span>
+          <a class="emergency-number" href="{{ .href }}">{{ .number }}</a>
+          <span class="emergency-note">{{ .note }}</span>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
