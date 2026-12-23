@@ -135,4 +135,50 @@
       reveals.forEach((el) => el.classList.add("is-visible"));
     }
   }
+
+  // --- DSGVO 2-click medatixx x.webtermin booking embed ---
+  const embedBox = document.querySelector("[data-medatixx-embed]");
+  if (embedBox) {
+    const consentPanel = embedBox.querySelector("[data-embed-consent]");
+    const loadBtn = embedBox.querySelector("[data-load-embed]");
+    const target = embedBox.querySelector("[data-embed-target]");
+    const externalLink = embedBox.querySelector("[data-external-booking-link]");
+    const tabs = Array.from(embedBox.querySelectorAll("[data-calendar-tab]"));
+    let activeURL = embedBox.dataset.bookingUrl || "";
+    const iframeHeight = embedBox.dataset.iframeHeight || "760";
+    let iframeEl = null;
+
+    const mountIframe = (url) => {
+      if (!target || !url) return;
+      if (!iframeEl) {
+        iframeEl = document.createElement("iframe");
+        iframeEl.title = "Online-Terminbuchung (medatixx x.webtermin)";
+        iframeEl.height = iframeHeight;
+        iframeEl.loading = "eager";
+        iframeEl.referrerPolicy = "strict-origin-when-cross-origin";
+        iframeEl.allow = "clipboard-write";
+        target.appendChild(iframeEl);
+      }
+      iframeEl.src = url;
+      target.hidden = false;
+      if (consentPanel) consentPanel.hidden = true;
+    };
+
+    if (loadBtn) {
+      loadBtn.addEventListener("click", () => mountIframe(activeURL));
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeURL = tab.dataset.calendarUrl || activeURL;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        if (externalLink && activeURL) externalLink.href = activeURL;
+        if (iframeEl && activeURL) iframeEl.src = activeURL;
+      });
+    });
+  }
 })();

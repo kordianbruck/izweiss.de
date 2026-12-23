@@ -1,0 +1,118 @@
+{{ define "main" }}
+{{- $t := hugo.Data.team -}}
+{{- $p := hugo.Data.practice -}}
+<section class="page-hero">
+  <div class="container">
+    <a class="back-link" href="{{ "/" | relURL }}">
+      <span aria-hidden="true">←</span> Zur Startseite
+    </a>
+    <p class="eyebrow eyebrow-pill">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      {{ $t.eyebrow }}
+    </p>
+    <h1 class="page-hero-title">{{ $t.heading }}</h1>
+    <p class="page-hero-lead">{{ $t.lead }}</p>
+  </div>
+</section>
+
+<section class="section team-lead-section">
+  <div class="container">
+    <article class="doctor-card reveal">
+      <div class="doctor-media">
+        <div class="doctor-portrait-frame">
+          {{ partial "picture.html" (dict
+            "src" $t.leadDoctor.image
+            "alt" $t.leadDoctor.imageAlt
+            "widths" (slice 480 760 916)
+            "sizes" "(max-width: 960px) 100vw, 380px"
+            "class" "portrait-image"
+            "loading" "eager"
+            "fetchpriority" "high"
+          ) }}
+        </div>
+      </div>
+
+      <div class="doctor-content">
+        <p class="eyebrow">{{ $t.leadDoctor.role }}</p>
+        <h2 class="doctor-name">{{ $t.leadDoctor.name }}</h2>
+        <div class="doctor-bio">
+          {{- range $t.leadDoctor.bio }}
+          <p>{{ . }}</p>
+          {{- end }}
+        </div>
+
+        <div class="doctor-meta">
+          <h3 class="doctor-meta-label">Schwerpunkte</h3>
+          <ul class="specialty-list">
+            {{- range $t.leadDoctor.specialties }}
+            <li class="specialty-pill">{{ . }}</li>
+            {{- end }}
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section section-linen team-staff-section">
+  <div class="container">
+    <div class="section-header section-header-center reveal">
+      <p class="eyebrow">{{ $t.staff.eyebrow }}</p>
+      <h2 class="section-heading">{{ $t.staff.heading }}</h2>
+      <p class="section-subtitle">{{ $t.staff.notice }}</p>
+    </div>
+
+    <div class="team-grid">
+      {{- range $t.staff.members }}
+      <article class="team-card reveal">
+        <div class="team-avatar-wrap">
+          {{- if .image }}
+          {{ partial "picture.html" (dict
+            "src" .image
+            "alt" .name
+            "widths" (slice 400 640)
+            "sizes" "(max-width: 640px) 100vw, 360px"
+            "class" "team-avatar-img"
+            "loading" "lazy"
+          ) }}
+          {{- else }}
+          <div class="team-avatar-placeholder" role="img" aria-label="Platzhalterbild für {{ .name }}">
+            <span class="team-placeholder-icon" aria-hidden="true">{{ partial "icon.html" "users" }}</span>
+            <span class="team-placeholder-badge">Profil folgt</span>
+          </div>
+          {{- end }}
+        </div>
+
+        <div class="team-card-body">
+          <p class="team-role">{{ .role }}</p>
+          <h3 class="team-name">{{ .name }}</h3>
+          <p class="team-focus">{{ .focus }}</p>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section team-cta-section">
+  <div class="container">
+    <div class="team-cta-card reveal">
+      <div class="team-cta-copy">
+        <p class="eyebrow">{{ $t.cta.eyebrow }}</p>
+        <h2>{{ $t.cta.heading }}</h2>
+        <p>{{ $t.cta.text }}</p>
+      </div>
+      <div class="team-cta-actions">
+        <a class="btn btn-primary" href="{{ "/termin/" | relURL }}">
+          {{ partial "icon.html" "calendar" }}
+          <span>Termin vereinbaren</span>
+        </a>
+        <a class="btn btn-secondary" href="tel:{{ $p.contact.phoneHref }}">
+          {{ partial "icon.html" "phone" }}
+          <span>{{ $p.contact.phoneDisplay }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

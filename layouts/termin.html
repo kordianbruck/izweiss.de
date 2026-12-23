@@ -1,0 +1,206 @@
+{{ define "main" }}
+{{- $b := hugo.Data.booking -}}
+{{- $p := hugo.Data.practice -}}
+{{- $activeCalendars := slice -}}
+{{- range $b.calendars -}}
+  {{- if .url -}}
+    {{- $activeCalendars = $activeCalendars | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $defaultURL := $b.url -}}
+{{- if and (eq $defaultURL "") (gt (len $activeCalendars) 0) -}}
+  {{- $defaultURL = (index $activeCalendars 0).url -}}
+{{- end -}}
+{{- $isLive := and (ne $defaultURL "") (or (eq $b.mode "embed") (eq $b.mode "link")) -}}
+
+<section class="page-hero">
+  <div class="container">
+    <a class="back-link" href="{{ "/" | relURL }}">
+      <span aria-hidden="true">←</span> Zur Startseite
+    </a>
+    <p class="eyebrow eyebrow-pill">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      {{ $b.eyebrow }}
+    </p>
+    <h1 class="page-hero-title">{{ $b.heading }}</h1>
+    <p class="page-hero-lead">{{ $b.lead }}</p>
+  </div>
+</section>
+
+<section class="section booking-main-section">
+  <div class="container">
+    {{- if and $isLive (eq $b.mode "embed") }}
+    <div class="booking-panel reveal" data-medatixx-embed data-booking-url="{{ $defaultURL }}" data-iframe-height="{{ $b.iframeHeight | default 760 }}">
+      {{- if gt (len $activeCalendars) 1 }}
+      <div class="calendar-tabs" role="tablist" aria-label="Terminkalender wählen">
+        {{- range $i, $cal := $activeCalendars }}
+        <button
+          type="button"
+          class="filter-pill{{ if eq $i 0 }} is-active{{ end }}"
+          role="tab"
+          aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+          data-calendar-tab
+          data-calendar-url="{{ $cal.url }}">
+          {{ $cal.title }}
+        </button>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      <div class="booking-consent" data-embed-consent>
+        <span class="icon-badge booking-consent-icon" aria-hidden="true">{{ partial "icon.html" "shield-check" }}</span>
+        <h2>{{ $b.consent.title }}</h2>
+        <p>{{ $b.consent.text }}</p>
+        <p class="booking-privacy-hint">
+          Weitere Informationen finden Sie in unserer <a href="{{ "/datenschutz/" | relURL }}">Datenschutzerklärung</a>.
+        </p>
+        <div class="booking-consent-actions">
+          <button type="button" class="btn btn-primary" data-load-embed>
+            {{ partial "icon.html" "calendar" }}
+            <span>{{ $b.consent.buttonLabel }}</span>
+          </button>
+          <a class="btn btn-secondary" href="{{ $defaultURL }}" target="_blank" rel="noopener noreferrer" data-external-booking-link>
+            <span>{{ $b.consent.externalLabel }}</span>
+            {{ partial "icon.html" "external-link" }}
+          </a>
+        </div>
+      </div>
+
+      <div class="booking-iframe-wrap" data-embed-target hidden></div>
+    </div>
+
+    {{- else if and $isLive (eq $b.mode "link") }}
+    <div class="booking-panel booking-status reveal">
+      <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "calendar" }}</span>
+      <span class="booking-badge booking-badge-live">{{ $b.provider }} · Echtzeit-Kalender</span>
+      <h2>Direkt online Termin buchen</h2>
+      <p>Sie werden zur geschützten Online-Terminbuchung von <strong>{{ $b.provider }}</strong> weitergeleitet, um freie Termine in Echtzeit auszuwählen.</p>
+      <div class="booking-status-actions">
+        <a class="btn btn-primary" href="{{ $defaultURL }}" target="_blank" rel="noopener noreferrer">
+          {{ partial "icon.html" "calendar" }}
+          <span>Zur Online-Terminbuchung</span>
+          {{ partial "icon.html" "external-link" }}
+        </a>
+        <a class="btn btn-secondary" href="tel:{{ $p.contact.phoneHref }}">
+          {{ partial "icon.html" "phone" }}
+          <span>{{ $p.contact.phoneDisplay }}</span>
+        </a>
+      </div>
+      <p class="booking-privacy-hint">
+        Beim Klick verlassen Sie unsere statische Website und wechseln zu medatixx. Hinweise finden Sie in unserer <a href="{{ "/datenschutz/" | relURL }}">Datenschutzerklärung</a>.
+      </p>
+    </div>
+
+    {{- else }}
+    <div class="booking-panel booking-status reveal">
+      <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "calendar" }}</span>
+      <span class="booking-badge">{{ $b.placeholderNotice.badge }}</span>
+      <h2>{{ $b.placeholderNotice.title }}</h2>
+      <p>{{ $b.placeholderNotice.text }}</p>
+      <div class="booking-status-actions">
+        <a class="btn btn-primary" href="tel:{{ $p.contact.phoneHref }}">
+          {{ partial "icon.html" "phone" }}
+          <span>{{ $p.contact.phoneDisplay }}</span>
+        </a>
+        <a class="btn btn-secondary" href="mailto:{{ $p.contact.email }}">
+          {{ partial "icon.html" "mail" }}
+          <span>{{ $p.contact.email }}</span>
+        </a>
+      </div>
+      <p class="booking-privacy-hint">
+        Die Einbindung erfolgt datensparsam über eine DSGVO-konforme 2-Klick-Lösung. Details in unserer <a href="{{ "/datenschutz/" | relURL }}">Datenschutzerklärung</a>.
+      </p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section section-linen booking-calendars-section">
+  <div class="container">
+    <div class="section-header section-header-center reveal">
+      <p class="eyebrow">Terminarten</p>
+      <h2 class="section-heading">Welchen Termin möchten Sie vereinbaren?</h2>
+      <p class="section-subtitle">Eine kurze Übersicht unserer Terminbereiche mit Hinweisen zur Kostenübernahme.</p>
+    </div>
+
+    <div class="booking-calendars">
+      {{- range $b.calendars }}
+      <article class="service-card booking-category-card reveal">
+        <div class="service-card-top">
+          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" .icon }}</span>
+          <span class="coverage-badge coverage-{{ .coverage }}">{{ .coverageLabel }}</span>
+        </div>
+        <h3 class="service-title">{{ .title }}</h3>
+        <p class="service-description">{{ .description }}</p>
+        <div class="booking-category-action">
+          {{- if and $isLive .url }}
+          <a class="inline-cta" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+            <span>Termin wählen</span>
+            {{ partial "icon.html" "external-link" }}
+          </a>
+          {{- else }}
+          <a class="inline-cta" href="tel:{{ $p.contact.phoneHref }}">
+            <span>Telefonisch anfragen</span>
+            {{ partial "icon.html" "arrow-right" }}
+          </a>
+          {{- end }}
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section booking-support-section">
+  <div class="container">
+    <div class="contact-grid">
+      <article class="contact-card reveal">
+        <div class="contact-card-head">
+          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "clock" }}</span>
+          <div>
+            <h3>Telefonische Erreichbarkeit</h3>
+            <p class="contact-card-note">{{ $p.hoursNote }}</p>
+          </div>
+        </div>
+        <dl class="schedule-table">
+          {{- range $p.schedule }}
+          <div class="schedule-row">
+            <dt>{{ .day }}</dt>
+            <dd>
+              {{- range $idx, $slot := .slots }}
+                {{- if $idx }}<br>{{ end }}{{ $slot }}
+              {{- end }}
+            </dd>
+          </div>
+          {{- end }}
+        </dl>
+        <a class="inline-cta" href="{{ "/#kontakt" | relURL }}">
+          <span>Standort &amp; Anfahrt ansehen</span>
+          {{ partial "icon.html" "arrow-right" }}
+        </a>
+      </article>
+
+      <article class="contact-card checklist-card reveal">
+        <div class="contact-card-head">
+          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "check" }}</span>
+          <div>
+            <h3>Für Ihren Termin</h3>
+            <p class="contact-card-note">Bitte nach Möglichkeit mitbringen</p>
+          </div>
+        </div>
+        <ul class="diagnostic-list checklist-list">
+          {{- range $b.checklist }}
+          <li>
+            <span class="check-icon" aria-hidden="true">{{ partial "icon.html" "check" }}</span>
+            <span>{{ . }}</span>
+          </li>
+          {{- end }}
+        </ul>
+        <p class="checklist-note">
+          Bitte beachten Sie: Senden Sie sensible medizinische Befunde nach Möglichkeit nicht per unverschlüsselter E-Mail, sondern bringen Sie diese persönlich zum Termin mit.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+{{ end }}

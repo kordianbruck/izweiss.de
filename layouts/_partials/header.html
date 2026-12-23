@@ -1,7 +1,9 @@
 {{- $p := hugo.Data.practice -}}
 {{- $bookingURL := site.Params.bookingURL -}}
-{{- $ctaHref := cond (ne $bookingURL "") $bookingURL ("/#kontakt" | relURL) -}}
+{{- $ctaHref := cond (ne $bookingURL "") $bookingURL ("/termin/" | relURL) -}}
 {{- $ctaExternal := ne $bookingURL "" -}}
+{{- $isTeam := eq .RelPermalink "/team/" -}}
+{{- $isTermin := eq .RelPermalink "/termin/" -}}
 <header class="site-header" id="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ $p.brand.fullName }} – Startseite">
@@ -20,6 +22,7 @@
       <a class="nav-link" href="{{ "/#Leistungen" | relURL }}">Leistungen</a>
       <a class="nav-link" href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Untersuchungen</a>
       <a class="nav-link" href="{{ "/#Therapien" | relURL }}">Therapien</a>
+      <a class="nav-link{{ if $isTeam }} is-active{{ end }}" href="{{ "/team/" | relURL }}"{{ if $isTeam }} aria-current="page"{{ end }}>Team</a>
       <a class="nav-link" href="{{ "/#faq" | relURL }}">FAQ</a>
       <a class="nav-link" href="{{ "/#kontakt" | relURL }}">Kontakt</a>
     </nav>
@@ -29,7 +32,7 @@
         {{ partial "icon.html" "phone" }}
         <span class="header-phone-text">{{ $p.contact.phoneDisplay }}</span>
       </a>
-      <a class="btn btn-primary btn-sm header-cta" href="{{ $ctaHref }}"{{ if $ctaExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+      <a class="btn btn-primary btn-sm header-cta{{ if $isTermin }} is-active-cta{{ end }}" href="{{ $ctaHref }}"{{ if $ctaExternal }} target="_blank" rel="noopener noreferrer"{{ else if $isTermin }} aria-current="page"{{ end }}>
         Termin buchen
       </a>
       <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen">
@@ -62,7 +65,9 @@
     <a class="drawer-link" href="{{ "/#Leistungen" | relURL }}">Leistungen</a>
     <a class="drawer-link" href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Untersuchungsmodalitäten</a>
     <a class="drawer-link" href="{{ "/#Therapien" | relURL }}">Therapien</a>
+    <a class="drawer-link{{ if $isTeam }} is-active{{ end }}" href="{{ "/team/" | relURL }}"{{ if $isTeam }} aria-current="page"{{ end }}>Team</a>
     <a class="drawer-link" href="{{ "/#faq" | relURL }}">Häufige Fragen</a>
+    <a class="drawer-link{{ if $isTermin }} is-active{{ end }}" href="{{ "/termin/" | relURL }}"{{ if $isTermin }} aria-current="page"{{ end }}>Termin buchen</a>
     <a class="drawer-link" href="{{ "/#kontakt" | relURL }}">Kontakt &amp; Sprechzeiten</a>
   </nav>
 

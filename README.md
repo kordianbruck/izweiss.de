@@ -21,8 +21,14 @@ nix-shell -p hugo --run "hugo server"
 ## Inhalte pflegen
 
 - **Startseite (Texte, Leistungen, Untersuchungen, Therapien, Sprechzeiten, FAQ, Kontakt):** [`data/practice.yaml`](data/practice.yaml)
+- **Team-Seite (`/team/`):** [`data/team.yaml`](data/team.yaml) – sobald Fotos (`assets/images/...`) und Namen vorliegen, einfach bei den jeweiligen Einträgen unter `staff.members` ergänzen (`placeholder: false`).
+- **Online-Terminbuchung (`/termin/`, medatixx `x.webtermin`):** [`data/booking.yaml`](data/booking.yaml)
+  - `mode: "placeholder"` (Standard): Hinweis auf die laufende Anbindung + Telefon/E-Mail.
+  - `mode: "embed"`: DSGVO-konforme 2-Klick-Iframe-Einbindung (lädt `x.webtermin` erst nach aktivem Klick).
+  - `mode: "link"`: Direkter Buchungslink in einem neuen Tab.
+  - Die Buchungs-URL(s) aus **medatixx x.webtermin** unter `url` (und/oder pro Terminart unter `calendars[].url`) eintragen. *(Hinweis: `x.webtermin` bietet keine öffentliche REST-API für statische Frontends; eine direkte serverseitige API-Anbindung wäre nur über den lizenzpflichtigen medatixx-HealthHub mit FHIR-R4-Partnerregistrierung möglich.)*
 - **Impressum & Datenschutz:** [`content/impressum.md`](content/impressum.md) und [`content/datenschutz.md`](content/datenschutz.md)
-- **Optionale Online-Terminbuchung:** `bookingURL` in [`hugo.toml`](hugo.toml) setzen. Solange der Wert leer ist, führt der Button „Termin buchen“ zum Bereich Kontakt & Sprechzeiten (`#kontakt`).
+- **Optionale globale Weiterleitung:** `bookingURL` in [`hugo.toml`](hugo.toml) setzen, falls „Termin buchen“ im Header/Hero direkt extern statt auf `/termin/` führen soll.
 - **Bilder:** `assets/images/` (Hugo erzeugt automatisch optimierte responsive WebP- und JPEG-Varianten).
 
 ## Vor dem Livegang prüfen

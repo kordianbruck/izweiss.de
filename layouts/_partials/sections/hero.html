@@ -1,6 +1,6 @@
 {{- $p := hugo.Data.practice -}}
 {{- $bookingURL := site.Params.bookingURL -}}
-{{- $ctaHref := cond (ne $bookingURL "") $bookingURL ("/#kontakt" | relURL) -}}
+{{- $ctaHref := cond (ne $bookingURL "") $bookingURL ("/termin/" | relURL) -}}
 {{- $ctaExternal := ne $bookingURL "" -}}
 <section class="hero" id="top">
   <div class="container hero-grid">
@@ -17,7 +17,7 @@
       <div class="hero-actions">
         <a class="btn btn-primary" href="{{ $ctaHref }}"{{ if $ctaExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
           {{ partial "icon.html" "calendar" }}
-          <span>{{ $p.hero.primaryCTA }}</span>
+          <span>Termin buchen</span>
         </a>
         <a class="btn btn-secondary" href="{{ "/#Leistungen" | relURL }}">
           <span>{{ $p.hero.secondaryCTA }}</span>
