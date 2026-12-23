@@ -1,6 +1,6 @@
 baseURL = "https://www.izweiss.de/"
 defaultContentLanguage = "de"
-languageCode = "de-DE"
+locale = "de-DE"
 title = "Internistisches Zentrum Dr. Weiß"
 disableKinds = ["taxonomy", "term", "rss"]
 enableRobotsTXT = true

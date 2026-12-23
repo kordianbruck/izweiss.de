@@ -1,4 +1,4 @@
-{{- $p := site.Data.practice -}}
+{{- $p := hugo.Data.practice -}}
 {{- $bookingURL := site.Params.bookingURL -}}
 {{- $ctaHref := cond (ne $bookingURL "") $bookingURL ("/#kontakt" | relURL) -}}
 {{- $ctaExternal := ne $bookingURL "" -}}

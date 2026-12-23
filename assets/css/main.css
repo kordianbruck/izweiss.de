@@ -552,11 +552,11 @@ ul, ol {
 }
 
 @media (max-width: 440px) {
-  .brand-divider,
-  .brand-name {
+  .site-header .brand-divider,
+  .site-header .brand-name {
     display: none;
   }
-  .brand-doctor {
+  .site-header .brand-doctor {
     font-size: 1rem;
     font-weight: 600;
     color: var(--ink-primary);
@@ -814,6 +814,14 @@ ul, ol {
 }
 
 @media (max-width: 640px) {
+  .eyebrow-pill {
+    border-radius: 14px;
+    align-items: flex-start;
+    line-height: 1.35;
+  }
+  .eyebrow-pill .eyebrow-dot {
+    margin-top: 0.35em;
+  }
   .hero-trust {
     grid-template-columns: 1fr;
     gap: 0.9rem;
