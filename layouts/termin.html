@@ -30,7 +30,7 @@
 <section class="section booking-main-section">
   <div class="container">
     {{- if and $isLive (eq $b.mode "embed") }}
-    <div class="booking-panel reveal" data-medatixx-embed data-booking-url="{{ $defaultURL }}" data-iframe-height="{{ $b.iframeHeight | default 760 }}">
+    <div class="booking-panel" data-medatixx-embed data-booking-url="{{ $defaultURL }}" data-iframe-height="{{ $b.iframeHeight | default 760 }}">
       {{- if gt (len $activeCalendars) 1 }}
       <div class="calendar-tabs" role="tablist" aria-label="Terminkalender wählen">
         {{- range $i, $cal := $activeCalendars }}
@@ -70,7 +70,7 @@
     </div>
 
     {{- else if and $isLive (eq $b.mode "link") }}
-    <div class="booking-panel booking-status reveal">
+    <div class="booking-panel booking-status">
       <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "calendar" }}</span>
       <span class="booking-badge booking-badge-live">{{ $b.provider }} · Echtzeit-Kalender</span>
       <h2>Direkt online Termin buchen</h2>
@@ -92,7 +92,7 @@
     </div>
 
     {{- else }}
-    <div class="booking-panel booking-status reveal">
+    <div class="booking-panel booking-status">
       <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "calendar" }}</span>
       <span class="booking-badge">{{ $b.placeholderNotice.badge }}</span>
       <h2>{{ $b.placeholderNotice.title }}</h2>

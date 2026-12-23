@@ -459,9 +459,28 @@ ul, ol {
 }
 
 @media (max-width: 1240px) {
+  .header-inner {
+    gap: 0.75rem;
+  }
+  .brand-logo {
+    width: 66px;
+  }
+  .brand-name {
+    font-size: 0.9rem;
+  }
+  .brand-doctor {
+    font-size: 0.82rem;
+  }
   .nav-link {
-    padding: 0.42rem 0.5rem;
-    font-size: 0.85rem;
+    padding: 0.4rem 0.42rem;
+    font-size: 0.84rem;
+  }
+  .header-cta {
+    padding: 0.6rem 1rem;
+    font-size: 0.84rem;
+  }
+  .header-actions {
+    gap: 0.5rem;
   }
 }
 
@@ -625,9 +644,9 @@ ul, ol {
 }
 
 .drawer-link {
-  padding: 0.85rem 1rem;
+  padding: 0.62rem 0.95rem;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--ink-primary);
   text-decoration: none;
