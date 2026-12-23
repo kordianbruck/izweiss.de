@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{- $title := cond .IsHome (printf "%s – %s" site.Title "München") (printf "%s | %s" .Title site.Title) -}}
-  {{- $desc := .Params.description | default site.Params.description -}}
+  {{- $desc := .Description | default site.Params.description -}}
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $desc }}">
   <link rel="canonical" href="{{ .Permalink }}">
