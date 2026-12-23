@@ -1,26 +1,27 @@
 {{- $p := hugo.Data.practice -}}
 {{- $bookingURL := site.Params.bookingURL -}}
-<section class="section section-linen contact-section" id="kontakt">
+{{- $scheduleJSON := $p.schedule | jsonify -}}
+<section class="section section-sage contact-section" id="kontakt">
   <div class="container">
-    <div class="section-header section-header-center reveal">
-      <p class="eyebrow">Kontakt &amp; Anfahrt</p>
-      <h2 class="section-heading">Wir sind für Sie da</h2>
-      <p class="section-subtitle">Vereinbaren Sie Ihren Termin telefonisch oder per E-Mail – wir nehmen uns Zeit für Ihr Anliegen.</p>
+    <div class="section-header">
+      <p class="kicker">Kontakt &amp; Anfahrt</p>
+      <h2 class="section-heading">Sprechzeiten &amp; Standort</h2>
+      <p class="section-subtitle">Vereinbaren Sie Ihren Termin telefonisch, per E-Mail oder über unsere Terminseite.</p>
     </div>
 
     <div class="contact-grid">
-      <article class="contact-card reveal">
+      <article class="contact-card">
         <div class="contact-card-head">
-          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "clock" }}</span>
           <div>
             <h3>Sprechzeiten &amp; Kontakt</h3>
             <p class="contact-card-note">{{ $p.hoursNote }}</p>
           </div>
+          <span class="hours-status" data-hours-status data-schedule='{{ $scheduleJSON }}' aria-live="polite" hidden></span>
         </div>
 
-        <dl class="schedule-table">
+        <dl class="schedule-table" data-schedule-table>
           {{- range $p.schedule }}
-          <div class="schedule-row">
+          <div class="schedule-row" data-day-index="{{ .dayIndex }}">
             <dt>{{ .day }}</dt>
             <dd>
               {{- range $idx, $slot := .slots }}
@@ -32,7 +33,7 @@
         </dl>
 
         <div class="contact-actions">
-          <a class="contact-action-row" href="tel:{{ $p.contact.phoneHref }}">
+          <a class="contact-action-row" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">
             <span class="action-icon" aria-hidden="true">{{ partial "icon.html" "phone" }}</span>
             <span class="action-body">
               <span class="action-label">Telefon</span>
@@ -46,18 +47,22 @@
               <strong class="action-value">{{ $p.contact.email }}</strong>
             </span>
           </a>
-          {{- with $bookingURL }}
-          <a class="btn btn-primary btn-block" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+          {{- if ne $bookingURL "" }}
+          <a class="btn btn-primary btn-block" href="{{ $bookingURL }}" target="_blank" rel="noopener noreferrer">
             {{ partial "icon.html" "calendar" }}
-            <span>Online-Termin buchen</span>
+            <span>Online-Termin vereinbaren</span>
+          </a>
+          {{- else }}
+          <a class="btn btn-primary btn-block" href="{{ "/termin/" | relURL }}">
+            {{ partial "icon.html" "calendar" }}
+            <span>Zur Terminvereinbarung</span>
           </a>
           {{- end }}
         </div>
       </article>
 
-      <article class="contact-card map-card reveal">
+      <article class="contact-card map-card">
         <div class="contact-card-head">
-          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "map-pin" }}</span>
           <div>
             <h3>Standort &amp; Anfahrt</h3>
             <p class="contact-card-note">{{ $p.contact.district }}</p>
@@ -72,6 +77,14 @@
           <strong>{{ $p.brand.fullName }}</strong><br>
           {{ $p.contact.street }}, {{ $p.contact.postalCode }} {{ $p.contact.city }}
           <p class="map-note">{{ $p.contact.relocationNote }}</p>
+          {{- if or $p.contact.transitNote $p.contact.interimAddress $p.contact.parkingNote $p.contact.accessibilityNote }}
+          <ul class="map-details">
+            {{- with $p.contact.transitNote }}<li>{{ . }}</li>{{ end }}
+            {{- with $p.contact.interimAddress }}<li>Januar 2027: {{ . }}</li>{{ end }}
+            {{- with $p.contact.parkingNote }}<li>{{ . }}</li>{{ end }}
+            {{- with $p.contact.accessibilityNote }}<li>{{ . }}</li>{{ end }}
+          </ul>
+          {{- end }}
         </div>
 
         <div class="map-links">
@@ -87,7 +100,7 @@
       </article>
     </div>
 
-    <div class="emergency-bar reveal" role="region" aria-label="{{ $p.emergency.title }}">
+    <div class="emergency-bar" role="region" aria-label="{{ $p.emergency.title }}">
       <div class="emergency-head">
         <span class="emergency-icon" aria-hidden="true">{{ partial "icon.html" "alert" }}</span>
         <strong>{{ $p.emergency.title }}</strong>

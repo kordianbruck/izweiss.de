@@ -5,36 +5,35 @@
   {{- if or (eq .coverage "gkv") (eq .coverage "both") }}{{ $gkvCount = add $gkvCount 1 }}{{ end -}}
   {{- if or (eq .coverage "privat") (eq .coverage "both") }}{{ $privatCount = add $privatCount 1 }}{{ end -}}
 {{- end -}}
-<section class="section section-linen services-section" id="Leistungen">
+<section class="section services-section" id="Leistungen">
   <div class="container">
-    <div class="section-header section-header-center reveal">
-      <p class="eyebrow">{{ $p.services.eyebrow }}</p>
-      <h2 class="section-heading">{{ $p.services.heading }}</h2>
-      <p class="section-subtitle">{{ $p.services.subtitle }}</p>
-    </div>
+    <div class="section-header-row">
+      <div class="section-header">
+        <p class="kicker">{{ $p.services.kicker }}</p>
+        <h2 class="section-heading">{{ $p.services.heading }}</h2>
+        <p class="section-subtitle">{{ $p.services.subtitle }}</p>
+      </div>
 
-    <div class="filter-bar" role="group" aria-label="Leistungen nach Kostenübernahme filtern" data-services-filter>
-      <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">
-        Alle Leistungen <span class="filter-count">{{ len $p.services.items }}</span>
-      </button>
-      <button class="filter-pill" type="button" data-filter="gkv" aria-pressed="false">
-        Alle Kassen <span class="filter-count">{{ $gkvCount }}</span>
-      </button>
-      <button class="filter-pill" type="button" data-filter="privat" aria-pressed="false">
-        Privat &amp; Selbstzahler <span class="filter-count">{{ $privatCount }}</span>
-      </button>
+      <div class="filter-bar" role="group" aria-label="Leistungen nach Kostenübernahme filtern" data-services-filter>
+        <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">
+          Alle Leistungen <span class="filter-count">{{ len $p.services.items }}</span>
+        </button>
+        <button class="filter-tab" type="button" data-filter="gkv" aria-pressed="false">
+          Alle Kassen <span class="filter-count">{{ $gkvCount }}</span>
+        </button>
+        <button class="filter-tab" type="button" data-filter="privat" aria-pressed="false">
+          Privat &amp; Selbstzahler <span class="filter-count">{{ $privatCount }}</span>
+        </button>
+      </div>
     </div>
 
     <div class="services-grid" data-services-grid>
       {{- range $p.services.items }}
-      <article class="service-card reveal" data-coverage="{{ .coverage }}">
-        <div class="service-card-top">
-          <span class="icon-badge" aria-hidden="true">
-            {{ partial "icon.html" .icon }}
-          </span>
-          <span class="coverage-badge coverage-{{ .coverage }}">{{ .coverageLabel }}</span>
+      <article class="service-card service-card-{{ .coverage }}" data-coverage="{{ .coverage }}">
+        <div class="service-card-head">
+          <h3 class="service-title">{{ .title }}</h3>
+          <span class="coverage-tag coverage-{{ .coverage }}">{{ .coverageLabel }}</span>
         </div>
-        <h3 class="service-title">{{ .title }}</h3>
         <p class="service-description">{{ .description }}</p>
       </article>
       {{- end }}

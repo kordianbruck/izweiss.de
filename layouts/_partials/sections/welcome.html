@@ -1,41 +1,54 @@
 {{- $p := hugo.Data.practice -}}
-<section class="section welcome-section" id="willkommen">
-  <div class="container welcome-grid">
-    <div class="welcome-media reveal">
-      <div class="portrait-sticky">
-        <div class="portrait-frame">
-          {{ partial "picture.html" (dict
-            "src" "images/dr-weiss.png"
-            "alt" $p.welcome.imageAlt
-            "widths" (slice 480 760 916)
-            "sizes" "(max-width: 1023px) 100vw, 38vw"
-            "class" "portrait-image"
-            "loading" "lazy"
-          ) }}
-        </div>
-        <div class="portrait-caption">
-          <strong>{{ $p.welcome.captionTitle }}</strong>
-          <span>{{ $p.welcome.captionSub }}</span>
-        </div>
-      </div>
-    </div>
+<section class="section section-sage welcome-section" id="about">
+  <div class="container">
+    <div class="welcome-grid" id="willkommen">
+      <div class="welcome-letter">
+        <p class="kicker">{{ $p.welcome.kicker }}</p>
+        <h2 class="section-heading">{{ $p.welcome.heading }}</h2>
+        <p class="welcome-salutation">{{ $p.welcome.salutation }}</p>
 
-    <div class="welcome-content reveal">
-      <p class="eyebrow">{{ $p.welcome.eyebrow }}</p>
-      <h2 class="section-heading">{{ $p.welcome.heading }}</h2>
-      <p class="welcome-salutation">{{ $p.welcome.salutation }}</p>
-      <div class="welcome-body">
-        {{- range $p.welcome.paragraphs }}
-        <p>{{ . }}</p>
+        <div class="welcome-body">
+          {{- range $p.welcome.paragraphs }}
+          <p>{{ . }}</p>
+          {{- end }}
+        </div>
+
+        <blockquote class="welcome-signature">
+          {{ $p.welcome.signature }}
+        </blockquote>
+
+        {{- with $p.welcome.teamSummary }}
+        <p class="welcome-team-note">{{ . }}</p>
         {{- end }}
+
+        <a class="inline-cta" href="{{ "/team/" | relURL }}">
+          <span>Unser gesamtes Team kennenlernen</span>
+          {{ partial "icon.html" "arrow-right" }}
+        </a>
       </div>
-      <blockquote class="welcome-signature">
-        {{ $p.welcome.signature }}
-      </blockquote>
-      <a class="inline-cta" href="{{ "/team/" | relURL }}">
-        <span>Unser gesamtes Team kennenlernen</span>
-        {{ partial "icon.html" "arrow-right" }}
-      </a>
+
+      <aside class="milestones-panel" aria-label="{{ $p.welcome.milestonesHeading }}">
+        <h3 class="milestones-heading">{{ $p.welcome.milestonesHeading }}</h3>
+        <ol class="milestones-list">
+          {{- range $p.welcome.milestones }}
+          <li class="milestone-item milestone-{{ .accent }}">
+            <div class="milestone-meta">
+              <span class="milestone-date">{{ .date }}</span>
+              <span class="milestone-label">{{ .label }}</span>
+            </div>
+            <h4 class="milestone-title">{{ .title }}</h4>
+            <p class="milestone-text">{{ .text }}</p>
+            {{- $linkLabel := .linkLabel | default "Mehr erfahren" -}}
+            {{- with .url }}
+            <a class="milestone-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+              <span>{{ $linkLabel }}</span>
+              {{ partial "icon.html" "external-link" }}
+            </a>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ol>
+      </aside>
     </div>
   </div>
 </section>

@@ -1,0 +1,45 @@
+{{- $p := hugo.Data.practice -}}
+<section class="section section-sage clinical-section" id="Untersuchungsmodalitäten">
+  <div class="container">
+    <div class="section-header">
+      <p class="kicker">{{ $p.diagnostics.kicker }}</p>
+      <h2 class="section-heading">{{ $p.diagnostics.heading }}</h2>
+      <p class="section-subtitle">{{ $p.diagnostics.subtitle }}</p>
+    </div>
+
+    <div class="diagnostics-directory">
+      {{- range $p.diagnostics.groups }}
+      <div class="diagnostic-col diagnostic-accent-{{ .accent }}">
+        <span class="accent-bar" aria-hidden="true"></span>
+        <h3 class="diagnostic-title">{{ .title }}</h3>
+        <p class="diagnostic-subtitle">{{ .subtitle }}</p>
+        <ul class="diagnostic-list">
+          {{- range .items }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="therapies-block" id="Therapien">
+      <div class="section-header">
+        <p class="kicker">{{ $p.therapies.kicker }}</p>
+        <h2 class="section-heading">{{ $p.therapies.heading }}</h2>
+        <p class="section-subtitle">{{ $p.therapies.subtitle }}</p>
+      </div>
+
+      <dl class="therapies-ledger">
+        {{- range $p.therapies.items }}
+        <div class="therapy-row">
+          <dt class="therapy-row-head">
+            <span class="therapy-title">{{ .title }}</span>
+            <span class="therapy-category">{{ .category }}</span>
+          </dt>
+          <dd class="therapy-description">{{ .description }}</dd>
+        </div>
+        {{- end }}
+      </dl>
+    </div>
+  </div>
+</section>

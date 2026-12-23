@@ -6,87 +6,130 @@
     <a class="back-link" href="{{ "/" | relURL }}">
       <span aria-hidden="true">←</span> Zur Startseite
     </a>
-    <p class="eyebrow eyebrow-pill">
-      <span class="eyebrow-dot" aria-hidden="true"></span>
-      {{ $t.eyebrow }}
-    </p>
+    <p class="kicker kicker-green">{{ $t.kicker }}</p>
     <h1 class="page-hero-title">{{ $t.heading }}</h1>
     <p class="page-hero-lead">{{ $t.lead }}</p>
   </div>
 </section>
 
-<section class="section team-lead-section">
+<section class="section team-doctors-section">
   <div class="container">
-    <article class="doctor-card reveal">
-      <div class="doctor-media">
-        <div class="doctor-portrait-frame">
-          {{ partial "picture.html" (dict
-            "src" $t.leadDoctor.image
-            "alt" $t.leadDoctor.imageAlt
-            "widths" (slice 480 760 916)
-            "sizes" "(max-width: 960px) 100vw, 380px"
-            "class" "portrait-image"
-            "loading" "eager"
-            "fetchpriority" "high"
-          ) }}
-        </div>
-      </div>
-
-      <div class="doctor-content">
-        <p class="eyebrow">{{ $t.leadDoctor.role }}</p>
-        <h2 class="doctor-name">{{ $t.leadDoctor.name }}</h2>
-        <div class="doctor-bio">
-          {{- range $t.leadDoctor.bio }}
-          <p>{{ . }}</p>
-          {{- end }}
-        </div>
-
-        <div class="doctor-meta">
-          <h3 class="doctor-meta-label">Schwerpunkte</h3>
-          <ul class="specialty-list">
-            {{- range $t.leadDoctor.specialties }}
-            <li class="specialty-pill">{{ . }}</li>
-            {{- end }}
-          </ul>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="section section-linen team-staff-section">
-  <div class="container">
-    <div class="section-header section-header-center reveal">
-      <p class="eyebrow">{{ $t.staff.eyebrow }}</p>
-      <h2 class="section-heading">{{ $t.staff.heading }}</h2>
-      <p class="section-subtitle">{{ $t.staff.notice }}</p>
+    <div class="section-header">
+      <p class="kicker">{{ $t.doctorsSection.kicker }}</p>
+      <h2 class="section-heading">Dr. Markus Weiß &amp; Dr. Eberhard Koll</h2>
     </div>
 
-    <div class="team-grid">
-      {{- range $t.staff.members }}
-      <article class="team-card reveal">
-        <div class="team-avatar-wrap">
+    <div class="doctors-stack">
+      <article class="doctor-profile doctor-profile-featured">
+        <div class="doctor-col-left">
+          <div class="doctor-portrait-frame">
+            {{ partial "picture.html" (dict
+              "src" $t.leadDoctor.image
+              "alt" $t.leadDoctor.imageAlt
+              "widths" (slice 480 760 916)
+              "sizes" "(max-width: 799px) 100vw, 290px"
+              "class" "portrait-image"
+              "loading" "eager"
+              "fetchpriority" "high"
+            ) }}
+          </div>
+        </div>
+
+        <div class="doctor-col-main">
+          <p class="doctor-role">{{ $t.leadDoctor.role }}</p>
+          <h3 class="doctor-name">{{ $t.leadDoctor.name }}</h3>
+          <div class="doctor-bio">
+            {{- range $t.leadDoctor.bio }}
+            <p>{{ . }}</p>
+            {{- end }}
+          </div>
+
+          <dl class="doctor-facts">
+            <div class="doctor-fact-row">
+              <dt>Schwerpunkte</dt>
+              <dd>
+                <ul class="tag-list">
+                  {{- range $t.leadDoctor.specialties }}
+                  <li class="tag-item">{{ . }}</li>
+                  {{- end }}
+                </ul>
+              </dd>
+            </div>
+            {{- with $t.leadDoctor.languages }}
+            <div class="doctor-fact-row">
+              <dt>Sprachen</dt>
+              <dd>{{ delimit . " · " }}</dd>
+            </div>
+            {{- end }}
+            {{- with $t.leadDoctor.career }}
+            <div class="doctor-fact-row">
+              <dt>Werdegang</dt>
+              <dd>
+                <ul class="career-list">
+                  {{- range . }}
+                  <li><strong>{{ .period }}</strong> – {{ .station }}</li>
+                  {{- end }}
+                </ul>
+              </dd>
+            </div>
+            {{- end }}
+          </dl>
+        </div>
+      </article>
+
+      {{- range $t.associateDoctors }}
+      <article class="doctor-profile">
+        <div class="doctor-col-left">
           {{- if .image }}
-          {{ partial "picture.html" (dict
-            "src" .image
-            "alt" .name
-            "widths" (slice 400 640)
-            "sizes" "(max-width: 640px) 100vw, 360px"
-            "class" "team-avatar-img"
-            "loading" "lazy"
-          ) }}
+          <div class="doctor-portrait-frame">
+            {{ partial "picture.html" (dict
+              "src" .image
+              "alt" (.imageAlt | default .name)
+              "widths" (slice 360 640)
+              "sizes" "(max-width: 799px) 100vw, 290px"
+              "class" "portrait-image"
+              "loading" "lazy"
+            ) }}
+          </div>
           {{- else }}
-          <div class="team-avatar-placeholder" role="img" aria-label="Platzhalterbild für {{ .name }}">
-            <span class="team-placeholder-icon" aria-hidden="true">{{ partial "icon.html" "users" }}</span>
-            <span class="team-placeholder-badge">Profil folgt</span>
+          <div class="doctor-identity-block">
+            <p class="doctor-role">{{ .role }}</p>
+            <h3 class="doctor-name">{{ .name }}</h3>
           </div>
           {{- end }}
         </div>
 
-        <div class="team-card-body">
-          <p class="team-role">{{ .role }}</p>
-          <h3 class="team-name">{{ .name }}</h3>
-          <p class="team-focus">{{ .focus }}</p>
+        <div class="doctor-col-main">
+          {{- if .image }}
+          <p class="doctor-role">{{ .role }}</p>
+          <h3 class="doctor-name">{{ .name }}</h3>
+          {{- end }}
+          {{- with .bio }}
+          <div class="doctor-bio">
+            <p>{{ . }}</p>
+          </div>
+          {{- end }}
+
+          <dl class="doctor-facts">
+            {{- with .specialties }}
+            <div class="doctor-fact-row">
+              <dt>Schwerpunkte</dt>
+              <dd>
+                <ul class="tag-list">
+                  {{- range . }}
+                  <li class="tag-item">{{ . }}</li>
+                  {{- end }}
+                </ul>
+              </dd>
+            </div>
+            {{- end }}
+            {{- with .languages }}
+            <div class="doctor-fact-row">
+              <dt>Sprachen</dt>
+              <dd>{{ delimit . " · " }}</dd>
+            </div>
+            {{- end }}
+          </dl>
         </div>
       </article>
       {{- end }}
@@ -94,11 +137,101 @@
   </div>
 </section>
 
+<section class="section section-sage team-staff-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="kicker">{{ $t.staff.kicker }}</p>
+      <h2 class="section-heading">{{ $t.staff.heading }}</h2>
+      <p class="section-subtitle">{{ $t.staff.notice }}</p>
+    </div>
+
+    <div class="staff-directory">
+      <div class="staff-directory-head" aria-hidden="true">
+        <span>Name &amp; Funktion</span>
+        <span>Qualifikation &amp; Erfahrung</span>
+        <span>Sprachen</span>
+      </div>
+
+      <ul class="staff-list">
+        {{- range $t.staff.members }}
+        <li class="staff-row">
+          <div class="staff-col-person">
+            {{- if .image }}
+            <div class="staff-thumb">
+              {{ partial "picture.html" (dict
+                "src" .image
+                "alt" .name
+                "widths" (slice 160 320)
+                "sizes" "64px"
+                "class" "team-avatar-img"
+                "loading" "lazy"
+              ) }}
+            </div>
+            {{- end }}
+            <div class="staff-person-text">
+              <h3 class="staff-name">{{ .name }}</h3>
+              <p class="staff-role">{{ .role }}</p>
+            </div>
+          </div>
+
+          <div class="staff-col-qualifications">
+            <ul class="staff-qual-list">
+              {{- range .credentials }}
+              <li>{{ . }}</li>
+              {{- end }}
+            </ul>
+          </div>
+
+          <div class="staff-col-languages">
+            <span class="staff-lang-mobile-label">Sprachen: </span>
+            {{- delimit .languages " · " -}}
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+
+      {{- with $t.therapyDog }}
+      <div class="staff-row staff-row-dog">
+        <div class="staff-col-person">
+          {{- if .image }}
+          <div class="staff-thumb">
+            {{ partial "picture.html" (dict
+              "src" .image
+              "alt" (.imageAlt | default .name)
+              "widths" (slice 160 320)
+              "sizes" "64px"
+              "class" "team-avatar-img"
+              "loading" "lazy"
+            ) }}
+          </div>
+          {{- else }}
+          <span class="dog-mark" aria-hidden="true">{{ partial "icon.html" "paw" }}</span>
+          {{- end }}
+          <div class="staff-person-text">
+            <h3 class="staff-name">{{ .name }}</h3>
+            <p class="staff-role">{{ .role }}</p>
+          </div>
+        </div>
+
+        <div class="staff-col-qualifications">
+          <p class="staff-dog-breed">{{ .breed }}</p>
+          <p class="staff-dog-note">{{ .note }}</p>
+        </div>
+
+        <div class="staff-col-languages staff-dog-tag">
+          Praxisbegleitung
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
 <section class="section team-cta-section">
   <div class="container">
-    <div class="team-cta-card reveal">
+    <div class="team-cta-card">
       <div class="team-cta-copy">
-        <p class="eyebrow">{{ $t.cta.eyebrow }}</p>
+        <p class="kicker">{{ $t.cta.kicker }}</p>
         <h2>{{ $t.cta.heading }}</h2>
         <p>{{ $t.cta.text }}</p>
       </div>
@@ -107,7 +240,7 @@
           {{ partial "icon.html" "calendar" }}
           <span>Termin vereinbaren</span>
         </a>
-        <a class="btn btn-secondary" href="tel:{{ $p.contact.phoneHref }}">
+        <a class="btn btn-secondary" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">
           {{ partial "icon.html" "phone" }}
           <span>{{ $p.contact.phoneDisplay }}</span>
         </a>

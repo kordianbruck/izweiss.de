@@ -1,17 +1,17 @@
 {{- $p := hugo.Data.practice -}}
 <section class="section faq-section" id="faq">
   <div class="container faq-grid">
-    <div class="faq-intro reveal">
-      <p class="eyebrow">{{ $p.faq.eyebrow }}</p>
+    <div class="faq-intro">
+      <p class="kicker">{{ $p.faq.kicker }}</p>
       <h2 class="section-heading">{{ $p.faq.heading }}</h2>
       <p class="section-subtitle">{{ $p.faq.subtitle }}</p>
       <a class="inline-cta" href="{{ "/#kontakt" | relURL }}">
-        <span>Noch Fragen? Kontakt aufnehmen</span>
+        <span>Kontakt &amp; Sprechzeiten</span>
         {{ partial "icon.html" "arrow-right" }}
       </a>
     </div>
 
-    <div class="faq-list reveal">
+    <div class="faq-list">
       {{- range $i, $item := $p.faq.items }}
       <details class="faq-item"{{ if eq $i 0 }} open{{ end }}>
         <summary class="faq-question">

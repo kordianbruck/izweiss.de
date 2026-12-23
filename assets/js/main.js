@@ -1,12 +1,9 @@
 (() => {
-  const root = document.documentElement;
-  root.classList.add("has-js");
-
   // --- Sticky header scrolled state ---
   const header = document.getElementById("site-header");
   if (header) {
     const updateHeader = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
+      header.classList.toggle("is-scrolled", window.scrollY > 10);
     };
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
@@ -44,7 +41,7 @@
       closeTimer = window.setTimeout(() => {
         drawer.hidden = true;
         backdrop.hidden = true;
-      }, 280);
+      }, 250);
     };
 
     toggleBtn.addEventListener("click", openDrawer);
@@ -63,27 +60,35 @@
     });
   }
 
-  // --- Services coverage filter ---
+  // --- Services coverage filter (and hero pathway quick-filter) ---
   const filterBar = document.querySelector("[data-services-filter]");
   const servicesGrid = document.querySelector("[data-services-grid]");
   if (filterBar && servicesGrid) {
     const buttons = Array.from(filterBar.querySelectorAll("[data-filter]"));
     const cards = Array.from(servicesGrid.querySelectorAll("[data-coverage]"));
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
+    const applyFilter = (filter) => {
+      buttons.forEach((b) => {
+        const active = b.dataset.filter === filter;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
 
-        cards.forEach((card) => {
-          const cov = card.dataset.coverage;
-          const visible = filter === "all" || cov === "both" || cov === filter;
-          card.classList.toggle("is-filtered-out", !visible);
-        });
+      cards.forEach((card) => {
+        const cov = card.dataset.coverage;
+        const visible = filter === "all" || cov === "both" || cov === filter;
+        card.classList.toggle("is-filtered-out", !visible);
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+
+    document.querySelectorAll("[data-pathway-filter]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const targetFilter = link.dataset.pathwayFilter;
+        if (targetFilter) applyFilter(targetFilter);
       });
     });
   }
@@ -115,24 +120,81 @@
     sections.forEach((s) => navObserver.observe(s.el));
   }
 
-  // --- Progressive-enhancement scroll reveal ---
-  const reveals = Array.from(document.querySelectorAll(".reveal"));
-  if (reveals.length) {
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const revealObserver = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: "0px 0px -40px 0px", threshold: 0.08 }
-      );
-      reveals.forEach((el) => revealObserver.observe(el));
-    } else {
-      reveals.forEach((el) => el.classList.add("is-visible"));
+  // --- Local Europe/Berlin live Sprechzeiten status & today highlight ---
+  const statusEls = Array.from(document.querySelectorAll("[data-hours-status]"));
+  if (statusEls.length) {
+    const parseMinutes = (hhmm) => {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    };
+
+    const getBerlinNow = () => {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Berlin",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const hour = Number(map.hour) % 24;
+      const minute = Number(map.minute);
+      return {
+        dayIndex: dayMap[map.weekday] ?? 0,
+        minutes: hour * 60 + minute,
+      };
+    };
+
+    const evaluateSchedule = (schedule) => {
+      const { dayIndex, minutes } = getBerlinNow();
+      const byDay = new Map(schedule.map((item) => [Number(item.dayIndex), item]));
+      const today = byDay.get(dayIndex);
+
+      if (today && Array.isArray(today.intervals)) {
+        for (const [start, end] of today.intervals) {
+          const s = parseMinutes(start);
+          const e = parseMinutes(end);
+          if (minutes >= s && minutes < e) {
+            return { open: true, dayIndex, text: `Aktuell geöffnet · bis ${end} Uhr` };
+          }
+          if (minutes < s) {
+            return { open: false, dayIndex, text: `Ab ${start} Uhr geöffnet` };
+          }
+        }
+      }
+
+      for (let offset = 1; offset <= 7; offset++) {
+        const nextDayIdx = (dayIndex + offset) % 7;
+        const entry = byDay.get(nextDayIdx);
+        if (entry && Array.isArray(entry.intervals) && entry.intervals.length) {
+          const firstStart = entry.intervals[0][0];
+          const dayLabel = offset === 1 ? "Morgen" : entry.shortDay || entry.day;
+          return {
+            open: false,
+            dayIndex,
+            text: `Nächste Sprechzeit: ${dayLabel} ${firstStart} Uhr`,
+          };
+        }
+      }
+      return null;
+    };
+
+    try {
+      const firstSchedule = JSON.parse(statusEls[0].dataset.schedule || "[]");
+      const result = evaluateSchedule(firstSchedule);
+      if (result) {
+        statusEls.forEach((el) => {
+          el.textContent = result.text;
+          el.classList.toggle("is-open", result.open);
+          el.hidden = false;
+        });
+        document.querySelectorAll("[data-schedule-table] [data-day-index]").forEach((row) => {
+          row.classList.toggle("is-today", Number(row.dataset.dayIndex) === result.dayIndex);
+        });
+      }
+    } catch {
+      // Fail silently and keep static schedule table intact
     }
   }
 

@@ -7,10 +7,10 @@ enableRobotsTXT = true
 
 [params]
   description = "Internistisches Zentrum Dr. Weiß in München – Hausärztliche Versorgung, HIV/PrEP, Hämato-Onkologie, Psychosomatik, Transfusions- und Palliativmedizin."
-  themeColor = "#0D5D56"
-  # Optional external online booking URL. When empty, "Termin buchen" scrolls to #kontakt.
+  themeColor = "#1B4D6B"
+  # Optional external online booking URL. When empty, "Termin vereinbaren" links to /termin/.
   bookingURL = ""
-  preloadFonts = ["fonts/fraunces-latin.woff2", "fonts/instrument-sans-latin.woff2"]
+  preloadFonts = ["fonts/inter-latin.woff2"]
 
 [markup.goldmark.renderer]
   unsafe = false

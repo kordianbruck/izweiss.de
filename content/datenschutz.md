@@ -17,7 +17,7 @@ E-Mail: [onkologie_dr.weiss@web.de](mailto:onkologie_dr.weiss@web.de)
 
 Diese Website ist eine rein statische Informationsseite. Wir setzen **keine Cookies**, **keine Analyse- oder Tracking-Tools** (wie Google Analytics), **keine Werbe-Pixel** und **keine eingebetteten Drittanbieter-Widgets** ein.
 
-Sämtliche Schriftarten (*Fraunces* und *Instrument Sans*) werden lokal von unserem eigenen Webserver ausgeliefert. Beim Aufruf dieser Website wird keine Verbindung zu Google Fonts oder anderen externen Schriftart-Servern hergestellt.
+Sämtliche Schriftarten (*Inter*) werden lokal von unserem eigenen Webserver ausgeliefert. Beim Aufruf dieser Website wird keine Verbindung zu Google Fonts oder anderen externen Schriftart-Servern hergestellt.
 
 ## 3. Hosting und Server-Logfiles
 

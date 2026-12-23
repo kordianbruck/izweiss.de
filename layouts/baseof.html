@@ -11,6 +11,7 @@
   <meta name="theme-color" content="{{ site.Params.themeColor }}">
   <meta name="format-detection" content="telephone=no">
 
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   {{- with resources.Get "images/logo.png" }}
     {{- $fav32 := .Fit "32x32 png" -}}
     {{- $apple := .Fit "180x180 png" -}}
@@ -24,8 +25,8 @@
   <meta property="og:description" content="{{ $desc }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="{{ site.Title }}">
-  {{- with resources.Get "images/hero.jpg" }}
-    {{- $og := .Fill "1200x630 jpg q82 center" -}}
+  {{- with resources.Get "images/dr-weiss.png" }}
+    {{- $og := .Fill "1200x630 jpg q84 top" -}}
     <meta property="og:image" content="{{ $og.Permalink }}">
     <meta property="og:image:width" content="{{ $og.Width }}">
     <meta property="og:image:height" content="{{ $og.Height }}">

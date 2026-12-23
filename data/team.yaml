@@ -1,49 +1,115 @@
-eyebrow: "Unser Team"
-heading: "Gemeinsam für Ihre Gesundheit"
-lead: "Ab dem 1. Januar 2027 führt Dr. Weiß die Praxis von Dr. Koll gemeinsam mit dem bestehenden Praxisteam weiter – vertraut, verlässlich und persönlich."
+kicker: "Unser Team"
+heading: "Ärzte & Praxisteam"
+lead: "Vertraute Gesichter, langjährige Erfahrung und fachliche Vielfalt: Gemeinsam betreuen wir Sie in München-Harlaching auf Deutsch, Englisch, Französisch, Italienisch, Spanisch und Russisch."
+
+doctorsSection:
+  kicker: "Ärztliches Team"
+  heading: "Ihre Ärztinnen und Ärzte"
 
 leadDoctor:
-  name: "Dr. Weiß"
-  role: "Praxisleitung · Internistisches Zentrum"
+  name: "Dr. Markus Weiß"
+  role: "Praxisleitung · Internist & Hämato-Onkologe"
   image: "images/dr-weiss.png"
-  imageAlt: "Dr. Weiß im weißen Arztkittel mit Stethoskop"
+  imageAlt: "Dr. Markus Weiß im weißen Arztkittel mit Stethoskop"
   bio:
-    - "Zum 1. Januar 2027 übernimmt Dr. Weiß die langjährig von Dr. Koll geführte Praxis und führt die hausärztliche Versorgung mit dem bestehenden Team nahtlos fort – zunächst in den bisherigen Räumen und ab 1. Februar 2027 in der Rotbuchenstraße 1."
-    - "Sein Schwerpunkt liegt auf dem persönlichen Gespräch und einer verlässlichen, ganzheitlichen Begleitung in Vorsorge, akuten Beschwerden, chronischen Erkrankungen und komplexen Lebenssituationen."
+    - "Zum 1. Januar 2027 übernimmt Dr. Markus Weiß die langjährig von Dr. Eberhard Koll geführte Praxis und führt die hausärztliche Versorgung gemeinsam mit ihm und dem bestehenden Team nahtlos fort – zunächst in den bisherigen Räumen und ab 1. Februar 2027 in der Rotbuchenstraße 1."
+    - "Im Mittelpunkt seiner Arbeit stehen das persönliche Gespräch und eine verlässliche medizinische Begleitung – in der Vorsorge, bei akuten und chronischen Erkrankungen sowie in komplexen Lebenssituationen."
   specialties:
-    - "Hausärztliche Versorgung"
-    - "HIV / PrEP"
-    - "Hämato-Onkologie"
-    - "Psychosomatik"
-    - "Transfusions- & Palliativmedizin"
+    - "Internist"
+    - "Hämato-Onkologe"
+    - "Palliativmedizin"
+    - "Transfusionsmedizin"
+    - "Psychosomatische Grundversorgung"
+    - "Prüfarzt"
   languages:
     - "Deutsch"
+    - "Englisch"
+    - "Italienisch"
+  career: []
+
+associateDoctors:
+  - name: "Dr. Eberhard Koll"
+    role: "Hausarzt · Allgemein- & HIV-Versorgung"
+    image: ""
+    imageAlt: "Dr. Eberhard Koll"
+    bio: "Langjähriger Hausarzt der Praxis mit besonderer Erfahrung in der HIV- und PrEP-Versorgung sowie der psychosomatischen Grundversorgung."
+    specialties:
+      - "Hausarzt"
+      - "PrEP"
+      - "HIV"
+      - "Psychosomatische Grundversorgung"
+    languages:
+      - "Deutsch"
+      - "Englisch"
+      - "Spanisch"
+      - "Italienisch"
+      - "Französisch"
 
 staff:
-  eyebrow: "Praxisteam"
-  heading: "Ihr vertrautes Team vor Ort"
-  notice: "Das bestehende Praxisteam bleibt Ihnen auch nach der Praxisübernahme zum 1. Januar 2027 und dem Umzug in die Rotbuchenstraße 1 erhalten. Die ausführlichen Teamprofile mit Fotos folgen in Kürze."
+  kicker: "Pflege, Organisation & MFA"
+  heading: "Ihr Praxisteam vor Ort"
+  notice: "Unser erfahrenes Team aus Medizinischen Fachangestellten und examinierten Pflegefachkräften begleitet Sie an der Anmeldung, im Labor und bei ambulanten Therapien."
   members:
-    - name: "Praxisorganisation & Empfang"
-      role: "Medizinische Fachangestellte (MFA)"
-      focus: "Terminvereinbarung, Anmeldung, Rezept- und Überweisungsservice"
-      initials: "MFA"
+    - name: "Judith Wolf"
+      role: "Medizinische Fachangestellte"
+      credentials:
+        - "Seit 42 Jahren in der Praxis Dr. Koll"
+      languages:
+        - "Deutsch"
+        - "Englisch"
       image: ""
-      placeholder: true
-    - name: "Labor & Diagnostik"
-      role: "Medizinische Fachangestellte (MFA)"
-      focus: "Blutentnahmen, EKG, Lungenfunktion und diagnostische Vorbereitung"
-      initials: "MFA"
+    - name: "Olga Dewjatkin"
+      role: "Arzthelferin"
+      credentials:
+        - "Kauffrau für Büromanagement"
+      languages:
+        - "Deutsch"
+        - "Englisch"
+        - "Russisch"
       image: ""
-      placeholder: true
-    - name: "Therapiebegleitung"
-      role: "Medizinische Fachangestellte (MFA)"
-      focus: "Begleitung bei Infusionen, Transfusionen und onkologischer Betreuung"
-      initials: "MFA"
+    - name: "Monika Defant"
+      role: "Exam. Gesundheits- und Krankenpflegerin"
+      credentials:
+        - "Seit 2019 · Schwerpunkt Onkologie"
+        - "Psychologische Beratung (Studienabschluss, 2008)"
+        - "Pastorales Abendstudium (1992)"
+        - "Kauffrau mit Schwerpunkt Lohnverrechnung, Buchhaltung, Bilanzierung und Datenverarbeitung"
+      languages:
+        - "Deutsch"
+        - "Englisch"
+        - "Französisch"
+        - "Italienisch"
+        - "Russisch"
       image: ""
-      placeholder: true
+    - name: "Markus Ammann"
+      role: "Exam. Krankenpfleger"
+      credentials:
+        - "Seit 1998 im Beruf"
+      languages:
+        - "Deutsch"
+        - "Englisch"
+        - "Französisch"
+        - "Spanisch"
+      image: ""
+    - name: "Tim Christopher"
+      role: "Auszubildender MFA"
+      credentials:
+        - "Ausbildung zum Medizinischen Fachangestellten"
+      languages:
+        - "Deutsch"
+        - "Englisch"
+      image: ""
+
+therapyDog:
+  kicker: "Praxis- und Therapiehund"
+  name: "Paolo"
+  role: "Unser Praxis- und Therapiehund"
+  breed: "Hannoverscher Schweißhund"
+  note: "Freut sich immer über Streicheleinheiten und Leckerli."
+  image: ""
+  imageAlt: "Paolo, unser Praxis- und Therapiehund (Hannoverscher Schweißhund)"
 
 cta:
-  eyebrow: "Persönlich für Sie da"
+  kicker: "Terminvereinbarung"
   heading: "Sie möchten einen Termin vereinbaren?"
-  text: "Unser Team steht Ihnen telefonisch, per E-Mail und künftig auch direkt über unsere Online-Terminbuchung zur Seite."
+  text: "Unser Team ist telefonisch, per E-Mail und künftig auch direkt über unsere Online-Terminbuchung für Sie erreichbar."

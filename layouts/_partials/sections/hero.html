@@ -3,54 +3,62 @@
 {{- $ctaHref := cond (ne $bookingURL "") $bookingURL ("/termin/" | relURL) -}}
 {{- $ctaExternal := ne $bookingURL "" -}}
 <section class="hero" id="top">
-  <div class="container hero-grid">
-    <div class="hero-content">
-      <p class="eyebrow eyebrow-pill">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        {{ $p.hero.eyebrow }}
+  <div class="container">
+    {{- with $p.notice }}
+    <div class="notice-ribbon" role="note" aria-label="Hinweis zur Praxisübergabe">
+      <p class="notice-ribbon-text">
+        <strong>{{ .label }}</strong> {{ .text }}
       </p>
-      <h1 class="hero-title">
-        <span class="hero-line-primary">{{ $p.hero.line1 }}</span>
-        <span class="hero-line-accent">{{ $p.hero.line2 }}</span>
-      </h1>
-      <p class="hero-subtitle">{{ $p.hero.subtitle }}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ $ctaHref }}"{{ if $ctaExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
-          {{ partial "icon.html" "calendar" }}
-          <span>Termin buchen</span>
-        </a>
-        <a class="btn btn-secondary" href="{{ "/#Leistungen" | relURL }}">
-          <span>{{ $p.hero.secondaryCTA }}</span>
-          {{ partial "icon.html" "arrow-right" }}
-        </a>
-      </div>
-      <ul class="hero-trust" aria-label="Praxisüberblick">
-        {{- range $p.hero.trustItems }}
-        <li class="hero-trust-item">
-          <strong>{{ .title }}</strong>
-          <span>{{ .detail }}</span>
-        </li>
-        {{- end }}
-      </ul>
+      {{- with .linkHref }}
+      <a class="notice-ribbon-link" href="{{ . }}">{{ $p.notice.linkLabel }}</a>
+      {{- end }}
     </div>
+    {{- end }}
 
-    <div class="hero-media">
-      <div class="hero-image-frame">
-        {{ partial "picture.html" (dict
-          "src" "images/hero.jpg"
-          "alt" $p.hero.imageAlt
-          "widths" (slice 640 960 1280)
-          "sizes" "(max-width: 1023px) 100vw, 48vw"
-          "class" "hero-image"
-          "loading" "eager"
-          "fetchpriority" "high"
-        ) }}
+    <div class="hero-grid">
+      <div class="hero-content">
+        <p class="kicker kicker-green">{{ $p.hero.kicker }}</p>
+        <h1 class="hero-title">{{ $p.hero.heading }}</h1>
+        <p class="hero-subtitle">{{ $p.hero.subtitle }}</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ $ctaHref }}"{{ if $ctaExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+            {{ partial "icon.html" "calendar" }}
+            <span>{{ $p.hero.primaryCTA }}</span>
+          </a>
+          <a class="btn btn-secondary" href="{{ "/#kontakt" | relURL }}">
+            <span>{{ $p.hero.secondaryCTA }}</span>
+            {{ partial "icon.html" "arrow-right" }}
+          </a>
+        </div>
+
+        <div class="pathway-grid" aria-label="Versicherungsarten im Überblick">
+          {{- range $p.hero.pathways }}
+          <a class="pathway-card pathway-{{ .coverage }}" href="{{ .href }}" data-pathway-filter="{{ .coverage }}">
+            <span class="pathway-label">{{ .label }}</span>
+            <span class="pathway-summary">{{ .summary }}</span>
+          </a>
+          {{- end }}
+        </div>
       </div>
-      <div class="hero-floating-card">
-        <span class="floating-eyebrow">{{ $p.hero.floatingCard.eyebrow }}</span>
-        <strong class="floating-title">{{ $p.hero.floatingCard.title }}</strong>
-        <p class="floating-text">{{ $p.hero.floatingCard.text }}</p>
-      </div>
+
+      <figure class="hero-portrait">
+        <div class="portrait-frame">
+          {{ partial "picture.html" (dict
+            "src" "images/dr-weiss.png"
+            "alt" $p.hero.portraitAlt
+            "widths" (slice 480 760 916)
+            "sizes" "(max-width: 899px) 100vw, 42vw"
+            "class" "portrait-image"
+            "loading" "eager"
+            "fetchpriority" "high"
+          ) }}
+        </div>
+        <figcaption class="portrait-caption">
+          <strong>{{ $p.hero.portraitCaptionTitle }}</strong>
+          <span>{{ $p.hero.portraitCaptionSub }}</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>

@@ -15,6 +15,11 @@ contact:
   mapsURL: "https://www.google.com/maps/place/Rotbuchenstra%C3%9Fe+1,+81547+M%C3%BCnchen-Untergiesing-Harlaching/@48.1033145,11.5788419,17z/data=!3m1!4b1!4m6!3m5!1s0x479ddf0605527351:0x5de25a4d0b306969!8m2!3d48.1033109!4d11.5814168!16s%2Fg%2F11bw3_21ns"
   osmURL: "https://www.openstreetmap.org/?mlat=48.10331&mlon=11.58142#map=16/48.10331/11.58142"
   relocationNote: "Neuer Standort ab 1. Februar 2027 · Im Januar 2027 finden Sie uns noch in den bisherigen Praxisräumen."
+  transitNote: "ÖPNV: U1 St.-Quirin-Platz"
+  # Optionale Zusatzinfos (werden erst angezeigt, sobald sie ausgefüllt sind):
+  interimAddress: ""
+  parkingNote: ""
+  accessibilityNote: ""
 
 hoursNote: "und nach Vereinbarung"
 hours:
@@ -25,23 +30,46 @@ hours:
 
 schedule:
   - day: "Montag"
+    shortDay: "Mo"
+    dayIndex: 1
     slots:
       - "07:00 – 12:00 Uhr"
       - "14:30 – 19:00 Uhr"
+    intervals:
+      - ["07:00", "12:00"]
+      - ["14:30", "19:00"]
   - day: "Dienstag"
+    shortDay: "Di"
+    dayIndex: 2
     slots:
       - "08:00 – 12:00 Uhr"
       - "14:30 – 17:00 Uhr"
+    intervals:
+      - ["08:00", "12:00"]
+      - ["14:30", "17:00"]
   - day: "Mittwoch"
+    shortDay: "Mi"
+    dayIndex: 3
     slots:
       - "08:00 – 12:00 Uhr"
+    intervals:
+      - ["08:00", "12:00"]
   - day: "Donnerstag"
+    shortDay: "Do"
+    dayIndex: 4
     slots:
       - "07:00 – 12:00 Uhr"
       - "14:30 – 19:00 Uhr"
+    intervals:
+      - ["07:00", "12:00"]
+      - ["14:30", "19:00"]
   - day: "Freitag"
+    shortDay: "Fr"
+    dayIndex: 5
     slots:
       - "08:00 – 12:00 Uhr"
+    intervals:
+      - ["08:00", "12:00"]
 
 emergency:
   title: "Außerhalb der Sprechzeiten"
@@ -55,109 +83,95 @@ emergency:
       href: "tel:112"
       note: "Feuerwehr und Rettungsdienst – rund um die Uhr erreichbar."
 
-hero:
-  eyebrow: "München-Harlaching · Hausärztliche & internistische Versorgung"
-  line1: "Medizin mit Weitblick."
-  line2: "Für Sie da."
-  subtitle: "Persönliche hausärztliche Betreuung und internistische Schwerpunkte – von Vorsorge und HIV-/PrEP-Beratung bis Hämato-Onkologie, Psychosomatik sowie Transfusions- und Palliativmedizin."
-  primaryCTA: "Termin & Kontakt"
-  secondaryCTA: "Unsere Leistungen"
-  imageAlt: "Persönliche medizinische Betreuung im Internistischen Zentrum Dr. Weiß"
-  trustItems:
-    - title: "Hausärztlich"
-      detail: "Für alle Kassen"
-    - title: "Fachärztlich"
-      detail: "Privat & Selbstzahler"
-    - title: "Rotbuchenstraße 1"
-      detail: "Ab 1. Februar 2027"
-  floatingCard:
-    eyebrow: "Praxisübergabe 2027"
-    title: "Übernahme ab 01.01.2027"
-    text: "Umzug in die Rotbuchenstraße 1 zum 01.02.2027."
+notice:
+  label: "Praxisübergabe Dr. Koll zum 01.01.2027:"
+  text: "Im Januar 2027 in den bisherigen Räumen – ab 01.02.2027 in der Rotbuchenstraße 1, Harlaching."
+  linkLabel: "Details & Anfahrt"
+  linkHref: "#kontakt"
 
-transition:
-  eyebrow: "Praxisübernahme & Umzug"
-  heading: "Bewährtes weiterführen.\nGemeinsam Neues beginnen."
-  lead: "Mit der geplanten Übernahme der Praxis Dr. Koll führen wir die hausärztliche Versorgung fort und ergänzen sie um die Schwerpunkte von Dr. Weiß."
-  steps:
-    - step: "01"
-      timing: "Ab 1. Januar 2027"
-      label: "Kontinuität"
-      title: "Für bisherige Patienten"
-      text: "Im Januar 2027 ist die Weiterführung in den bisherigen Praxisräumen mit dem bestehenden Team vorgesehen."
-    - step: "02"
-      timing: "Ab 1. Februar 2027"
-      label: "Neue Räume"
-      title: "Rotbuchenstraße 1"
-      url: "https://www.google.com/maps/place/Rotbuchenstra%C3%9Fe+1,+81547+M%C3%BCnchen-Untergiesing-Harlaching/@48.1033145,11.5788419,17z/data=!3m1!4b1!4m6!3m5!1s0x479ddf0605527351:0x5de25a4d0b306969!8m2!3d48.1033109!4d11.5814168!16s%2Fg%2F11bw3_21ns"
-      linkLabel: "Route in Google Maps"
-      text: "Der Umzug ist für Ende Januar geplant. Der Praxisbetrieb in den neuen Räumen soll am 1. Februar 2027 beginnen."
-    - step: "03"
-      timing: "Für Sie erreichbar"
-      label: "Persönlicher Kontakt"
-      title: "Ihr Anliegen zählt"
-      url: "#kontakt"
-      linkLabel: "Kontakt & Sprechzeiten"
-      text: "Ob hausärztlicher Termin oder spezialisierte Beratung: Hier finden Sie künftig die passenden Kontakt- und Terminmöglichkeiten."
+hero:
+  kicker: "München-Harlaching · Hausarzt & Innere Medizin"
+  heading: "Persönliche Hausarztmedizin und internistische Schwerpunkte unter einem Dach."
+  subtitle: "Wir verbinden verlässliche hausärztliche Grundversorgung für alle Kassen mit spezialisierter innerer Medizin – ruhig, strukturiert und mit ausreichend Zeit für Ihr Anliegen."
+  primaryCTA: "Termin vereinbaren"
+  secondaryCTA: "Sprechzeiten & Anfahrt"
+  portraitAlt: "Dr. Markus Weiß im weißen Arztkittel mit Stethoskop"
+  portraitCaptionTitle: "Dr. Markus Weiß"
+  portraitCaptionSub: "Internist & Hämato-Onkologe · Praxisleitung"
+  pathways:
+    - coverage: "gkv"
+      label: "Alle Kassen (GKV & PKV)"
+      summary: "Hausärztliche Versorgung, HIV / PrEP, Psychosomatik & Palliativmedizin"
+      href: "#Leistungen"
+    - coverage: "privat"
+      label: "Privat & Selbstzahler"
+      summary: "Hämato-Onkologie, Transfusionsmedizin, Kardiologie & Reisemedizin"
+      href: "#Leistungen"
 
 welcome:
-  eyebrow: "Persönliche Vorstellung"
-  heading: "Engagement für Ihre Vorsorge"
-  imageAlt: "Dr. Weiß im weißen Arztkittel mit Stethoskop"
-  captionTitle: "Dr. Weiß"
-  captionSub: "Internistisches Zentrum · München"
+  kicker: "Persönliche Vorstellung & Praxisübergabe"
+  heading: "Bewährte hausärztliche Betreuung, ergänzt um internistische Schwerpunkte"
   salutation: "Herzlich willkommen im Internistischen Zentrum Dr. Weiß"
   paragraphs:
     - "Zum 1. Januar 2027 übernehme ich die von Dr. Koll über viele Jahre mit großem persönlichen Engagement geführte Praxis. Es ist mir ein besonderes Anliegen, seine Arbeit in seinem Sinne fortzuführen und das über viele Jahre gewachsene Vertrauensverhältnis zu seinen Patientinnen und Patienten zu bewahren."
     - "Eine gute medizinische Versorgung beginnt für mich mit dem persönlichen Gespräch. Deshalb lege ich großen Wert darauf, mir ausreichend Zeit für Sie und Ihre individuellen Anliegen zu nehmen."
     - "Mein Ziel ist es, Sie in allen gesundheitlichen Fragen kompetent, verlässlich und mit menschlicher Zuwendung zu begleiten – in der Vorsorge ebenso wie bei akuten Beschwerden, chronischen Erkrankungen und in schwierigen Lebenssituationen."
     - "Gemeinsam mit meinem Praxisteam freue ich mich darauf, Sie persönlich kennenzulernen und Ihnen auch künftig als vertrauensvoller Ansprechpartner zur Seite zu stehen."
-  signature: "Ihr Dr. Weiß und das gesamte Praxisteam"
+  signature: "Ihr Dr. Markus Weiß und das gesamte Praxisteam"
+  teamSummary: "Gemeinsam mit Dr. Eberhard Koll, unserem langjährigen Praxisteam und Therapiehund Paolo betreuen wir Sie auf Deutsch, Englisch, Französisch, Italienisch, Spanisch und Russisch."
+  milestonesHeading: "Zeitplan der Praxisübergabe"
+  milestones:
+    - date: "Ab 1. Januar 2027"
+      label: "Kontinuität"
+      title: "Übernahme der Praxis Dr. Koll"
+      text: "Im Januar 2027 ist die Weiterführung der hausärztlichen Versorgung mit dem bestehenden Team zunächst in den bisherigen Praxisräumen vorgesehen."
+      accent: "gkv"
+    - date: "Ab 1. Februar 2027"
+      label: "Neuer Standort"
+      title: "Rotbuchenstraße 1, München-Harlaching"
+      text: "Der Umzug erfolgt Ende Januar 2027. Der Praxisbetrieb in den neuen Räumen beginnt voraussichtlich am 1. Februar 2027."
+      url: "https://www.google.com/maps/place/Rotbuchenstra%C3%9Fe+1,+81547+M%C3%BCnchen-Untergiesing-Harlaching/@48.1033145,11.5788419,17z/data=!3m1!4b1!4m6!3m5!1s0x479ddf0605527351:0x5de25a4d0b306969!8m2!3d48.1033109!4d11.5814168!16s%2Fg%2F11bw3_21ns"
+      linkLabel: "Route in Google Maps"
+      accent: "privat"
 
 services:
-  eyebrow: "Leistungsspektrum"
-  heading: "Unsere Leistungen"
-  subtitle: "Unsere Leistungen im Überblick – mit klaren Hinweisen zur Kostenübernahme durch gesetzliche Kassen, privat oder als Selbstzahler."
+  kicker: "Leistungen im Überblick"
+  heading: "Medizinische Schwerpunkte"
+  subtitle: "Unsere haus- und fachärztlichen Leistungen – klar gegliedert nach Kostenübernahme."
   items:
     - title: "Hausärztliche Versorgung"
-      description: "Umfassende hausärztliche Betreuung für alle Kassen."
+      description: "Umfassende hausärztliche Betreuung, Vorsorge, Impfungen sowie Begleitung akuter und chronischer Erkrankungen für alle Kassen."
       coverage: "gkv"
       coverageLabel: "Alle Kassen"
-      icon: "stethoscope"
     - title: "HIV / PrEP"
-      description: "Beratung, Begleitung und Versorgung rund um HIV und PrEP für alle Kassen."
+      description: "Vertrauliche Beratung, Diagnostik, PrEP-Versorgung und fachkundige langfristige Begleitung für alle Kassen."
       coverage: "gkv"
       coverageLabel: "Alle Kassen"
-      icon: "shield-heart"
     - title: "Hämato-Onkologie"
-      description: "Hämato-onkologische Versorgung für Privatversicherte und Selbstzahler."
+      description: "Spezialisierte hämato-onkologische Diagnostik, Therapiebegleitung und Beratung für Privatversicherte und Selbstzahler."
       coverage: "privat"
       coverageLabel: "Privat & Selbstzahler"
-      icon: "microscope"
     - title: "Psychosomatik"
-      description: "Psychosomatische Grundversorgung für alle Kassen."
+      description: "Psychosomatische Grundversorgung und ärztliche Begleitung bei körperlich-seelischen Belastungen für alle Kassen."
       coverage: "gkv"
       coverageLabel: "Alle Kassen"
-      icon: "brain-heart"
     - title: "Transfusions- & Palliativmedizin"
-      description: "Transfusionsmedizin für Privatversicherte und Selbstzahler sowie palliativmedizinische Versorgung für alle Kassen."
+      description: "Palliativmedizinische Versorgung für alle Kassen sowie Transfusionsmedizin für Privatversicherte und Selbstzahler."
       coverage: "both"
       coverageLabel: "Privat & Alle Kassen"
-      icon: "droplet"
     - title: "Diagnostik & weitere Leistungen"
-      description: "Kardiologische Diagnostik und Reisemedizin für Privatversicherte und Selbstzahler. Außerdem: Ernährungsberatung, Hausbesuche und Studienzentrum – Durchführung von Studien auf Anfrage."
+      description: "Kardiologische Diagnostik und Reisemedizin für Privatversicherte und Selbstzahler. Außerdem: Ernährungsberatung, Hausbesuche und Studienzentrum auf Anfrage."
       coverage: "privat"
       coverageLabel: "Privat & Selbstzahler"
-      icon: "compass"
 
 diagnostics:
-  eyebrow: "Diagnostik vor Ort"
+  kicker: "Diagnostik vor Ort"
   heading: "Untersuchungsmodalitäten"
-  subtitle: "Ein Überblick über die Untersuchungen, die in unserer Praxis durchgeführt werden."
+  subtitle: "Labor-, Funktions- und Ultraschalldiagnostik direkt in unserer Praxis."
   groups:
     - title: "Basis- & Labordiagnostik"
-      subtitle: "Umfassende Grund- und Labordiagnostik direkt in unserer Praxis."
-      icon: "flask"
+      subtitle: "Grund- und Labordiagnostik unmittelbar vor Ort."
+      accent: "green"
       items:
         - "Laboruntersuchungen"
         - "Körperliche Untersuchung"
@@ -165,42 +179,49 @@ diagnostics:
         - "Stuhl- und Urintestung"
         - "Intoleranztestung"
     - title: "Apparative & Ultraschalldiagnostik"
-      subtitle: "Moderne Bildgebung und Funktionsdiagnostik für Herz, Lunge und Gefäße."
-      icon: "heart-pulse"
+      subtitle: "Bildgebung und Funktionsdiagnostik für Herz, Lunge und Gefäße."
+      accent: "sage"
       items:
         - "EKG"
         - "Lungenfunktion"
         - "Ultraschall von Bauch, Brustkorb, Hals und Extremitäten"
         - "Herzultraschall und Gefäßdoppler"
     - title: "Spezialisierte Punktionen"
-      subtitle: "Gezielte diagnostische und entlastende Punktionen unter ärztlicher Aufsicht."
-      icon: "syringe"
+      subtitle: "Diagnostische und entlastende Punktionen unter ärztlicher Aufsicht."
+      accent: "blue"
       items:
         - "Aszitespunktion"
         - "Knochenmarkspunktion"
 
 therapies:
-  eyebrow: "Behandlung"
+  kicker: "Behandlung"
   heading: "Therapien"
-  subtitle: "Unser Therapieangebot im Überblick."
+  subtitle: "Ambulante Behandlungen unter ärztlicher Begleitung in unseren Praxisräumen."
   items:
     - title: "Gesprächstherapie"
-      icon: "message-circle"
-    - title: "Vitamininfusionen"
-      icon: "sparkles"
-    - title: "Knochenaufbauinfusionen"
-      icon: "bone"
-    - title: "Transfusionen"
-      icon: "droplet"
+      category: "Psychosomatik"
+      description: "Strukturierte ärztliche Gespräche im Rahmen der psychosomatischen Grundversorgung."
     - title: "Chemo- und Immuntherapie"
-      icon: "activity"
+      category: "Hämato-Onkologie"
+      description: "Ambulante systemische Tumor- und Immuntherapien mit engmaschiger ärztlicher Begleitung."
     - title: "Orale Tumortherapie"
-      icon: "pill"
+      category: "Hämato-Onkologie"
+      description: "Einstellung, Verlaufskontrolle und kontinuierliche Betreuung bei oraler Tumortherapie."
+    - title: "Transfusionen"
+      category: "Transfusionsmedizin"
+      description: "Ärztlich überwachte Transfusionen von Blut und Blutprodukten in ruhiger Umgebung."
+    - title: "Knochenaufbauinfusionen"
+      category: "Infusionstherapie"
+      description: "Ambulante Infusionen zur medikamentösen Unterstützung des Knochenstoffwechsels nach Indikation."
+    - title: "Vitamininfusionen"
+      category: "Infusionstherapie"
+      description: "Individuell abgestimmte parenterale Mikronährstoffgaben nach ärztlicher Abklärung."
     - title: "Reizstrom"
-      icon: "zap"
+      category: "Physikalische Therapie"
+      description: "Gezielte elektrotherapeutische Anwendungen bei muskulären und schmerzhaften Beschwerden."
 
 faq:
-  eyebrow: "Gut zu wissen"
+  kicker: "Gut zu wissen"
   heading: "Häufige Fragen"
   subtitle: "Die wichtigsten Antworten rund um Praxisübernahme, Kostenübernahme und Ihren Besuch."
   items:

@@ -4,28 +4,24 @@
     <div class="footer-grid">
       <div class="footer-brand-col">
         <a class="footer-brand" href="{{ "/" | relURL }}" aria-label="{{ $p.brand.fullName }}">
-          {{- with resources.Get "images/logo.png" }}
-          <span class="footer-logo-badge">
-            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
-          </span>
-          {{- end }}
+          {{ partial "logo.html" (dict "class" "footer-logo") }}
           <span class="footer-brand-text">
             <strong>{{ $p.brand.name }}</strong>
             <span>{{ $p.brand.doctor }}</span>
           </span>
         </a>
-        <p class="footer-tagline">Hausärztliche Versorgung und internistische Schwerpunkte mit Zeit für das persönliche Gespräch in München.</p>
+        <p class="footer-tagline">Hausärztliche Versorgung und internistische Schwerpunkte in München-Harlaching – mit Zeit für das persönliche Gespräch.</p>
       </div>
 
       <div class="footer-col">
         <h3 class="footer-heading">Navigation</h3>
         <ul class="footer-links">
-          <li><a href="{{ "/#about" | relURL }}">Die Praxis &amp; Umzug</a></li>
-          <li><a href="{{ "/#Leistungen" | relURL }}">Unsere Leistungen</a></li>
+          <li><a href="{{ "/#about" | relURL }}">Die Praxis &amp; Übergabe</a></li>
+          <li><a href="{{ "/#Leistungen" | relURL }}">Leistungen</a></li>
           <li><a href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Untersuchungsmodalitäten</a></li>
           <li><a href="{{ "/#Therapien" | relURL }}">Therapien</a></li>
-          <li><a href="{{ "/team/" | relURL }}">Unser Team</a></li>
-          <li><a href="{{ "/termin/" | relURL }}">Termin buchen</a></li>
+          <li><a href="{{ "/team/" | relURL }}">Team</a></li>
+          <li><a href="{{ "/termin/" | relURL }}">Termin vereinbaren</a></li>
           <li><a href="{{ "/#faq" | relURL }}">Häufige Fragen</a></li>
         </ul>
       </div>
@@ -37,7 +33,7 @@
           <a href="{{ $p.contact.mapsURL }}" target="_blank" rel="noopener noreferrer">{{ $p.contact.street }}<br>{{ $p.contact.postalCode }} {{ $p.contact.city }}</a>
         </address>
         <ul class="footer-contact-list">
-          <li><a href="tel:{{ $p.contact.phoneHref }}">{{ $p.contact.phoneDisplay }}</a></li>
+          <li><a href="tel:{{ $p.contact.phoneHref | safeURL }}">{{ $p.contact.phoneDisplay }}</a></li>
           <li><a href="mailto:{{ $p.contact.email }}">{{ $p.contact.email }}</a></li>
         </ul>
       </div>

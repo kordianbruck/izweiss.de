@@ -7,7 +7,8 @@
   "telephone" $p.contact.phoneHref
   "email" $p.contact.email
   "description" site.Params.description
-  "medicalSpecialty" (slice "PrimaryCare" "Hematology" "Oncology" "PalliativeCare")
+  "medicalSpecialty" (slice "PrimaryCare" "InternalMedicine" "Hematology" "Oncology" "PalliativeCare")
+  "availableLanguage" (slice "de" "en" "fr" "it" "es" "ru")
   "address" (dict
     "@type" "PostalAddress"
     "streetAddress" $p.contact.street
@@ -23,8 +24,8 @@
     (dict "@type" "OpeningHoursSpecification" "dayOfWeek" (slice "Wednesday" "Friday") "opens" "08:00" "closes" "12:00")
   )
 -}}
-{{- with resources.Get "images/hero.jpg" -}}
-  {{- $img := .Fill "1200x630 jpg q82 center" -}}
+{{- with resources.Get "images/dr-weiss.png" -}}
+  {{- $img := .Fill "1200x630 jpg q84 top" -}}
   {{- $schema = merge $schema (dict "image" $img.Permalink) -}}
 {{- end -}}
 <script type="application/ld+json">{{ $schema | jsonify (dict "noHTMLEscape" true) | safeJS }}</script>

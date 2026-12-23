@@ -1,7 +1,7 @@
 # izweiss.de – Internistisches Zentrum Dr. Weiß
 
 Statische Hugo-Website für das **Internistische Zentrum Dr. Weiß** in München (`https://www.izweiss.de/`).  
-Vollständig DSGVO-freundlich: keine Cookies, keine Tracking-Skripte, keine eingebetteten Drittanbieter-Karten und 100 % lokal ausgelieferte Webfonts (*Fraunces* und *Instrument Sans*).
+Vollständig DSGVO-freundlich: keine Cookies, keine Tracking-Skripte, keine eingebetteten Drittanbieter-Karten und 100 % lokal ausgelieferte Webfonts (*Inter*).
 
 ## Lokale Entwicklung
 
@@ -21,7 +21,7 @@ nix-shell -p hugo --run "hugo server"
 ## Inhalte pflegen
 
 - **Startseite (Texte, Leistungen, Untersuchungen, Therapien, Sprechzeiten, FAQ, Kontakt):** [`data/practice.yaml`](data/practice.yaml)
-- **Team-Seite (`/team/`):** [`data/team.yaml`](data/team.yaml) – sobald Fotos (`assets/images/...`) und Namen vorliegen, einfach bei den jeweiligen Einträgen unter `staff.members` ergänzen (`placeholder: false`).
+- **Team-Seite (`/team/`):** [`data/team.yaml`](data/team.yaml) – enthält Dr. Markus Weiß, Dr. Eberhard Koll, das Praxisteam sowie Praxis- und Therapiehund Paolo; sobald Fotos (`assets/images/...`) vorliegen, einfach bei den jeweiligen Einträgen unter `image` ergänzen.
 - **Online-Terminbuchung (`/termin/`, medatixx `x.webtermin`):** [`data/booking.yaml`](data/booking.yaml)
   - `mode: "placeholder"` (Standard): Hinweis auf die laufende Anbindung + Telefon/E-Mail.
   - `mode: "embed"`: DSGVO-konforme 2-Klick-Iframe-Einbindung (lädt `x.webtermin` erst nach aktivem Klick).
@@ -33,10 +33,9 @@ nix-shell -p hugo --run "hugo server"
 
 ## Vor dem Livegang prüfen
 
-In [`content/impressum.md`](content/impressum.md) sind folgende Pflichtangaben noch für die Bestätigung durch die Praxis markiert:
+In [`content/impressum.md`](content/impressum.md) ist folgende Pflichtangabe noch für die Bestätigung durch die Praxis markiert:
 
-- Vollständiger Vorname von Dr. med. Weiß
-- Genaue gesetzliche Facharztbezeichnungen und Schwerpunkte
+- Genaue gesetzliche Facharzt- und Zusatzbezeichnungen
 
 ## Tests
 

@@ -1,7 +1,7 @@
 # Konfiguration für die Online-Terminbuchung über medatixx (x.webtermin).
 #
 # Unterstützte Modi:
-#   - "placeholder": Zeigt einen freundlichen Hinweis auf die laufende Anbindung
+#   - "placeholder": Zeigt einen Hinweis auf die laufende Anbindung
 #                    sowie die direkten Kontaktmöglichkeiten (Telefon/E-Mail).
 #   - "embed":       Bindet den x.webtermin-Kalender per DSGVO-konformer
 #                    2-Klick-Lösung (Iframe) erst nach aktivem Klick ein.
@@ -19,9 +19,9 @@ mode: "placeholder"
 url: ""
 iframeHeight: 760
 
-eyebrow: "Online-Terminbuchung"
+kicker: "Terminvereinbarung"
 heading: "Termin vereinbaren"
-lead: "Schnell und direkt in unseren Praxis-Terminkalender (medatixx x.webtermin) – oder persönlich per Telefon und E-Mail."
+lead: "Telefonisch, per E-Mail oder künftig direkt über unseren Praxis-Terminkalender (medatixx x.webtermin)."
 
 placeholderNotice:
   badge: "Anbindung in Vorbereitung"
@@ -40,21 +40,18 @@ calendars:
     coverage: "gkv"
     coverageLabel: "Alle Kassen"
     description: "Vorsorge, akute Beschwerden, chronische Erkrankungen sowie Beratung und Begleitung rund um HIV und PrEP."
-    icon: "stethoscope"
     url: ""
   - id: "facharzt"
     title: "Internistische & hämato-onkologische Sprechstunde"
     coverage: "privat"
     coverageLabel: "Privat & Selbstzahler"
     description: "Spezialisierte hämato-onkologische Beratung, Transfusionsmedizin, kardiologische Diagnostik und Reisemedizin."
-    icon: "microscope"
     url: ""
   - id: "diagnostik"
     title: "Untersuchungen & Therapien"
     coverage: "both"
     coverageLabel: "Nach Vereinbarung"
     description: "Ultraschall, EKG, Lungenfunktion, Labor, Infusionen und weitere diagnostische oder therapeutische Termine."
-    icon: "heart-pulse"
     url: ""
 
 checklist:

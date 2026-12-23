@@ -7,10 +7,7 @@
 <header class="site-header" id="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ $p.brand.fullName }} – Startseite">
-      {{- with resources.Get "images/logo.png" }}
-      <img class="brand-logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" decoding="async">
-      {{- end }}
-      <span class="brand-divider" aria-hidden="true"></span>
+      {{ partial "logo.html" (dict "class" "brand-logo") }}
       <span class="brand-text">
         <span class="brand-name">{{ $p.brand.name }}</span>
         <span class="brand-doctor">{{ $p.brand.doctor }}</span>
@@ -20,20 +17,19 @@
     <nav class="desktop-nav" aria-label="Hauptnavigation">
       <a class="nav-link" href="{{ "/#about" | relURL }}">Die Praxis</a>
       <a class="nav-link" href="{{ "/#Leistungen" | relURL }}">Leistungen</a>
-      <a class="nav-link" href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Untersuchungen</a>
-      <a class="nav-link" href="{{ "/#Therapien" | relURL }}">Therapien</a>
+      <a class="nav-link" href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Diagnostik &amp; Therapien</a>
       <a class="nav-link{{ if $isTeam }} is-active{{ end }}" href="{{ "/team/" | relURL }}"{{ if $isTeam }} aria-current="page"{{ end }}>Team</a>
       <a class="nav-link" href="{{ "/#faq" | relURL }}">FAQ</a>
       <a class="nav-link" href="{{ "/#kontakt" | relURL }}">Kontakt</a>
     </nav>
 
     <div class="header-actions">
-      <a class="header-phone" href="tel:{{ $p.contact.phoneHref }}" aria-label="Anrufen: {{ $p.contact.phoneDisplay }}">
+      <a class="header-phone" href="tel:{{ $p.contact.phoneHref | safeURL }}" aria-label="Anrufen: {{ $p.contact.phoneDisplay }}">
         {{ partial "icon.html" "phone" }}
         <span class="header-phone-text">{{ $p.contact.phoneDisplay }}</span>
       </a>
       <a class="btn btn-primary btn-sm header-cta{{ if $isTermin }} is-active-cta{{ end }}" href="{{ $ctaHref }}"{{ if $ctaExternal }} target="_blank" rel="noopener noreferrer"{{ else if $isTermin }} aria-current="page"{{ end }}>
-        Termin buchen
+        Termin vereinbaren
       </a>
       <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen">
         {{ partial "icon.html" "menu" }}
@@ -46,9 +42,7 @@
 <aside class="mobile-drawer" id="mobile-nav" aria-label="Mobiles Menü" aria-hidden="true" hidden>
   <div class="drawer-header">
     <a class="brand brand-compact" href="{{ "/" | relURL }}">
-      {{- with resources.Get "images/logo.png" }}
-      <img class="brand-logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
-      {{- end }}
+      {{ partial "logo.html" (dict "class" "brand-logo") }}
       <span class="brand-text">
         <span class="brand-name">{{ $p.brand.doctor }}</span>
       </span>
@@ -60,8 +54,7 @@
 
   <nav class="drawer-nav" aria-label="Mobile Navigation">
     <a class="drawer-link" href="{{ "/" | relURL }}">Startseite</a>
-    <a class="drawer-link" href="{{ "/#about" | relURL }}">Die Praxis &amp; Umzug</a>
-    <a class="drawer-link" href="{{ "/#willkommen" | relURL }}">Persönliche Vorstellung</a>
+    <a class="drawer-link" href="{{ "/#about" | relURL }}">Die Praxis &amp; Übergabe</a>
     <a class="drawer-link" href="{{ "/#Leistungen" | relURL }}">Leistungen</a>
     <a class="drawer-link" href="{{ "/#Untersuchungsmodalitäten" | relURL }}">Untersuchungsmodalitäten</a>
     <a class="drawer-link" href="{{ "/#Therapien" | relURL }}">Therapien</a>
@@ -72,9 +65,9 @@
 
   <div class="drawer-footer">
     <a class="btn btn-primary btn-block" href="{{ $ctaHref }}"{{ if $ctaExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
-      Termin buchen
+      Termin vereinbaren
     </a>
-    <a class="drawer-contact-link" href="tel:{{ $p.contact.phoneHref }}">
+    <a class="drawer-contact-link" href="tel:{{ $p.contact.phoneHref | safeURL }}">
       {{ partial "icon.html" "phone" }}
       <span>{{ $p.contact.phoneDisplay }}</span>
     </a>

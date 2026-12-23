@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const PAGES = ['/', '/team/', '/termin/', '/impressum/', '/datenschutz/'];
-const MEDIA_CROP_SELECTORS = '.hero-image-frame, .portrait-frame, .doctor-portrait-frame, .team-avatar-wrap, .svg-map, .booking-iframe-wrap, .faq-item';
+const MEDIA_CROP_SELECTORS = '.portrait-frame, .doctor-portrait-frame, .staff-thumb, .svg-map, .booking-iframe-wrap, .faq-item';
 
 async function scrollFullPage(page) {
   await page.evaluate(async () => {
@@ -52,13 +52,13 @@ async function auditLayoutAndClipping(page, route) {
     }
 
     // 2. Check internal horizontal/vertical clipping on text & UI containers
-    const textSelector = 'h1, h2, h3, h4, h5, h6, p, a, button, li, dt, dd, strong, article, .btn, .filter-pill, .coverage-badge, .booking-badge, .specialty-pill, .transition-timing, .eyebrow';
+    const textSelector = 'h1, h2, h3, h4, h5, h6, p, a, button, li, dt, dd, strong, article, .btn, .filter-tab, .coverage-tag, .booking-badge, .tag-item, .hours-status, .kicker';
     for (const el of document.querySelectorAll(textSelector)) {
       if (!isVisible(el)) continue;
       if (el.closest('.mobile-drawer, .drawer-backdrop')) continue;
       const cs = getComputedStyle(el);
       const clipsX = ['hidden', 'clip', 'scroll', 'auto'].includes(cs.overflowX);
-      const checkX = clipsX || el.matches('h1, h2, h3, .btn, .filter-pill, .coverage-badge, .booking-badge, .specialty-pill, .transition-timing, article');
+      const checkX = clipsX || el.matches('h1, h2, h3, .btn, .filter-tab, .coverage-tag, .booking-badge, .tag-item, .hours-status, article');
       if (checkX && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2) {
         issues.push(`[${routeName}] X clip: ${describe(el)} scrollW=${el.scrollWidth} clientW=${el.clientWidth}`);
         if (issues.length >= 12) return issues;
@@ -216,6 +216,11 @@ test('interactive services filter, FAQ accordion, and map links work without cli
   await expect(secondFaq).toHaveAttribute('open', '');
   await expect(secondFaq.locator('.faq-answer')).toBeVisible();
 
+  // Live Europe/Berlin Sprechzeiten status
+  const hoursStatus = page.locator('[data-hours-status]').first();
+  await expect(hoursStatus).toBeVisible();
+  await expect(hoursStatus).toHaveText(/(Aktuell geöffnet|Ab \d{2}:\d{2} Uhr geöffnet|Nächste Sprechzeit:)/);
+
   // Both map buttons visible and unclipped
   const gmaps = page.getByRole('link', { name: 'In Google Maps öffnen' });
   const osm = page.getByRole('link', { name: 'In OpenStreetMap öffnen' });
@@ -224,4 +229,20 @@ test('interactive services filter, FAQ accordion, and map links work without cli
 
   const issues = await auditLayoutAndClipping(page, '/ (after interactions)');
   expect(issues).toEqual([]);
+});
+
+test('/team/ renders full medical team and therapy dog cleanly', async ({ page }) => {
+  await page.goto('/team/');
+  for (const name of [
+    'Dr. Markus Weiß',
+    'Dr. Eberhard Koll',
+    'Judith Wolf',
+    'Olga Dewjatkin',
+    'Monika Defant',
+    'Markus Ammann',
+    'Tim Christopher',
+    'Paolo',
+  ]) {
+    await expect(page.getByText(name, { exact: false }).first()).toBeVisible();
+  }
 });

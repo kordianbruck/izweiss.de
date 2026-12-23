@@ -21,17 +21,17 @@ Note: `hugo` is not on the default `$PATH` outside `nix develop` (use `nix-shell
 |---|---|
 | `hugo.toml` | Site config (`locale = "de-DE"`, `title`, `description`, `themeColor`, optional `bookingURL`, `preloadFonts`) |
 | `data/practice.yaml` | Single source of truth for homepage copy, address, Google Maps + OpenStreetMap links, opening hours, emergency numbers, services (`coverage: gkv\|privat\|both`), diagnostic groups, therapies, and FAQ |
-| `data/team.yaml` | `/team/` page content (`leadDoctor` + `staff.members` placeholders) |
+| `data/team.yaml` | `/team/` page content (`leadDoctor`, `associateDoctors`, `staff.members`, `therapyDog`) |
 | `data/booking.yaml` | `/termin/` **medatixx `x.webtermin`** integration (`mode: placeholder\|embed\|link`, main `url`, per-category `calendars[]`, visit checklist) |
 | `content/team.md`, `content/termin.md` | Page stubs wired to `layouts/team.html` and `layouts/termin.html` |
 | `content/impressum.md`, `content/datenschutz.md` | German legal pages (DDG § 5 / DSGVO) |
 | `layouts/baseof.html` | `<head>`, SEO/OG/Twitter metadata, Hugo-generated PNG favicons, WOFF2 font preloads, fingerprinted CSS/JS, skip link, and JSON-LD `MedicalClinic` on `/` |
-| `layouts/home.html` | Composes `layouts/_partials/sections/*.html` (`hero`, `transition`, `welcome`, `services`, `diagnostics`, `therapies`, `faq`, `contact`) |
-| `layouts/_partials/` | `header.html`, `footer.html`, `picture.html` (responsive WebP + fallback), `icon.html` (inline stroke SVGs), `munich-map.html` (real OSM-derived Munich vector SVG), `schema-org.html` |
-| `assets/css/main.css` | Complete design system and responsive rules (single stylesheet, minified + fingerprinted) |
-| `assets/js/main.js` | Progressive enhancement: sticky header, accessible drawer, services filter, active nav highlight, scroll reveal, and 2-click `medatixx x.webtermin` iframe mount |
-| `assets/images/` | Original practice media (`logo.png`, `hero.jpg`, `dr-weiss.png`) processed to WebP/JPG by Hugo |
-| `static/fonts/` | Self-hosted variable WOFF2 fonts (`Fraunces` 400–700, `Instrument Sans` 400–600, `latin` + `latin-ext`) |
+| `layouts/home.html` | Composes `layouts/_partials/sections/*.html` (`hero`, `welcome`, `services`, `clinical-directory`, `faq`, `contact`) |
+| `layouts/_partials/` | `header.html`, `footer.html`, `logo.html` (refined vector SVG mark), `picture.html` (responsive WebP + fallback), `icon.html` (inline stroke SVGs), `munich-map.html` (real OSM-derived Munich vector SVG), `schema-org.html` |
+| `assets/css/main.css` | Crisp Modern Medical daylight design system and responsive rules (single stylesheet, minified + fingerprinted) |
+| `assets/js/main.js` | Progressive enhancement: sticky header, accessible drawer, services filter + hero pathway quick-filter, active nav highlight, local `Europe/Berlin` live Sprechzeiten status, and 2-click `medatixx x.webtermin` iframe mount |
+| `assets/images/` | Practice media (`dr-weiss.png`, `logo.png`) processed to WebP/JPG/PNG by Hugo |
+| `static/fonts/` | Self-hosted variable WOFF2 font (`Inter` 400–700, `latin` + `latin-ext`) |
 | `static/.htaccess` | Netcup Apache config: HTTPS+`www` 301, legacy Wix 301 redirects (`/portfolio`, `/portfolio-collections/...`), `/.git` 404, security/cache headers, deflate |
 | `tests/` | `pnpm` Playwright E2E suite (`support/static-server.mjs` serves `../public`; `e2e/responsive-clipping.spec.mjs` tests 5 viewports) |
 | `scripts/build-deploy-branch.sh` | Clean orphan `deploy` branch builder (worktree + `rsync --delete`) |
@@ -50,7 +50,7 @@ Note: `hugo` is not on the default `$PATH` outside `nix develop` (use `nix-shell
   - Use `&#160;` inside inline SVG `<text>` spans when whitespace must survive Hugo's HTML minifier (e.g., `U1&#160;St.-Quirin-Platz`).
 - **German tone & medical accuracy**: Polite „Sie“, typographic quotes „…“, en-dash `–`. Never invent physician first names, statutory Facharzt titles, or staff biographies. Open pre-launch placeholders remain clearly marked in `content/impressum.md` and `data/team.yaml`.
 - **DSGVO privacy invariant**: Zero cookies, zero analytics/tracking, self-hosted fonts, no eagerly loaded third-party embeds. The location map (`munich-map.html`) is a static inline vector SVG derived from OpenStreetMap (ODbL `© OpenStreetMap` attributed) with external click-only links to Google Maps and OpenStreetMap. `medatixx x.webtermin` on `/termin/` is click-gated via a 2-click consent panel (`mode: "embed"`) or external link (`mode: "link"`); Playwright fails on any third-party network request.
-- **Brand palette**: Forest teal `#0D5D56` (primary), sage `#A7C4BC` / `#5C8B81`, warm alabaster `#FAF9F5`, linen `#F2F2E7`, deep petrol-teal `#0F2B2E`, and logo light blue `#9ABDE3` (`--accent-blue`, `#2C5E8F` ink, `#E6F0FA` soft wash) sampled from `assets/images/logo.png`. Do not reintroduce terracotta/red-orange accents.
+- **Brand palette (Logo-Anchored Daylight)**: Pure daylight white `#FFFFFF`, soft sage wash `#F4F8F6`, clinical navy-charcoal ink `#132630`, primary CTA navy `#1B4D6B`, and functional logo color-coding — leaf green `#6DA33E` / `#82B64F` (*Alle Kassen*), eucalyptus sage `#9BBFB1`, and alpine sky blue `#7EAED9` (*Privat & Selbstzahler*). Do not reintroduce terracotta/red-orange accents or dark-mode marketing bands.
 - **Responsive & zero-clipping rules**:
   - Breakpoints: `>= 1100px` single-line desktop nav; `641px–1099px` tablet header (logo + `"Termin buchen"` CTA + phone icon + drawer); `<= 899px` stacked hero (2-column split hero stays active at `1024×768` landscape); `<= 640px` compact mobile header and stacked grids.
   - Keep `overflow-x: clip` on both `html` and `body`, and `.mobile-drawer[hidden], .drawer-backdrop[hidden] { display: none; }` so off-canvas transforms never introduce horizontal scrollbars.

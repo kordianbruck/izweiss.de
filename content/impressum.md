@@ -6,7 +6,7 @@ description: "Impressum und gesetzliche Pflichtangaben des Internistischen Zentr
 ## Angaben gemäß § 5 DDG
 
 **Internistisches Zentrum Dr. Weiß**  
-Dr. med. *[Vorname bitte vor Veröffentlichung ergänzen]* Weiß  
+Dr. med. Markus Weiß  
 Rotbuchenstraße 1 *(neuer Standort ab 1. Februar 2027)*  
 81547 München
 
@@ -18,7 +18,7 @@ Website: https://www.izweiss.de/
 
 ## Gesetzliche Berufsbezeichnung und Aufsichtsbehörden
 
-- **Gesetzliche Berufsbezeichnung:** Arzt / Facharzt für Innere Medizin *(genaue Facharztbezeichnungen und Schwerpunkte bitte vor Veröffentlichung bestätigen)*, verliehen in der Bundesrepublik Deutschland
+- **Gesetzliche Berufsbezeichnung:** Arzt / Facharzt für Innere Medizin und Hämatologie und Onkologie *(genaue gesetzliche Facharzt- und Zusatzbezeichnungen bitte vor Veröffentlichung bestätigen)*, verliehen in der Bundesrepublik Deutschland
 - **Zuständige Ärztekammer:**  
   Bayerische Landesärztekammer (BLÄK)  
   Mühlbaurstraße 16, 81677 München  
@@ -32,7 +32,7 @@ Website: https://www.izweiss.de/
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
-Dr. med. *[Vorname bitte vor Veröffentlichung ergänzen]* Weiß  
+Dr. med. Markus Weiß  
 Rotbuchenstraße 1  
 81547 München
 

@@ -25,7 +25,7 @@
               pkgs.playwright-driver.browsers
             ];
             shellHook = ''
-              export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(find ${pkgs.playwright-driver.browsers} -name chrome -type f | head -n 1)"
+              export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(find -L ${pkgs.playwright-driver.browsers} -path '*/chromium*' -type f \( -name chrome -o -name chrome-headless-shell \) | head -n 1)"
             '';
           };
         });

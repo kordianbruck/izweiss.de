@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{- $b := hugo.Data.booking -}}
 {{- $p := hugo.Data.practice -}}
+{{- $scheduleJSON := $p.schedule | jsonify -}}
 {{- $activeCalendars := slice -}}
 {{- range $b.calendars -}}
   {{- if .url -}}
@@ -18,10 +19,7 @@
     <a class="back-link" href="{{ "/" | relURL }}">
       <span aria-hidden="true">←</span> Zur Startseite
     </a>
-    <p class="eyebrow eyebrow-pill">
-      <span class="eyebrow-dot" aria-hidden="true"></span>
-      {{ $b.eyebrow }}
-    </p>
+    <p class="kicker">{{ $b.kicker }}</p>
     <h1 class="page-hero-title">{{ $b.heading }}</h1>
     <p class="page-hero-lead">{{ $b.lead }}</p>
   </div>
@@ -36,7 +34,7 @@
         {{- range $i, $cal := $activeCalendars }}
         <button
           type="button"
-          class="filter-pill{{ if eq $i 0 }} is-active{{ end }}"
+          class="filter-tab{{ if eq $i 0 }} is-active{{ end }}"
           role="tab"
           aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
           data-calendar-tab
@@ -48,7 +46,7 @@
       {{- end }}
 
       <div class="booking-consent" data-embed-consent>
-        <span class="icon-badge booking-consent-icon" aria-hidden="true">{{ partial "icon.html" "shield-check" }}</span>
+        <p class="kicker">{{ $b.provider }}</p>
         <h2>{{ $b.consent.title }}</h2>
         <p>{{ $b.consent.text }}</p>
         <p class="booking-privacy-hint">
@@ -71,7 +69,6 @@
 
     {{- else if and $isLive (eq $b.mode "link") }}
     <div class="booking-panel booking-status">
-      <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "calendar" }}</span>
       <span class="booking-badge booking-badge-live">{{ $b.provider }} · Echtzeit-Kalender</span>
       <h2>Direkt online Termin buchen</h2>
       <p>Sie werden zur geschützten Online-Terminbuchung von <strong>{{ $b.provider }}</strong> weitergeleitet, um freie Termine in Echtzeit auszuwählen.</p>
@@ -81,7 +78,7 @@
           <span>Zur Online-Terminbuchung</span>
           {{ partial "icon.html" "external-link" }}
         </a>
-        <a class="btn btn-secondary" href="tel:{{ $p.contact.phoneHref }}">
+        <a class="btn btn-secondary" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">
           {{ partial "icon.html" "phone" }}
           <span>{{ $p.contact.phoneDisplay }}</span>
         </a>
@@ -93,12 +90,11 @@
 
     {{- else }}
     <div class="booking-panel booking-status">
-      <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "calendar" }}</span>
       <span class="booking-badge">{{ $b.placeholderNotice.badge }}</span>
       <h2>{{ $b.placeholderNotice.title }}</h2>
       <p>{{ $b.placeholderNotice.text }}</p>
       <div class="booking-status-actions">
-        <a class="btn btn-primary" href="tel:{{ $p.contact.phoneHref }}">
+        <a class="btn btn-primary" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">
           {{ partial "icon.html" "phone" }}
           <span>{{ $p.contact.phoneDisplay }}</span>
         </a>
@@ -115,22 +111,21 @@
   </div>
 </section>
 
-<section class="section section-linen booking-calendars-section">
+<section class="section section-sage booking-calendars-section">
   <div class="container">
-    <div class="section-header section-header-center reveal">
-      <p class="eyebrow">Terminarten</p>
+    <div class="section-header">
+      <p class="kicker">Terminarten</p>
       <h2 class="section-heading">Welchen Termin möchten Sie vereinbaren?</h2>
-      <p class="section-subtitle">Eine kurze Übersicht unserer Terminbereiche mit Hinweisen zur Kostenübernahme.</p>
+      <p class="section-subtitle">Übersicht unserer Terminbereiche mit Hinweisen zur Kostenübernahme.</p>
     </div>
 
     <div class="booking-calendars">
       {{- range $b.calendars }}
-      <article class="service-card booking-category-card reveal">
-        <div class="service-card-top">
-          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" .icon }}</span>
-          <span class="coverage-badge coverage-{{ .coverage }}">{{ .coverageLabel }}</span>
+      <article class="service-card service-card-{{ .coverage }} booking-category-card">
+        <div class="service-card-head">
+          <h3 class="service-title">{{ .title }}</h3>
+          <span class="coverage-tag coverage-{{ .coverage }}">{{ .coverageLabel }}</span>
         </div>
-        <h3 class="service-title">{{ .title }}</h3>
         <p class="service-description">{{ .description }}</p>
         <div class="booking-category-action">
           {{- if and $isLive .url }}
@@ -139,7 +134,7 @@
             {{ partial "icon.html" "external-link" }}
           </a>
           {{- else }}
-          <a class="inline-cta" href="tel:{{ $p.contact.phoneHref }}">
+          <a class="inline-cta" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">
             <span>Telefonisch anfragen</span>
             {{ partial "icon.html" "arrow-right" }}
           </a>
@@ -154,17 +149,17 @@
 <section class="section booking-support-section">
   <div class="container">
     <div class="contact-grid">
-      <article class="contact-card reveal">
+      <article class="contact-card">
         <div class="contact-card-head">
-          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "clock" }}</span>
           <div>
             <h3>Telefonische Erreichbarkeit</h3>
             <p class="contact-card-note">{{ $p.hoursNote }}</p>
           </div>
+          <span class="hours-status" data-hours-status data-schedule='{{ $scheduleJSON }}' aria-live="polite" hidden></span>
         </div>
-        <dl class="schedule-table">
+        <dl class="schedule-table" data-schedule-table>
           {{- range $p.schedule }}
-          <div class="schedule-row">
+          <div class="schedule-row" data-day-index="{{ .dayIndex }}">
             <dt>{{ .day }}</dt>
             <dd>
               {{- range $idx, $slot := .slots }}
@@ -180,18 +175,17 @@
         </a>
       </article>
 
-      <article class="contact-card checklist-card reveal">
+      <article class="contact-card checklist-card">
         <div class="contact-card-head">
-          <span class="icon-badge" aria-hidden="true">{{ partial "icon.html" "check" }}</span>
           <div>
             <h3>Für Ihren Termin</h3>
             <p class="contact-card-note">Bitte nach Möglichkeit mitbringen</p>
           </div>
         </div>
-        <ul class="diagnostic-list checklist-list">
+        <ul class="checklist-list">
           {{- range $b.checklist }}
           <li>
-            <span class="check-icon" aria-hidden="true">{{ partial "icon.html" "check" }}</span>
+            <span class="checklist-mark" aria-hidden="true">{{ partial "icon.html" "check" }}</span>
             <span>{{ . }}</span>
           </li>
           {{- end }}
