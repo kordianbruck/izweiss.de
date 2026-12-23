@@ -14,7 +14,8 @@ ErrorDocument 404 /404.html
 # Redirect legacy Wix URLs
 <IfModule mod_alias.c>
   RedirectMatch 301 ^/portfolio/?$ /
-  RedirectMatch 301 ^/portfolio-collections/portfolio/terminvereinbarung-info/?$ /#kontakt
+  RedirectMatch 301 ^/portfolio-collections/portfolio/terminvereinbarung-info/?$ /termin/
+  RedirectMatch 301 ^/portfolio-collections/portfolio/teamvorstellung/?$ /team/
   RedirectMatch 301 ^/portfolio-collections/.*$ /
 
   # Never serve repository metadata if the webspace checks out the branch directly

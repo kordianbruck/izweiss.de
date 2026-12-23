@@ -42,7 +42,13 @@ Bitte beachten Sie, dass die unverschlüsselte Kommunikation per E-Mail Sicherhe
 
 Auf unserer Website finden Sie Links zu externen Kartendiensten (*Google Maps* und *OpenStreetMap*). Es sind **keine interaktiven Karten eingebettet**. Erst wenn Sie aktiv auf einen dieser Links klicken, verlassen Sie unsere Website und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
 
-## 6. Ihre Rechte nach der DSGVO
+## 6. Online-Terminbuchung (medatixx x.webtermin)
+
+Für die zukünftige Online-Terminbuchung bereiten wir die Anbindung an den Dienst **x.webtermin** der **medatixx GmbH & Co. KG** (Im Kappelshof 1, 65343 Eltville am Rhein) vor.
+
+Die Einbindung erfolgt datensparsam als **2-Klick-Lösung** bzw. über einen externen Buchungslink: Beim bloßen Aufruf unserer Website wird **keine Verbindung** zu den Servern von medatixx hergestellt. Erst wenn Sie aktiv auf „Terminkalender laden“ oder auf einen Buchungslink klicken, werden Daten (z. B. IP-Adresse und technische Browserinformationen) an medatixx übertragen. Bei der eigentlichen Terminbuchung verarbeitet medatixx Ihre eingegebenen Termin- und Kontaktdaten im Rahmen einer Auftragsverarbeitung (Art. 28 DSGVO) direkt für unseren Praxis-Terminkalender (Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO sowie Art. 9 Abs. 2 lit. h DSGVO für Gesundheitsdaten).
+
+## 7. Ihre Rechte nach der DSGVO
 
 Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf:
 
@@ -55,7 +61,7 @@ Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht 
 
 Wenden Sie sich zur Ausübung Ihrer Rechte jederzeit an die oben genannte verantwortliche Stelle.
 
-## 7. Beschwerderecht bei einer Aufsichtsbehörde
+## 8. Beschwerderecht bei einer Aufsichtsbehörde
 
 Sie haben zudem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren. Die für Bayern zuständige Aufsichtsbehörde ist:
 

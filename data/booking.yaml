@@ -1,0 +1,64 @@
+# Konfiguration für die Online-Terminbuchung über medatixx (x.webtermin).
+#
+# Unterstützte Modi:
+#   - "placeholder": Zeigt einen freundlichen Hinweis auf die laufende Anbindung
+#                    sowie die direkten Kontaktmöglichkeiten (Telefon/E-Mail).
+#   - "embed":       Bindet den x.webtermin-Kalender per DSGVO-konformer
+#                    2-Klick-Lösung (Iframe) erst nach aktivem Klick ein.
+#   - "link":        Verlinkt direkt auf die x.webtermin-Buchungsseite(n)
+#                    in einem neuen Browser-Tab.
+#
+# Aktivierung:
+#   1. In medatixx x.webtermin die Buchungs-URL(s) abrufen.
+#   2. Haupt-URL unten unter `url` (und/oder einzelne Kalender-URLs unter
+#      `calendars[].url`) eintragen.
+#   3. `mode` auf "embed" oder "link" umstellen.
+
+provider: "medatixx x.webtermin"
+mode: "placeholder"
+url: ""
+iframeHeight: 760
+
+eyebrow: "Online-Terminbuchung"
+heading: "Termin vereinbaren"
+lead: "Schnell und direkt in unseren Praxis-Terminkalender (medatixx x.webtermin) – oder persönlich per Telefon und E-Mail."
+
+placeholderNotice:
+  badge: "Anbindung in Vorbereitung"
+  title: "Online-Terminbuchung über medatixx in Vorbereitung"
+  text: "Wir binden unseren Online-Terminkalender derzeit direkt an unsere Praxissoftware (medatixx x.webtermin) an, damit Ihnen künftig freie Termine in Echtzeit angezeigt werden. Bis zur Freischaltung vereinbaren wir Ihren Termin gerne telefonisch oder per E-Mail."
+
+consent:
+  title: "Online-Terminkalender (medatixx x.webtermin) laden"
+  text: "Mit einem Klick auf „Terminkalender laden“ wird eine direkte Verbindung zu den Servern der medatixx GmbH & Co. KG hergestellt, um freie Termine in Echtzeit aus unserem Praxiskalender anzuzeigen."
+  buttonLabel: "Terminkalender laden"
+  externalLabel: "Direkt in neuem Tab öffnen"
+
+calendars:
+  - id: "hausarzt"
+    title: "Hausärztliche Sprechstunde"
+    coverage: "gkv"
+    coverageLabel: "Alle Kassen"
+    description: "Vorsorge, akute Beschwerden, chronische Erkrankungen sowie Beratung und Begleitung rund um HIV und PrEP."
+    icon: "stethoscope"
+    url: ""
+  - id: "facharzt"
+    title: "Internistische & hämato-onkologische Sprechstunde"
+    coverage: "privat"
+    coverageLabel: "Privat & Selbstzahler"
+    description: "Spezialisierte hämato-onkologische Beratung, Transfusionsmedizin, kardiologische Diagnostik und Reisemedizin."
+    icon: "microscope"
+    url: ""
+  - id: "diagnostik"
+    title: "Untersuchungen & Therapien"
+    coverage: "both"
+    coverageLabel: "Nach Vereinbarung"
+    description: "Ultraschall, EKG, Lungenfunktion, Labor, Infusionen und weitere diagnostische oder therapeutische Termine."
+    icon: "heart-pulse"
+    url: ""
+
+checklist:
+  - "Elektronische Gesundheitskarte (eGK) bzw. Versicherungsnachweis"
+  - "Aktueller Medikationsplan oder Liste Ihrer Medikamente"
+  - "Relevante Vorbefunde, Laborwerte oder Arztbriefe (falls vorhanden)"
+  - "Impfpass bei Impfberatung oder Reisemedizin"

@@ -1,0 +1,49 @@
+eyebrow: "Unser Team"
+heading: "Gemeinsam für Ihre Gesundheit"
+lead: "Ab dem 1. Januar 2027 führt Dr. Weiß die Praxis von Dr. Koll gemeinsam mit dem bestehenden Praxisteam weiter – vertraut, verlässlich und persönlich."
+
+leadDoctor:
+  name: "Dr. Weiß"
+  role: "Praxisleitung · Internistisches Zentrum"
+  image: "images/dr-weiss.png"
+  imageAlt: "Dr. Weiß im weißen Arztkittel mit Stethoskop"
+  bio:
+    - "Zum 1. Januar 2027 übernimmt Dr. Weiß die langjährig von Dr. Koll geführte Praxis und führt die hausärztliche Versorgung mit dem bestehenden Team nahtlos fort – zunächst in den bisherigen Räumen und ab 1. Februar 2027 in der Rotbuchenstraße 1."
+    - "Sein Schwerpunkt liegt auf dem persönlichen Gespräch und einer verlässlichen, ganzheitlichen Begleitung in Vorsorge, akuten Beschwerden, chronischen Erkrankungen und komplexen Lebenssituationen."
+  specialties:
+    - "Hausärztliche Versorgung"
+    - "HIV / PrEP"
+    - "Hämato-Onkologie"
+    - "Psychosomatik"
+    - "Transfusions- & Palliativmedizin"
+  languages:
+    - "Deutsch"
+
+staff:
+  eyebrow: "Praxisteam"
+  heading: "Ihr vertrautes Team vor Ort"
+  notice: "Das bestehende Praxisteam bleibt Ihnen auch nach der Praxisübernahme zum 1. Januar 2027 und dem Umzug in die Rotbuchenstraße 1 erhalten. Die ausführlichen Teamprofile mit Fotos folgen in Kürze."
+  members:
+    - name: "Praxisorganisation & Empfang"
+      role: "Medizinische Fachangestellte (MFA)"
+      focus: "Terminvereinbarung, Anmeldung, Rezept- und Überweisungsservice"
+      initials: "MFA"
+      image: ""
+      placeholder: true
+    - name: "Labor & Diagnostik"
+      role: "Medizinische Fachangestellte (MFA)"
+      focus: "Blutentnahmen, EKG, Lungenfunktion und diagnostische Vorbereitung"
+      initials: "MFA"
+      image: ""
+      placeholder: true
+    - name: "Therapiebegleitung"
+      role: "Medizinische Fachangestellte (MFA)"
+      focus: "Begleitung bei Infusionen, Transfusionen und onkologischer Betreuung"
+      initials: "MFA"
+      image: ""
+      placeholder: true
+
+cta:
+  eyebrow: "Persönlich für Sie da"
+  heading: "Sie möchten einen Termin vereinbaren?"
+  text: "Unser Team steht Ihnen telefonisch, per E-Mail und künftig auch direkt über unsere Online-Terminbuchung zur Seite."
