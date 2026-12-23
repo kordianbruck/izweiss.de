@@ -38,6 +38,16 @@ In [`content/impressum.md`](content/impressum.md) sind folgende Pflichtangaben n
 - Vollständiger Vorname von Dr. med. Weiß
 - Genaue gesetzliche Facharztbezeichnungen und Schwerpunkte
 
+## Tests
+
+Die Playwright-Testsuite in [`tests/`](tests/) prüft alle Seiten (`/`, `/team/`, `/termin/`, `/impressum/`, `/datenschutz/`) auf fünf Bildschirmgrößen (`320×568`, `390×844`, `768×1024`, `1024×768`, `1440×900`) auf fehlendes horizontales Scrollen, kein Clipping von Text/Elementen/SVG-Kartenlabels, kollisionsfreie Header-Navigation, keine Drittanbieter-Requests sowie Filter-, FAQ- und Drawer-Interaktionen:
+
+```bash
+hugo --gc --minify
+pnpm --dir tests install --frozen-lockfile
+pnpm --dir tests test
+```
+
 ## Deployment (Netcup / Plesk Git)
 
 Der GitHub-Actions-Workflow [`.github/workflows/hugo.yml`](.github/workflows/hugo.yml) baut die Seite bei jedem Push auf `main` mit `hugo --gc --minify --panicOnWarning`, prüft die erzeugte Ausgabe und veröffentlicht den Build auf den Orphan-Branch `deploy`.  

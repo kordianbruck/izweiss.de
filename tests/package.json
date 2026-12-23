@@ -1,0 +1,17 @@
+{
+  "name": "izweiss-de-tests",
+  "private": true,
+  "description": "Responsive layout, clipping, and interactive E2E tests for izweiss.de",
+  "type": "module",
+  "packageManager": "pnpm@12.9.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test": "pnpm test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}

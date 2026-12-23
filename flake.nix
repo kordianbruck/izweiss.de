@@ -20,7 +20,13 @@
               pkgs.curl
               pkgs.rsync
               pkgs.jq
+              pkgs.nodejs_22
+              pkgs.pnpm
+              pkgs.playwright-driver.browsers
             ];
+            shellHook = ''
+              export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(find ${pkgs.playwright-driver.browsers} -name chrome -type f | head -n 1)"
+            '';
           };
         });
     };

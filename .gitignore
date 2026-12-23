@@ -7,3 +7,8 @@
 .DS_Store
 .idea/
 .vscode/
+
+# Playwright tests
+tests/node_modules/
+tests/playwright-report/
+tests/test-results/

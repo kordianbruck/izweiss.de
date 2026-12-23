@@ -1,0 +1,227 @@
+import { expect, test } from '@playwright/test';
+
+const PAGES = ['/', '/team/', '/termin/', '/impressum/', '/datenschutz/'];
+const MEDIA_CROP_SELECTORS = '.hero-image-frame, .portrait-frame, .doctor-portrait-frame, .team-avatar-wrap, .svg-map, .booking-iframe-wrap, .faq-item';
+
+async function scrollFullPage(page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += Math.max(250, window.innerHeight * 0.7)) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState('networkidle');
+}
+
+async function auditLayoutAndClipping(page, route) {
+  return page.evaluate(({ cropSelectors, routeName }) => {
+    const vw = document.documentElement.clientWidth;
+    const issues = [];
+
+    if (document.documentElement.scrollWidth > vw + 1) {
+      issues.push(`html scrollWidth (${document.documentElement.scrollWidth}) > clientWidth (${vw})`);
+    }
+    if (document.body.scrollWidth > vw + 1) {
+      issues.push(`body scrollWidth (${document.body.scrollWidth}) > clientWidth (${vw})`);
+    }
+
+    const isVisible = (el) => {
+      if (el.closest('[hidden], .skip-link, svg')) return false;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0.5 && rect.height > 0.5;
+    };
+
+    const describe = (el) => {
+      const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '';
+      const txt = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32);
+      return `${el.tagName.toLowerCase()}${cls}${txt ? `("${txt}")` : ''}`;
+    };
+
+    // 1. Check horizontal viewport clipping on visible elements
+    for (const el of document.querySelectorAll('header *, main *, footer *')) {
+      if (!isVisible(el)) continue;
+      if (el.closest('.mobile-drawer, .drawer-backdrop')) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.left < -1.5 || rect.right > vw + 1.5) {
+        issues.push(`[${routeName}] viewport clip: ${describe(el)} left=${rect.left.toFixed(1)} right=${rect.right.toFixed(1)} vw=${vw}`);
+        if (issues.length >= 12) return issues;
+      }
+    }
+
+    // 2. Check internal horizontal/vertical clipping on text & UI containers
+    const textSelector = 'h1, h2, h3, h4, h5, h6, p, a, button, li, dt, dd, strong, article, .btn, .filter-pill, .coverage-badge, .booking-badge, .specialty-pill, .transition-timing, .eyebrow';
+    for (const el of document.querySelectorAll(textSelector)) {
+      if (!isVisible(el)) continue;
+      if (el.closest('.mobile-drawer, .drawer-backdrop')) continue;
+      const cs = getComputedStyle(el);
+      const clipsX = ['hidden', 'clip', 'scroll', 'auto'].includes(cs.overflowX);
+      const checkX = clipsX || el.matches('h1, h2, h3, .btn, .filter-pill, .coverage-badge, .booking-badge, .specialty-pill, .transition-timing, article');
+      if (checkX && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2) {
+        issues.push(`[${routeName}] X clip: ${describe(el)} scrollW=${el.scrollWidth} clientW=${el.clientWidth}`);
+        if (issues.length >= 12) return issues;
+      }
+      const clipsY = ['hidden', 'clip'].includes(cs.overflowY);
+      if (clipsY && !el.matches(cropSelectors) && !el.closest(cropSelectors) && el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 2) {
+        issues.push(`[${routeName}] Y clip: ${describe(el)} scrollH=${el.scrollHeight} clientH=${el.clientHeight}`);
+        if (issues.length >= 12) return issues;
+      }
+    }
+
+    // 3. Check header interactive items stay inside header and never overlap
+    const header = document.querySelector('.site-header');
+    if (header) {
+      const hr = header.getBoundingClientRect();
+      const items = [...header.querySelectorAll('a, button')].filter((el) => {
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0.5 && r.height > 0.5;
+      });
+      for (const el of items) {
+        const r = el.getBoundingClientRect();
+        if (r.left < hr.left - 1 || r.right > hr.right + 1 || r.top < hr.top - 1 || r.bottom > hr.bottom + 1) {
+          issues.push(`[${routeName}] header item clip: ${describe(el)}`);
+        }
+      }
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const a = items[i];
+          const b = items[j];
+          if (a.contains(b) || b.contains(a)) continue;
+          const ra = a.getBoundingClientRect();
+          const rb = b.getBoundingClientRect();
+          const overlap = ra.right > rb.left + 1 && rb.right > ra.left + 1 && ra.bottom > rb.top + 1 && rb.bottom > ra.top + 1;
+          if (overlap) {
+            issues.push(`[${routeName}] header overlap: ${describe(a)} <-> ${describe(b)}`);
+          }
+        }
+      }
+    }
+
+    // 4. Check Munich SVG map labels stay inside SVG bounds
+    const mapSvg = document.querySelector('.svg-map svg');
+    if (mapSvg) {
+      const sr = mapSvg.getBoundingClientRect();
+      for (const textEl of mapSvg.querySelectorAll('text')) {
+        const tr = textEl.getBoundingClientRect();
+        if (tr.width === 0 || tr.height === 0) continue;
+        if (tr.left < sr.left - 1 || tr.right > sr.right + 1 || tr.top < sr.top - 1 || tr.bottom > sr.bottom + 1) {
+          issues.push(`[${routeName}] SVG text clip: "${(textEl.textContent || '').trim()}"`);
+        }
+      }
+    }
+
+    return issues;
+  }, { cropSelectors: MEDIA_CROP_SELECTORS, routeName: route });
+}
+
+for (const route of PAGES) {
+  test(`${route} loads cleanly with zero third-party requests and zero clipping`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(`console.error: ${m.text()}`);
+    });
+    page.on('requestfailed', (r) => errors.push(`requestfailed: ${r.url()}`));
+    page.on('response', (r) => {
+      const url = r.url();
+      if (!url.startsWith('http://127.0.0.1') && !url.startsWith('http://localhost') && !url.startsWith('data:')) {
+        errors.push(`external request: ${url}`);
+      }
+      if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${url}`);
+    });
+
+    const res = await page.goto(route);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('h1').first()).toBeVisible();
+
+    await scrollFullPage(page);
+
+    const brokenImages = await page.locator('img:visible').evaluateAll((imgs) =>
+      imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src)
+    );
+    expect(brokenImages, 'broken images').toEqual([]);
+
+    const issues = await auditLayoutAndClipping(page, route);
+    expect(issues, `layout/clipping issues on ${route}`).toEqual([]);
+    expect(errors, 'runtime/network errors').toEqual([]);
+  });
+}
+
+test('header navigation and drawer work without clipping', async ({ page }) => {
+  await page.goto('/');
+  const vw = page.viewportSize().width;
+
+  if (vw >= 1100) {
+    await expect(page.locator('.desktop-nav')).toBeVisible();
+    await expect(page.locator('.menu-toggle')).toBeHidden();
+    const tops = await page.locator('.desktop-nav .nav-link').evaluateAll((els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().top))
+    );
+    expect(Math.max(...tops) - Math.min(...tops), 'desktop nav must stay single-line').toBeLessThanOrEqual(4);
+  } else {
+    const toggle = page.locator('#menu-toggle');
+    const drawer = page.locator('#mobile-nav');
+    await expect(toggle).toBeVisible();
+    await expect(page.locator('.desktop-nav')).toBeHidden();
+    await expect(drawer).toBeHidden();
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(drawer).toBeVisible();
+    await page.waitForTimeout(320);
+
+    const drawerIssues = await page.evaluate(() => {
+      const d = document.getElementById('mobile-nav');
+      const dr = d.getBoundingClientRect();
+      const out = [];
+      if (d.scrollWidth > d.clientWidth + 1) {
+        out.push(`drawer scrollWidth (${d.scrollWidth}) > clientWidth (${d.clientWidth})`);
+      }
+      for (const el of d.querySelectorAll('a, button')) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        if (r.left < dr.left - 1 || r.right > dr.right + 1) {
+          out.push(`drawer item clipped: "${(el.textContent || '').trim()}"`);
+        }
+      }
+      return out;
+    });
+    expect(drawerIssues, 'mobile/tablet drawer clipping').toEqual([]);
+
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+  }
+});
+
+test('interactive services filter, FAQ accordion, and map links work without clipping', async ({ page }) => {
+  await page.goto('/');
+
+  // Services filter
+  const cards = page.locator('[data-services-grid] .service-card:visible');
+  await expect(cards).toHaveCount(6);
+  await page.getByRole('button', { name: /Alle Kassen/ }).click();
+  await expect(cards).toHaveCount(4);
+  await page.getByRole('button', { name: /Privat & Selbstzahler/ }).click();
+  await expect(cards).toHaveCount(3);
+  await page.getByRole('button', { name: /Alle Leistungen/ }).click();
+  await expect(cards).toHaveCount(6);
+
+  // FAQ accordion
+  const secondFaq = page.locator('.faq-item').nth(1);
+  await secondFaq.locator('summary').click();
+  await expect(secondFaq).toHaveAttribute('open', '');
+  await expect(secondFaq.locator('.faq-answer')).toBeVisible();
+
+  // Both map buttons visible and unclipped
+  const gmaps = page.getByRole('link', { name: 'In Google Maps öffnen' });
+  const osm = page.getByRole('link', { name: 'In OpenStreetMap öffnen' });
+  await expect(gmaps).toBeVisible();
+  await expect(osm).toBeVisible();
+
+  const issues = await auditLayoutAndClipping(page, '/ (after interactions)');
+  expect(issues).toEqual([]);
+});

@@ -874,7 +874,16 @@ ul, ol {
   color: var(--ink-secondary);
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1120px) and (min-width: 900px) {
+  .hero-floating-card {
+    left: 0.75rem;
+    bottom: 0.75rem;
+    max-width: 260px;
+    padding: 0.9rem 1.1rem;
+  }
+}
+
+@media (max-width: 899px) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: clamp(2rem, 4vw, 3rem);
