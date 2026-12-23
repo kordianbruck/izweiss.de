@@ -64,47 +64,8 @@
           </div>
         </div>
 
-        <div class="svg-map" role="img" aria-label="Stilisierte Umgebungskarte: Rotbuchenstraße 1, 81547 München">
-          <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-            <rect width="560" height="280" fill="#E8EFEA"/>
-            <!-- Subtle park & green blocks (Perlacher Forst / Harlaching character) -->
-            <path d="M0 190 Q120 170 210 225 L260 280 L0 280 Z" fill="#D5E4DA"/>
-            <path d="M390 0 L560 0 L560 120 Q470 110 410 60 Z" fill="#D5E4DA"/>
-            <rect x="65" y="42" width="84" height="58" rx="8" fill="#DCE6E1"/>
-            <rect x="176" y="42" width="96" height="54" rx="8" fill="#DCE6E1"/>
-            <rect x="310" y="46" width="82" height="50" rx="8" fill="#DCE6E1"/>
-            <rect x="74" y="124" width="76" height="48" rx="8" fill="#DCE6E1"/>
-            <rect x="180" y="124" width="92" height="52" rx="8" fill="#DCE6E1"/>
-            <rect x="312" y="124" width="110" height="56" rx="8" fill="#DCE6E1"/>
-            <rect x="444" y="142" width="86" height="68" rx="8" fill="#DCE6E1"/>
-            <rect x="304" y="206" width="116" height="52" rx="8" fill="#DCE6E1"/>
-            <!-- Subtle street grid -->
-            <path d="M0 112 H560" stroke="#FFFFFF" stroke-width="10"/>
-            <path d="M0 192 H560" stroke="#FFFFFF" stroke-width="7"/>
-            <path d="M0 30 H560" stroke="#FFFFFF" stroke-width="5"/>
-            <path d="M162 0 V280" stroke="#FFFFFF" stroke-width="9"/>
-            <path d="M292 0 V280" stroke="#FFFFFF" stroke-width="11"/>
-            <path d="M432 0 V280" stroke="#FFFFFF" stroke-width="7"/>
-            <path d="M44 0 L52 280" stroke="#FFFFFF" stroke-width="5"/>
-            <!-- Subtle accent road (Rotbuchenstraße feel) -->
-            <path d="M0 112 H560" stroke="#C6D6D1" stroke-width="1.2" stroke-dasharray="6 6"/>
-            <path d="M292 0 V280" stroke="#C6D6D1" stroke-width="1.2" stroke-dasharray="6 6"/>
-            <!-- District label -->
-            <text x="20" y="24" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" fill="#5D7478" letter-spacing="1.2">UNTERGIESING-HARLACHING</text>
-            <!-- Soft pulse ring -->
-            <circle cx="292" cy="112" r="34" fill="#0D5D56" fill-opacity="0.12"/>
-            <circle cx="292" cy="112" r="20" fill="#0D5D56" fill-opacity="0.2"/>
-            <!-- Pin -->
-            <g transform="translate(292, 112)">
-              <path d="M0 -30 C-11 -30 -19 -22 -19 -11 C-19 3 0 20 0 20 C0 20 19 3 19 -11 C19 -22 11 -30 0 -30 Z" fill="#0D5D56"/>
-              <circle cx="0" cy="-11" r="7" fill="#FFFFFF"/>
-            </g>
-            <!-- Address pill -->
-            <g transform="translate(154, 148)">
-              <rect width="252" height="36" rx="18" fill="#FFFFFF" stroke="#0D5D56" stroke-opacity="0.18"/>
-              <text x="126" y="22.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600" fill="#162A30">Rotbuchenstraße 1 · 81547 München</text>
-            </g>
-          </svg>
+        <div class="svg-map">
+          {{ partial "munich-map.html" . }}
         </div>
 
         <div class="map-address">
@@ -116,10 +77,6 @@
         <div class="map-links">
           <a class="btn btn-primary btn-sm" href="{{ $p.contact.mapsURL }}" target="_blank" rel="noopener noreferrer">
             <span>In Google Maps öffnen</span>
-            {{ partial "icon.html" "external-link" }}
-          </a>
-          <a class="btn btn-secondary btn-sm" href="{{ $p.contact.osmURL }}" target="_blank" rel="noopener noreferrer">
-            <span>In OpenStreetMap öffnen</span>
             {{ partial "icon.html" "external-link" }}
           </a>
         </div>

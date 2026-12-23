@@ -40,7 +40,7 @@ Bitte beachten Sie, dass die unverschlüsselte Kommunikation per E-Mail Sicherhe
 
 ## 5. Externe Links (Karten- und Routenplanung)
 
-Auf unserer Website finden Sie Links zu externen Kartendiensten (*Google Maps* und *OpenStreetMap*). Es sind **keine interaktiven Karten eingebettet**. Erst wenn Sie aktiv auf einen dieser Links klicken, verlassen Sie unsere Website und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
+Auf unserer Website finden Sie Links zum externen Kartendienst (*Google Maps*). Es sind **keine interaktiven Karten eingebettet**. Erst wenn Sie aktiv auf einen dieser Links klicken, verlassen Sie unsere Website und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
 
 ## 6. Online-Terminbuchung (medatixx x.webtermin)
 

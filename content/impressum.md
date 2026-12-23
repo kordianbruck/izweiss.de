@@ -40,4 +40,4 @@ Rotbuchenstraße 1
 
 Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Medizinische Informationen auf dieser Website dienen der allgemeinen Information und ersetzen keine persönliche ärztliche Beratung, Untersuchung oder Behandlung.
 
-Soweit diese Website Verlinkungen zu externen Websites Dritter enthält (z. B. Google Maps oder OpenStreetMap zur Anfahrtsplanung), haben wir auf deren Inhalte keinen Einfluss und übernehmen dafür keine Gewähr.
+Soweit diese Website Verlinkungen zu externen Websites Dritter enthält (z. B. Google Maps zur Anfahrtsplanung), haben wir auf deren Inhalte keinen Einfluss und übernehmen dafür keine Gewähr.
