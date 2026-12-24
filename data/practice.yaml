@@ -143,26 +143,46 @@ services:
       description: "Umfassende hausärztliche Betreuung, Vorsorge, Impfungen sowie Begleitung akuter und chronischer Erkrankungen für alle Kassen."
       coverage: "gkv"
       coverageLabel: "Alle Kassen"
+      badges:
+        - icon: "stethoscope"
+          color: "green"
     - title: "HIV / PrEP"
       description: "Vertrauliche Beratung, Diagnostik, PrEP-Versorgung und fachkundige langfristige Begleitung für alle Kassen."
       coverage: "gkv"
       coverageLabel: "Alle Kassen"
+      badges:
+        - icon: "shield-check"
+          color: "green"
     - title: "Hämato-Onkologie"
       description: "Spezialisierte hämato-onkologische Diagnostik, Therapiebegleitung und Beratung für Privatversicherte und Selbstzahler."
       coverage: "privat"
       coverageLabel: "Privat & Selbstzahler"
+      badges:
+        - icon: "hematology"
+          color: "sage"
     - title: "Psychosomatik"
       description: "Psychosomatische Grundversorgung und ärztliche Begleitung bei körperlich-seelischen Belastungen für alle Kassen."
       coverage: "gkv"
       coverageLabel: "Alle Kassen"
+      badges:
+        - icon: "psychosomatics"
+          color: "sage"
     - title: "Transfusions- & Palliativmedizin"
       description: "Palliativmedizinische Versorgung für alle Kassen sowie Transfusionsmedizin für Privatversicherte und Selbstzahler."
       coverage: "both"
       coverageLabel: "Privat & Alle Kassen"
+      badges:
+        - icon: "transfusion"
+          color: "blue"
+        - icon: "palliative"
+          color: "green"
     - title: "Diagnostik & weitere Leistungen"
       description: "Kardiologische Diagnostik und Reisemedizin für Privatversicherte und Selbstzahler. Außerdem: Ernährungsberatung, Hausbesuche und Studienzentrum auf Anfrage."
       coverage: "privat"
       coverageLabel: "Privat & Selbstzahler"
+      badges:
+        - icon: "clipboard-check"
+          color: "blue"
 
 diagnostics:
   kicker: "Diagnostik vor Ort"

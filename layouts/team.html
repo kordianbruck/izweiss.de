@@ -45,12 +45,21 @@
           </div>
 
           <dl class="doctor-facts">
-            <div class="doctor-fact-row">
-              <dt>Schwerpunkte</dt>
+            <div class="doctor-fact-row doctor-fact-row-qualifications">
+              <dt>Qualifikationen</dt>
               <dd>
-                <ul class="tag-list">
+                <ul class="qualification-list">
                   {{- range $t.leadDoctor.specialties }}
-                  <li class="tag-item">{{ . }}</li>
+                  {{- if reflect.IsMap . }}
+                  <li class="qualification-item">
+                    {{ partial "flyer-icon.html" (dict "name" .icon "variant" "filled" "color" .color "class" "qualification-icon" "size" 34) }}
+                    <span class="qualification-label">{{ .label }}</span>
+                  </li>
+                  {{- else }}
+                  <li class="qualification-item">
+                    <span class="qualification-label">{{ . }}</span>
+                  </li>
+                  {{- end }}
                   {{- end }}
                 </ul>
               </dd>

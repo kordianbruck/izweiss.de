@@ -30,9 +30,18 @@
     <div class="services-grid" data-services-grid>
       {{- range $p.services.items }}
       <article class="service-card service-card-{{ .coverage }}" data-coverage="{{ .coverage }}">
-        <div class="service-card-head">
-          <h3 class="service-title">{{ .title }}</h3>
-          <span class="coverage-tag coverage-{{ .coverage }}">{{ .coverageLabel }}</span>
+        <div class="service-card-top">
+          {{- with .badges }}
+          <div class="service-card-badges{{ if gt (len .) 1 }} is-paired{{ end }}" aria-hidden="true">
+            {{- range . }}
+            {{ partial "flyer-icon.html" (dict "name" .icon "variant" "filled" "color" .color "class" "service-badge-icon" "size" 42) }}
+            {{- end }}
+          </div>
+          {{- end }}
+          <div class="service-card-head">
+            <h3 class="service-title">{{ .title }}</h3>
+            <span class="coverage-tag coverage-{{ .coverage }}">{{ .coverageLabel }}</span>
+          </div>
         </div>
         <p class="service-description">{{ .description }}</p>
       </article>

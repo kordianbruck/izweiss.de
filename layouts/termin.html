@@ -121,12 +121,18 @@
 
     <div class="booking-calendars">
       {{- range $b.calendars }}
-      <article class="service-card service-card-{{ .coverage }} booking-category-card">
-        <div class="service-card-head">
-          <h3 class="service-title">{{ .title }}</h3>
-          <span class="coverage-tag coverage-{{ .coverage }}">{{ .coverageLabel }}</span>
+      {{- $cal := . -}}
+      <article class="service-card service-card-{{ $cal.coverage }} booking-category-card">
+        <div class="service-card-top booking-category-top">
+          {{- with $cal.icon }}
+          {{ partial "flyer-icon.html" (dict "name" . "variant" "filled" "color" ($cal.iconColor | default "green") "class" "service-badge-icon" "size" 42) }}
+          {{- end }}
+          <div class="service-card-head">
+            <h3 class="service-title">{{ $cal.title }}</h3>
+            <span class="coverage-tag coverage-{{ $cal.coverage }}">{{ $cal.coverageLabel }}</span>
+          </div>
         </div>
-        <p class="service-description">{{ .description }}</p>
+        <p class="service-description">{{ $cal.description }}</p>
         <div class="booking-category-action">
           {{- if and $isLive .url }}
           <a class="inline-cta" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
@@ -151,9 +157,12 @@
     <div class="contact-grid">
       <article class="contact-card">
         <div class="contact-card-head">
-          <div>
-            <h3>Telefonische Erreichbarkeit</h3>
-            <p class="contact-card-note">{{ $p.hoursNote }}</p>
+          <div class="contact-card-title-group">
+            {{ partial "flyer-icon.html" (dict "name" "calendar" "variant" "outline" "color" "green" "class" "contact-head-icon" "size" 42) }}
+            <div>
+              <h3>Telefonische Erreichbarkeit</h3>
+              <p class="contact-card-note">{{ $p.hoursNote }}</p>
+            </div>
           </div>
           <span class="hours-status" data-hours-status data-schedule='{{ $scheduleJSON }}' aria-live="polite" hidden></span>
         </div>
@@ -177,9 +186,12 @@
 
       <article class="contact-card checklist-card">
         <div class="contact-card-head">
-          <div>
-            <h3>Für Ihren Termin</h3>
-            <p class="contact-card-note">Bitte nach Möglichkeit mitbringen</p>
+          <div class="contact-card-title-group">
+            {{ partial "flyer-icon.html" (dict "name" "clipboard-check" "variant" "outline" "color" "blue" "class" "contact-head-icon" "size" 42) }}
+            <div>
+              <h3>Für Ihren Termin</h3>
+              <p class="contact-card-note">Bitte nach Möglichkeit mitbringen</p>
+            </div>
           </div>
         </div>
         <ul class="checklist-list">

@@ -12,9 +12,12 @@
     <div class="contact-grid">
       <article class="contact-card">
         <div class="contact-card-head">
-          <div>
-            <h3>Sprechzeiten &amp; Kontakt</h3>
-            <p class="contact-card-note">{{ $p.hoursNote }}</p>
+          <div class="contact-card-title-group">
+            {{ partial "flyer-icon.html" (dict "name" "calendar" "variant" "outline" "color" "green" "class" "contact-head-icon" "size" 42) }}
+            <div>
+              <h3>Sprechzeiten &amp; Kontakt</h3>
+              <p class="contact-card-note">{{ $p.hoursNote }}</p>
+            </div>
           </div>
           <span class="hours-status" data-hours-status data-schedule='{{ $scheduleJSON }}' aria-live="polite" hidden></span>
         </div>
@@ -33,15 +36,15 @@
         </dl>
 
         <div class="contact-actions">
-          <a class="contact-action-row" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">
-            <span class="action-icon" aria-hidden="true">{{ partial "icon.html" "phone" }}</span>
+          <a class="contact-action-row contact-action-phone" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">
+            {{ partial "flyer-icon.html" (dict "name" "phone" "variant" "outline" "color" "green" "class" "action-flyer-icon" "size" 40) }}
             <span class="action-body">
               <span class="action-label">Telefon</span>
               <strong class="action-value">{{ $p.contact.phoneDisplay }}</strong>
             </span>
           </a>
-          <a class="contact-action-row" href="mailto:{{ $p.contact.email }}">
-            <span class="action-icon" aria-hidden="true">{{ partial "icon.html" "mail" }}</span>
+          <a class="contact-action-row contact-action-mail" href="mailto:{{ $p.contact.email }}">
+            {{ partial "flyer-icon.html" (dict "name" "mail" "variant" "outline" "color" "blue" "class" "action-flyer-icon" "size" 40) }}
             <span class="action-body">
               <span class="action-label">E-Mail</span>
               <strong class="action-value">{{ $p.contact.email }}</strong>
@@ -63,9 +66,12 @@
 
       <article class="contact-card map-card">
         <div class="contact-card-head">
-          <div>
-            <h3>Standort &amp; Anfahrt</h3>
-            <p class="contact-card-note">{{ $p.contact.district }}</p>
+          <div class="contact-card-title-group">
+            {{ partial "flyer-icon.html" (dict "name" "map-pin" "variant" "outline" "color" "green" "class" "contact-head-icon" "size" 42) }}
+            <div>
+              <h3>Standort &amp; Anfahrt</h3>
+              <p class="contact-card-note">{{ $p.contact.district }}</p>
+            </div>
           </div>
         </div>
 
