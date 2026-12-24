@@ -4,7 +4,7 @@ lead: "Vertraute Gesichter, langjährige Erfahrung und fachliche Vielfalt: Gemei
 
 doctorsSection:
   kicker: "Ärztliches Team"
-  heading: "Ihre Ärztinnen und Ärzte"
+  heading: "Ihre Ärzte"
 
 leadDoctor:
   name: "Dr. Markus Weiß"
@@ -44,6 +44,16 @@ associateDoctors:
       - "Spanisch"
       - "Italienisch"
       - "Französisch"
+  - name: "Dr. med. Ulrich Valta-Seufzer"
+    role: "Kardiologe"
+    image: ""
+    imageAlt: "Dr. med. Ulrich Valta-Seufzer"
+    bio: "Kardiologe, ehem. Chefarzt im Krankenhaus Viechtach."
+    specialties:
+      - "Kardiologie"
+    languages:
+      - "Deutsch"
+      - "Englisch"
 
 staff:
   kicker: "Pflege, Organisation & MFA"

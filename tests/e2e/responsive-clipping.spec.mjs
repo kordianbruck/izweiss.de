@@ -241,6 +241,7 @@ test('/team/ renders full medical team and therapy dog cleanly', async ({ page }
   for (const name of [
     'Dr. Markus Weiß',
     'Dr. Eberhard Koll',
+    'Dr. med. Ulrich Valta-Seufzer',
     'Judith Wolf',
     'Olga Dewjatkin',
     'Monika Defant',

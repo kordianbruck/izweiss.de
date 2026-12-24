@@ -21,7 +21,7 @@ nix-shell -p hugo --run "hugo server"
 ## Inhalte pflegen
 
 - **Startseite (Texte, Leistungen, Untersuchungen, Therapien, Sprechzeiten, FAQ, Kontakt):** [`data/practice.yaml`](data/practice.yaml)
-- **Team-Seite (`/team/`):** [`data/team.yaml`](data/team.yaml) – enthält Dr. Markus Weiß, Dr. Eberhard Koll, das Praxisteam sowie Praxis- und Therapiehund Paolo; sobald Fotos (`assets/images/...`) vorliegen, einfach bei den jeweiligen Einträgen unter `image` ergänzen.
+- **Team-Seite (`/team/`):** [`data/team.yaml`](data/team.yaml) – enthält Dr. Markus Weiß, Dr. Eberhard Koll, Dr. med. Ulrich Valta-Seufzer, das Praxisteam sowie Praxis- und Therapiehund Paolo; sobald Fotos (`assets/images/...`) vorliegen, einfach bei den jeweiligen Einträgen unter `image` ergänzen.
 - **Online-Terminbuchung (`/termin/`, medatixx `x.webtermin`):** [`data/booking.yaml`](data/booking.yaml)
   - `mode: "placeholder"` (Standard): Hinweis auf die laufende Anbindung + Telefon/E-Mail.
   - `mode: "embed"`: DSGVO-konforme 2-Klick-Iframe-Einbindung (lädt `x.webtermin` erst nach aktivem Klick).
