@@ -9,8 +9,8 @@ contact:
   postalCode: "81547"
   city: "München"
   district: "Untergiesing-Harlaching"
-  phoneDisplay: "+49 (0)89 6095353"
-  phoneHref: "+49896095353"
+  phoneDisplay: "+49 (0)89 6905353"
+  phoneHref: "+49896905353"
   email: "sekretariat@izweiss.de"
   mapsURL: "https://www.google.com/maps/place/Rotbuchenstra%C3%9Fe+1,+81547+M%C3%BCnchen-Untergiesing-Harlaching/@48.1033145,11.5788419,17z/data=!3m1!4b1!4m6!3m5!1s0x479ddf0605527351:0x5de25a4d0b306969!8m2!3d48.1033109!4d11.5814168!16s%2Fg%2F11bw3_21ns"
   osmURL: "https://www.openstreetmap.org/?mlat=48.10331&mlon=11.58142#map=16/48.10331/11.58142"
@@ -20,6 +20,10 @@ contact:
   interimAddress: "Hochvogelplatz 1, 81547 München"
   parkingNote: ""
   accessibilityNote: ""
+
+identifiers:
+  bsnr: "632028900"
+  lanr: "898001603"
 
 hoursNote: "und nach Vereinbarung"
 hours:
@@ -250,7 +254,7 @@ faq:
     - question: "Welche Leistungen werden von gesetzlichen Krankenkassen übernommen?"
       answer: "Hausärztliche Versorgung, HIV-/PrEP-Beratung und -Versorgung, psychosomatische Grundversorgung sowie palliativmedizinische Versorgung stehen allen Kassen offen. Hämato-Onkologie, Transfusionsmedizin, kardiologische Diagnostik und Reisemedizin richten sich an Privatversicherte und Selbstzahler."
     - question: "Wie vereinbare ich einen Termin?"
-      answer: "Bitte kontaktieren Sie unser Praxisteam telefonisch unter +49 (0)89 6095353 oder per E-Mail an sekretariat@izweiss.de. Sprechzeiten sind Montag bis Freitag sowie nach individueller Vereinbarung."
+      answer: "Bitte kontaktieren Sie unser Praxisteam telefonisch unter +49 (0)89 6905353 oder per E-Mail an sekretariat@izweiss.de. Sprechzeiten sind Montag bis Freitag sowie nach individueller Vereinbarung."
     - question: "Wann zieht die Praxis in die neuen Räume um?"
       answer: "Der Umzug in die Rotbuchenstraße 1 in 81547 München ist für Ende Januar 2027 geplant. Der Praxisbetrieb am neuen Standort soll am 1. Februar 2027 beginnen."
     - question: "Was sollte ich zu meinem Termin mitbringen?"

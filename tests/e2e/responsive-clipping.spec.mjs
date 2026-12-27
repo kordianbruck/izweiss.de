@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/team/', '/geschichte/', '/termin/', '/impressum/', '/datenschutz/'];
+const PAGES = ['/', '/team/', '/geschichte/', '/kooperationspartner/', '/termin/', '/impressum/', '/datenschutz/'];
 const MEDIA_CROP_SELECTORS = '.portrait-frame, .doctor-portrait-frame, .staff-thumb, .svg-map, .booking-iframe-wrap, .faq-item';
 
 async function scrollFullPage(page) {
@@ -233,6 +233,8 @@ test('interactive services filter, FAQ accordion, and map links work without cli
   await expect(osm).toBeVisible();
 
   await expect(page.locator('#kontakt').getByRole('link', { name: /sekretariat@izweiss\.de/ })).toBeVisible();
+  await expect(page.locator('#kontakt').getByRole('link', { name: /\+49 \(0\)89 6905353/ })).toBeVisible();
+  await expect(page.locator('body')).not.toContainText('6095353');
   await expect(page.locator('body')).not.toContainText('weiss@izweiss.de');
   await expect(page.locator('body')).not.toContainText('onkologie_dr.weiss@web.de');
 
@@ -302,4 +304,55 @@ test('/geschichte/ documents the Dr. Koll handover and relocation cleanly', asyn
   ]) {
     await expect(page.getByText(snippet, { exact: false }).first()).toBeVisible();
   }
+});
+
+test('/kooperationspartner/ and /impressum/ show BSNR, LANR, updated phone, and footer-only placement', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-header')).not.toContainText('Kooperationspartner');
+  await expect(page.locator('#mobile-nav')).not.toContainText('Kooperationspartner');
+  const footerLink = page.locator('.site-footer').getByRole('link', { name: 'Kooperationspartner' });
+  await expect(footerLink).toBeVisible();
+  await footerLink.click();
+
+  await expect(page).toHaveURL(/\/kooperationspartner\/$/);
+  await expect(page.locator('.partner-card')).toHaveCount(18);
+  await expect(page.locator('.partner-link')).toHaveCount(17);
+
+  for (const snippet of [
+    '632028900',
+    '898001603',
+    '+49 (0)89 6905353',
+    'Augenarztpraxis Dr. med. Hans-Peter Car',
+    'Physiotherapie REHAPY',
+    'Ergotherapie Röder',
+    'Gefäßmedizin München Süd',
+    'Hautzentrum Nymphenburg',
+    'Onkologie Dr. med. Peter Sandor',
+    'Gastropraxis Harlaching',
+    'GastroDocs',
+    'Enddarmzentrum München-Bavaria',
+    'HNO-Praxis Nymphenburg',
+    'Pulmologische Praxis Dr. med. Philipp Krainz',
+    'Chirurgische Praxis Dr. med. Günther Schäffer',
+    'Radiologie München',
+    'DIE RADIOLOGIE München',
+    'Würmtal-Labor',
+    'Tumorzentrum München',
+    'Prof. Dr. med. Stefan Böck',
+    'Alle SAPV-Teams in München und Umgebung',
+  ]) {
+    await expect(page.locator('main').getByText(snippet, { exact: false }).first()).toBeVisible();
+  }
+
+  const partnerBody = await page.locator('body').innerText();
+  expect(partnerBody).not.toContain('6095353');
+  expect(partnerBody).not.toContain('Böcklinstraße');
+
+  await page.goto('/impressum/');
+  const impressumBody = await page.locator('body').innerText();
+  expect(impressumBody).toContain('632028900');
+  expect(impressumBody).toContain('898001603');
+  expect(impressumBody).toContain('+49 (0)89 6905353');
+  expect(impressumBody).not.toContain('6095353');
+  expect(impressumBody).not.toContain('Böcklinstraße');
 });

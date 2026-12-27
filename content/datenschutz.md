@@ -10,7 +10,7 @@ Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datens
 **Internistisches Zentrum Dr. Weiß**  
 Rotbuchenstraße 1  
 81547 München  
-Telefon: [+49 (0)89 6095353](tel:+49896095353)  
+Telefon: [+49 (0)89 6905353](tel:+49896905353)  
 E-Mail: [sekretariat@izweiss.de](mailto:sekretariat@izweiss.de)
 
 ## 2. Grundsatz: Datensparsamkeit
@@ -38,9 +38,9 @@ Wenn Sie uns per E-Mail oder Telefon kontaktieren, werden Ihre übermittelten An
 
 Bitte beachten Sie, dass die unverschlüsselte Kommunikation per E-Mail Sicherheitsrisiken bergen kann. Senden Sie sensible medizinische Befunde oder vertrauliche Gesundheitsdaten nach Möglichkeit nicht per unverschlüsselter E-Mail.
 
-## 5. Externe Links (Karten- und Routenplanung)
+## 5. Externe Links (Karten, Routenplanung & Kooperationspartner)
 
-Auf unserer Website finden Sie Links zu externen Kartendiensten (*Google Maps* und *OpenStreetMap*). Es sind **keine interaktiven Karten eingebettet**. Erst wenn Sie aktiv auf einen dieser Links klicken, verlassen Sie unsere Website und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
+Auf unserer Website finden Sie Links zu externen Kartendiensten (*Google Maps* und *OpenStreetMap*) sowie zu Websites externer Kooperationspartner. Es sind **keine interaktiven Karten oder Drittanbieter-Inhalte eingebettet**. Erst wenn Sie aktiv auf einen dieser Links klicken, verlassen Sie unsere Website und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
 
 ## 6. Online-Terminbuchung (medatixx x.webtermin)
 

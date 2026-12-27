@@ -1,0 +1,119 @@
+{{ define "main" }}
+{{- $k := hugo.Data.partners -}}
+{{- $p := hugo.Data.practice -}}
+<section class="page-hero">
+  <div class="container">
+    <a class="back-link" href="{{ "/" | relURL }}">
+      <span aria-hidden="true">←</span> Zur Startseite
+    </a>
+    <p class="kicker kicker-green">{{ $k.kicker }}</p>
+    <h1 class="page-hero-title">{{ $k.heading }}</h1>
+    <p class="page-hero-lead">{{ $k.lead }}</p>
+
+    {{- with $p.identifiers }}
+    <div class="partner-identifiers-wrap">
+      <p class="partner-identifiers-heading">{{ $k.identifiersHeading }}</p>
+      <dl class="history-facts-strip partner-identifiers-strip" aria-label="{{ $k.identifiersHeading }}">
+        <div class="history-fact-card history-fact-green">
+          <dt class="partner-id-label">Betriebsstättennummer (BSNR)</dt>
+          <dd class="history-fact-value">{{ .bsnr }}</dd>
+          <dd class="history-fact-label">{{ $p.brand.fullName }}</dd>
+        </div>
+        <div class="history-fact-card history-fact-sage">
+          <dt class="partner-id-label">Lebenslange Arztnummer (LANR)</dt>
+          <dd class="history-fact-value">{{ .lanr }}</dd>
+          <dd class="history-fact-label">Dr. med. Markus Weiß</dd>
+        </div>
+        <div class="history-fact-card history-fact-blue">
+          <dt class="partner-id-label">Telefon</dt>
+          <dd class="history-fact-value">
+            <a class="partner-id-link" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">{{ $p.contact.phoneDisplay }}</a>
+          </dd>
+          <dd class="history-fact-label">{{ $p.contact.street }}, {{ $p.contact.postalCode }} {{ $p.contact.city }}</dd>
+        </div>
+        <div class="history-fact-card history-fact-primary">
+          <dt class="partner-id-label">E-Mail</dt>
+          <dd class="history-fact-value partner-id-email">
+            <a class="partner-id-link" href="mailto:{{ $p.contact.email }}">{{ $p.contact.email }}</a>
+          </dd>
+          <dd class="history-fact-label">Zuweisungen &amp; Rückfragen</dd>
+        </div>
+      </dl>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+{{- $groupCount := len $k.groups -}}
+{{- range $idx, $group := $k.groups }}
+<section class="section{{ if eq (mod $idx 2) 1 }} section-sage{{ end }} partners-group-section" id="{{ $group.id }}">
+  <div class="container">
+    <div class="section-header">
+      <p class="kicker{{ if eq $group.accent "green" }} kicker-green{{ end }}">{{ $group.kicker }}</p>
+      <h2 class="section-heading">{{ $group.heading }}</h2>
+      {{- with $group.subtitle }}
+      <p class="section-subtitle">{{ . }}</p>
+      {{- end }}
+    </div>
+
+    <div class="partners-grid">
+      {{- range $group.items }}
+      {{- $item := . -}}
+      <article class="partner-card partner-card-{{ $group.accent }}">
+        <div class="partner-card-meta">
+          <span class="partner-specialty">{{ $item.specialty }}</span>
+          {{- with $item.location }}
+          <span class="partner-location{{ if $item.inHouse }} partner-location-inhouse{{ end }}">{{ . }}</span>
+          {{- end }}
+        </div>
+        <h3 class="partner-name">{{ $item.name }}</h3>
+        {{- with $item.note }}
+        <p class="partner-note">{{ . }}</p>
+        {{- end }}
+        {{- if $item.url }}
+        <div class="partner-card-footer">
+          <a class="partner-link" href="{{ $item.url }}" target="_blank" rel="noopener noreferrer">
+            <span class="partner-link-label">{{ $item.urlLabel | default "Website öffnen" }}</span>
+            {{ partial "icon.html" "external-link" }}
+          </a>
+        </div>
+        {{- end }}
+      </article>
+      {{- end }}
+    </div>
+
+    {{- if eq (add $idx 1) $groupCount }}
+    {{- with $k.note }}
+    <p class="partners-directory-note">{{ . }}</p>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<section class="section team-cta-section">
+  <div class="container">
+    <div class="team-cta-card">
+      <div class="team-cta-copy">
+        <p class="kicker">{{ $k.cta.kicker }}</p>
+        <h2>{{ $k.cta.heading }}</h2>
+        <p>{{ $k.cta.text }}</p>
+      </div>
+      <div class="team-cta-actions">
+        <a class="btn btn-primary" href="{{ printf "tel:%s" $p.contact.phoneHref | safeURL }}">
+          {{ partial "icon.html" "phone" }}
+          <span>{{ $p.contact.phoneDisplay }}</span>
+        </a>
+        <a class="btn btn-secondary" href="mailto:{{ $p.contact.email }}">
+          {{ partial "icon.html" "mail" }}
+          <span>{{ $p.contact.email }}</span>
+        </a>
+        <a class="btn btn-secondary" href="{{ "/impressum/" | relURL }}">
+          <span>Impressum</span>
+          {{ partial "icon.html" "arrow-right" }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
