@@ -232,6 +232,10 @@ test('interactive services filter, FAQ accordion, and map links work without cli
   await expect(gmaps).toBeVisible();
   await expect(osm).toBeVisible();
 
+  await expect(page.locator('#kontakt').getByRole('link', { name: /sekretariat@izweiss\.de/ })).toBeVisible();
+  await expect(page.locator('#kontakt').getByRole('link', { name: /weiss@izweiss\.de/ })).toBeVisible();
+  await expect(page.locator('body')).not.toContainText('onkologie_dr.weiss@web.de');
+
   const issues = await auditLayoutAndClipping(page, '/ (after interactions)');
   expect(issues).toEqual([]);
 });
@@ -250,6 +254,31 @@ test('/team/ renders full medical team and therapy dog cleanly', async ({ page }
     'Paolo',
   ]) {
     await expect(page.getByText(name, { exact: false }).first()).toBeVisible();
+  }
+
+  for (const snippet of [
+    'weiss@izweiss.de',
+    'Ausbildung',
+    'Werdegang',
+    'Mitgliedschaften',
+    'Ludwig-Maximilians-Universität München',
+    'Barmherzige Brüder Straubing',
+    'Internistisches MVZ Pfaffenhofen',
+    'DGHO',
+    'BDI',
+    'CCC München',
+  ]) {
+    await expect(page.getByText(snippet, { exact: false }).first()).toBeVisible();
+  }
+
+  const bodyText = await page.locator('body').innerText();
+  for (const forbidden of [
+    'onkologie_dr.weiss@web.de',
+    'Böcklinstraße',
+    '6363682',
+    'DGIM',
+  ]) {
+    expect(bodyText, `unexpected private/omitted string on /team/: ${forbidden}`).not.toContain(forbidden);
   }
 });
 

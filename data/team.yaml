@@ -9,6 +9,7 @@ doctorsSection:
 leadDoctor:
   name: "Dr. Markus Weiß"
   role: "Praxisleitung · Internist & Hämato-Onkologe"
+  email: "weiss@izweiss.de"
   image: "images/dr-weiss.png"
   imageAlt: "Dr. Markus Weiß im weißen Arztkittel mit Stethoskop"
   bio:
@@ -37,7 +38,34 @@ leadDoctor:
     - "Deutsch"
     - "Englisch"
     - "Italienisch"
-  career: []
+  education:
+    - period: "2000"
+      station: "Abitur am Wittelsbacher Gymnasium München"
+    - period: "2001–2007"
+      station: "Studium der Humanmedizin an der Ludwig-Maximilians-Universität München"
+    - period: "2008–2013"
+      station: "Abteilung für Gastroenterologie / Hämato-Onkologie, Donau-Isar-Klinikum Deggendorf"
+    - period: "2017"
+      station: "Universitätsklinikum Regensburg, Abteilung für Hämatologie und Onkologie"
+  career:
+    - period: "2008–2013"
+      station: "Assistenzarzt am Klinikum Deggendorf, Abteilung für Gastroenterologie und Hämato-Onkologie"
+    - period: "2013–2015"
+      station: "Funktionsoberarzt ebenda, Aufbau der stationären Onkologie"
+    - period: "2015–2019"
+      station: "Oberarzt ebenda und standortübergreifende Tätigkeit am MVZ Deggendorf/Landau"
+    - period: "2019–2023"
+      station: "Barmherzige Brüder Straubing, Oberarzt in der Abteilung für Gastroenterologie, Vertreter des Sektionsleiters der Sektion Hämatologie und Onkologie, standortübergreifende Tätigkeit am MVZ Straubing/Cham"
+      detail: "Regelmäßige Teilnahme am interdisziplinären Tumorboard mit den Schwerpunkten solide Tumore, urologische Tumore, gynäkologische Tumore, Lymphome und Blutkrebserkrankungen"
+    - period: "2024"
+      station: "Internistisches MVZ Pfaffenhofen"
+  memberships:
+    - abbr: "DGHO"
+      name: "Deutsche Gesellschaft für Hämatologie und Medizinische Onkologie e. V."
+    - abbr: "BDI"
+      name: "Berufsverband Deutscher Internistinnen und Internisten e. V."
+    - abbr: "CCC München"
+      name: "Comprehensive Cancer Center München"
 
 associateDoctors:
   - name: "Dr. Eberhard Koll"

@@ -11,7 +11,7 @@ Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datens
 Rotbuchenstraße 1  
 81547 München  
 Telefon: [+49 (0)89 6095353](tel:+49896095353)  
-E-Mail: [onkologie_dr.weiss@web.de](mailto:onkologie_dr.weiss@web.de)
+E-Mail: [sekretariat@izweiss.de](mailto:sekretariat@izweiss.de) (Praxisleitung: [weiss@izweiss.de](mailto:weiss@izweiss.de))
 
 ## 2. Grundsatz: Datensparsamkeit
 

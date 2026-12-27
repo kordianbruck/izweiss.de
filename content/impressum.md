@@ -13,7 +13,8 @@ Rotbuchenstraße 1 *(neuer Standort ab 1. Februar 2027)*
 ## Kontakt
 
 Telefon: [+49 (0)89 6095353](tel:+49896095353)  
-E-Mail: [onkologie_dr.weiss@web.de](mailto:onkologie_dr.weiss@web.de)  
+E-Mail (Allgemeine Anfragen): [sekretariat@izweiss.de](mailto:sekretariat@izweiss.de)  
+E-Mail (Dr. med. Markus Weiß): [weiss@izweiss.de](mailto:weiss@izweiss.de)  
 Website: https://www.izweiss.de/
 
 ## Gesetzliche Berufsbezeichnung und Aufsichtsbehörden

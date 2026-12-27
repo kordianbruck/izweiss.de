@@ -70,20 +70,74 @@
               <dd>{{ delimit . " · " }}</dd>
             </div>
             {{- end }}
-            {{- with $t.leadDoctor.career }}
+            {{- with $t.leadDoctor.email }}
             <div class="doctor-fact-row">
-              <dt>Werdegang</dt>
-              <dd>
-                <ul class="career-list">
-                  {{- range . }}
-                  <li><strong>{{ .period }}</strong> – {{ .station }}</li>
-                  {{- end }}
-                </ul>
-              </dd>
+              <dt>E-Mail</dt>
+              <dd><a class="doctor-email-link" href="mailto:{{ . }}">{{ . }}</a></dd>
             </div>
             {{- end }}
           </dl>
         </div>
+
+        {{- if or $t.leadDoctor.education $t.leadDoctor.career $t.leadDoctor.memberships }}
+        <div class="doctor-cv">
+          <h4 class="doctor-cv-heading">Lebenslauf &amp; Mitgliedschaften</h4>
+          <div class="doctor-cv-grid">
+            <div class="doctor-cv-col">
+              {{- with $t.leadDoctor.education }}
+              <div class="doctor-cv-group">
+                <h5 class="doctor-cv-subheading">Ausbildung</h5>
+                <ol class="cv-list">
+                  {{- range . }}
+                  <li class="cv-item">
+                    <span class="cv-period">{{ .period }}</span>
+                    <div class="cv-body">
+                      <span class="cv-station">{{ .station }}</span>
+                    </div>
+                  </li>
+                  {{- end }}
+                </ol>
+              </div>
+              {{- end }}
+
+              {{- with $t.leadDoctor.memberships }}
+              <div class="doctor-cv-group">
+                <h5 class="doctor-cv-subheading">Mitgliedschaften</h5>
+                <ul class="membership-list">
+                  {{- range . }}
+                  <li class="membership-item">
+                    <span class="membership-abbr">{{ .abbr }}</span>
+                    <span class="membership-name">{{ .name }}</span>
+                  </li>
+                  {{- end }}
+                </ul>
+              </div>
+              {{- end }}
+            </div>
+
+            {{- with $t.leadDoctor.career }}
+            <div class="doctor-cv-col">
+              <div class="doctor-cv-group">
+                <h5 class="doctor-cv-subheading">Werdegang</h5>
+                <ol class="cv-list">
+                  {{- range . }}
+                  <li class="cv-item">
+                    <span class="cv-period">{{ .period }}</span>
+                    <div class="cv-body">
+                      <span class="cv-station">{{ .station }}</span>
+                      {{- with .detail }}
+                      <p class="cv-detail">{{ . }}</p>
+                      {{- end }}
+                    </div>
+                  </li>
+                  {{- end }}
+                </ol>
+              </div>
+            </div>
+            {{- end }}
+          </div>
+        </div>
+        {{- end }}
       </article>
 
       {{- range $t.associateDoctors }}
