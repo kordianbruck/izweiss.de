@@ -46,19 +46,10 @@
           <a class="contact-action-row contact-action-mail" href="mailto:{{ $p.contact.email }}">
             {{ partial "flyer-icon.html" (dict "name" "mail" "variant" "outline" "color" "blue" "class" "action-flyer-icon" "size" 40) }}
             <span class="action-body">
-              <span class="action-label">E-Mail · Allgemeine Anfragen</span>
+              <span class="action-label">E-Mail</span>
               <strong class="action-value">{{ $p.contact.email }}</strong>
             </span>
           </a>
-          {{- with $p.contact.doctorEmail }}
-          <a class="contact-action-row contact-action-mail" href="mailto:{{ . }}">
-            {{ partial "flyer-icon.html" (dict "name" "mail" "variant" "outline" "color" "sage" "class" "action-flyer-icon" "size" 40) }}
-            <span class="action-body">
-              <span class="action-label">E-Mail · Dr. Markus Weiß</span>
-              <strong class="action-value">{{ . }}</strong>
-            </span>
-          </a>
-          {{- end }}
           {{- if ne $bookingURL "" }}
           <a class="btn btn-primary btn-block" href="{{ $bookingURL }}" target="_blank" rel="noopener noreferrer">
             {{ partial "icon.html" "calendar" }}

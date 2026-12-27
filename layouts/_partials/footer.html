@@ -36,9 +36,6 @@
         <ul class="footer-contact-list">
           <li><a href="tel:{{ $p.contact.phoneHref | safeURL }}">{{ $p.contact.phoneDisplay }}</a></li>
           <li><a href="mailto:{{ $p.contact.email }}">{{ $p.contact.email }}</a></li>
-          {{- with $p.contact.doctorEmail }}
-          <li><a href="mailto:{{ . }}">{{ . }}</a></li>
-          {{- end }}
         </ul>
       </div>
 

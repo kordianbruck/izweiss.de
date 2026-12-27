@@ -233,7 +233,7 @@ test('interactive services filter, FAQ accordion, and map links work without cli
   await expect(osm).toBeVisible();
 
   await expect(page.locator('#kontakt').getByRole('link', { name: /sekretariat@izweiss\.de/ })).toBeVisible();
-  await expect(page.locator('#kontakt').getByRole('link', { name: /weiss@izweiss\.de/ })).toBeVisible();
+  await expect(page.locator('body')).not.toContainText('weiss@izweiss.de');
   await expect(page.locator('body')).not.toContainText('onkologie_dr.weiss@web.de');
 
   const issues = await auditLayoutAndClipping(page, '/ (after interactions)');
