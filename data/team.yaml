@@ -149,6 +149,9 @@ staff:
         - "Deutsch"
         - "Englisch"
       image: ""
+    - name: "Kordian Bruck"
+      role: "IT"
+      image: ""
 
 therapyDog:
   kicker: "Praxis- und Therapiehund"

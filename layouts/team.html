@@ -237,18 +237,26 @@
             </div>
           </div>
 
+          {{- with .credentials }}
           <div class="staff-col-qualifications">
             <ul class="staff-qual-list">
-              {{- range .credentials }}
+              {{- range . }}
               <li>{{ . }}</li>
               {{- end }}
             </ul>
           </div>
+          {{- else }}
+          <div class="staff-col-qualifications staff-col-empty" aria-hidden="true"></div>
+          {{- end }}
 
+          {{- with .languages }}
           <div class="staff-col-languages">
             <span class="staff-lang-mobile-label">Sprachen: </span>
-            {{- delimit .languages " · " -}}
+            {{- delimit . " · " -}}
           </div>
+          {{- else }}
+          <div class="staff-col-languages staff-col-empty" aria-hidden="true"></div>
+          {{- end }}
         </li>
         {{- end }}
       </ul>

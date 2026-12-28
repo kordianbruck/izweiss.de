@@ -70,10 +70,11 @@ async function auditLayoutAndClipping(page, route) {
       }
     }
 
-    // 3. Check header interactive items stay inside header and never overlap
+    // 3. Check header interactive items stay inside header container and never overlap
     const header = document.querySelector('.site-header');
     if (header) {
-      const hr = header.getBoundingClientRect();
+      const headerInner = header.querySelector('.header-inner') || header;
+      const hr = headerInner.getBoundingClientRect();
       const items = [...header.querySelectorAll('a, button')].filter((el) => {
         const cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden') return false;
@@ -156,7 +157,7 @@ test('header navigation and drawer work without clipping', async ({ page }) => {
   const vw = page.viewportSize().width;
 
   if (vw >= 1100) {
-    for (const width of [1100, 1240, 1320, vw]) {
+    for (const width of [1100, 1160, 1240, 1320, 1360, vw]) {
       await page.setViewportSize({ width, height: 900 });
       await expect(page.locator('.desktop-nav')).toBeVisible();
       await expect(page.locator('.menu-toggle')).toBeHidden();
@@ -253,10 +254,16 @@ test('/team/ renders full medical team and therapy dog cleanly', async ({ page }
     'Monika Defant',
     'Markus Ammann',
     'Tim Christopher',
+    'Kordian Bruck',
     'Paolo',
   ]) {
     await expect(page.getByText(name, { exact: false }).first()).toBeVisible();
   }
+
+  const kordianRow = page.locator('.staff-row', { hasText: 'Kordian Bruck' });
+  await expect(kordianRow).toBeVisible();
+  await expect(kordianRow.locator('.staff-role')).toHaveText('IT');
+  await expect(kordianRow).not.toContainText('Sprachen:');
 
   for (const snippet of [
     'weiss@izweiss.de',
@@ -306,17 +313,29 @@ test('/geschichte/ documents the Dr. Koll handover and relocation cleanly', asyn
   }
 });
 
-test('/kooperationspartner/ and /impressum/ show BSNR, LANR, updated phone, and footer-only placement', async ({ page }) => {
+test('/kooperationspartner/ and /impressum/ show BSNR, LANR, updated phone, labs, and main-menu placement', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.site-header')).not.toContainText('Kooperationspartner');
-  await expect(page.locator('#mobile-nav')).not.toContainText('Kooperationspartner');
-  const footerLink = page.locator('.site-footer').getByRole('link', { name: 'Kooperationspartner' });
-  await expect(footerLink).toBeVisible();
-  await footerLink.click();
+  const vw = page.viewportSize().width;
 
-  await expect(page).toHaveURL(/\/kooperationspartner\/$/);
-  await expect(page.locator('.partner-card')).toHaveCount(18);
-  await expect(page.locator('.partner-link')).toHaveCount(17);
+  await expect(page.locator('.site-footer').getByRole('link', { name: 'Kooperationspartner' })).toBeVisible();
+
+  if (vw >= 1100) {
+    const headerLink = page.locator('.desktop-nav').getByRole('link', { name: 'Kooperationspartner' });
+    await expect(headerLink).toBeVisible();
+    await headerLink.click();
+    await expect(page).toHaveURL(/\/kooperationspartner\/$/);
+    await expect(page.locator('.desktop-nav .nav-link[aria-current="page"]')).toHaveText('Kooperationspartner');
+  } else {
+    await page.locator('#menu-toggle').click();
+    const drawerLink = page.locator('#mobile-nav').getByRole('link', { name: 'Kooperationspartner' });
+    await expect(drawerLink).toBeVisible();
+    await drawerLink.click();
+    await expect(page).toHaveURL(/\/kooperationspartner\/$/);
+    await expect(page.locator('#mobile-nav .drawer-link[aria-current="page"]')).toHaveText('Kooperationspartner');
+  }
+
+  await expect(page.locator('.partner-card')).toHaveCount(19);
+  await expect(page.locator('.partner-link')).toHaveCount(18);
 
   for (const snippet of [
     '632028900',
@@ -336,7 +355,10 @@ test('/kooperationspartner/ and /impressum/ show BSNR, LANR, updated phone, and 
     'Chirurgische Praxis Dr. med. Günther Schäffer',
     'Radiologie München',
     'DIE RADIOLOGIE München',
-    'Würmtal-Labor',
+    'Würmtal diagnostics',
+    'wd-labor.de',
+    'MLL Münchner Leukämielabor',
+    'mll.com',
     'Tumorzentrum München',
     'Prof. Dr. med. Stefan Böck',
     'Alle SAPV-Teams in München und Umgebung',
@@ -345,6 +367,8 @@ test('/kooperationspartner/ and /impressum/ show BSNR, LANR, updated phone, and 
   }
 
   const partnerBody = await page.locator('body').innerText();
+  expect(partnerBody).not.toContain('Würmtal-Labor');
+  expect(partnerBody).not.toContain('wuermtallabor.de');
   expect(partnerBody).not.toContain('6095353');
   expect(partnerBody).not.toContain('Böcklinstraße');
 
